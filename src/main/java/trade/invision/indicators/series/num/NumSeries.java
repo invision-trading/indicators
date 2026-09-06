@@ -1,6 +1,7 @@
 package trade.invision.indicators.series.num;
 
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import trade.invision.indicators.series.Series;
 import trade.invision.num.Num;
 import trade.invision.num.NumFactory;
@@ -10,6 +11,7 @@ import java.util.Collection;
 /**
  * {@link NumSeries} is a {@link Series} of {@link NumDatapoint}s.
  */
+@NullMarked
 public class NumSeries extends Series<NumDatapoint> {
 
     /**

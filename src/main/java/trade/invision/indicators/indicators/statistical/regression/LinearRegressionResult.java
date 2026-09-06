@@ -1,14 +1,14 @@
 package trade.invision.indicators.indicators.statistical.regression;
 
-import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.num.Num;
 
 /**
  * {@link LinearRegressionResult} contains the results for {@link LinearRegression}.
  */
-@Value @AllArgsConstructor @Builder(toBuilder = true)
+@Value @Builder(toBuilder = true) @NullMarked
 public class LinearRegressionResult {
 
     /**

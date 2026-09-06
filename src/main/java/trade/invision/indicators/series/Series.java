@@ -3,7 +3,8 @@ package trade.invision.indicators.series;
 import com.google.errorprone.annotations.Immutable;
 import com.google.errorprone.annotations.ImmutableTypeParameter;
 import lombok.Getter;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import trade.invision.num.DecimalNum;
 import trade.invision.num.Num;
 import trade.invision.num.NumFactory;
@@ -28,6 +29,7 @@ import static trade.invision.num.DecimalNum.decimalNum64Factory;
  *
  * @param <T> the {@link ImmutableTypeParameter}
  */
+@NullMarked
 public class Series<@ImmutableTypeParameter T> {
 
     /**

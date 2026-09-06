@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.statistical;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.ma.sma.SimpleMovingAverage;
 import trade.invision.num.Num;
@@ -17,6 +18,7 @@ import static trade.invision.indicators.indicators.statistical.StandardDeviation
  *
  * @see <a href="https://en.wikipedia.org/wiki/Standard_score">Wikipedia</a>
  */
+@NullMarked
 public class StandardScore extends Indicator<Num> {
 
     /**

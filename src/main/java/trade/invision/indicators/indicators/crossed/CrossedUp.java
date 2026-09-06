@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.crossed;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.num.Num;
 
@@ -12,6 +13,7 @@ import static java.lang.Math.max;
  * {@link CrossedUp} is a {@link Boolean} {@link Indicator} to provide a positive crossing signal. A positive crossing
  * occurs when <code>first</code> crosses above <code>second</code>.
  */
+@NullMarked
 public class CrossedUp extends Indicator<Boolean> {
 
     /**

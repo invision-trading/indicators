@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.closeprice;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.bar.Close;
 import trade.invision.indicators.indicators.previous.PreviousDifference;
@@ -15,6 +16,7 @@ import static trade.invision.indicators.indicators.bar.Close.close;
  * {@link ClosePriceDifference} is a {@link Num} {@link Indicator} to use {@link PreviousDifference} with
  * {@link Close}.
  */
+@NullMarked
 public class ClosePriceDifference extends PreviousDifference {
 
     /**

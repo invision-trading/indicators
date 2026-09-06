@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.instant;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 
 import java.time.Instant;
@@ -16,6 +17,7 @@ import static java.time.ZoneOffset.UTC;
  * {@link WithDateTimeField} is an {@link Instant} {@link Indicator} to provide the <code>base</code> with the
  * {@link ChronoField} of the <code>reference</code>.
  */
+@NullMarked
 public class WithDateTimeField extends Indicator<Instant> {
 
     /**

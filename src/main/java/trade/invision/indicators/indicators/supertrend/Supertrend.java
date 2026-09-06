@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.supertrend;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.RecursiveIndicator;
 import trade.invision.indicators.indicators.bar.Close;
@@ -22,6 +23,7 @@ import static trade.invision.indicators.indicators.supertrend.SupertrendUpperBan
  *
  * @see <a href="https://www.tradingview.com/support/solutions/43000634738-supertrend/">TradingView</a>
  */
+@NullMarked
 public class Supertrend extends RecursiveIndicator<Num> {
 
     /**

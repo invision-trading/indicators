@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.rvol;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.bar.Volume;
 import trade.invision.indicators.indicators.ma.MovingAverageSupplier;
@@ -22,6 +23,7 @@ import static trade.invision.indicators.indicators.statistical.StandardDeviation
  * @see <a
  * href="https://toslc.thinkorswim.com/center/reference/Tech-Indicators/studies-library/R-S/RelativeVolumeStDev">thinkorswim</a>
  */
+@NullMarked
 public class RelativeVolumeStandardDeviation extends Indicator<Num> {
 
     /**

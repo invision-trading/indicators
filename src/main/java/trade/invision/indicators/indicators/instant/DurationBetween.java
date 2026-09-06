@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.instant;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.num.Num;
 
@@ -17,6 +18,7 @@ import static java.time.ZoneOffset.UTC;
  * {@link Instant}s in the given {@link ChronoUnit}. A positive value will be returned if <code>second</code> is after
  * <code>first</code>. A negative value will be returned if <code>second</code> is before <code>first</code>.
  */
+@NullMarked
 public class DurationBetween extends Indicator<Num> {
 
     /**

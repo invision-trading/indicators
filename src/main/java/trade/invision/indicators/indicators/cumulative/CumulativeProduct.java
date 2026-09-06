@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.cumulative;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.num.Num;
 
@@ -16,6 +17,7 @@ import static java.lang.Math.max;
  *
  * @see <a href="https://en.wikipedia.org/wiki/Multiplication#Capital_pi_notation">Wikipedia</a>
  */
+@NullMarked
 public class CumulativeProduct extends Indicator<Num> {
 
     /**

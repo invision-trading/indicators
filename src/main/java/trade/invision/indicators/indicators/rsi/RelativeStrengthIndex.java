@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.rsi;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.ma.MovingAverageSupplier;
 import trade.invision.num.Num;
@@ -17,6 +18,7 @@ import static trade.invision.indicators.indicators.gainloss.Loss.loss;
  *
  * @see <a href="https://www.investopedia.com/terms/r/rsi.asp">Investopedia</a>
  */
+@NullMarked
 public class RelativeStrengthIndex extends Indicator<Num> {
 
     /**

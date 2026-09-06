@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.random;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.CachingIndicator;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.series.Series;
@@ -13,6 +14,7 @@ import java.util.concurrent.ThreadLocalRandom;
  * {@link RandomBoolean} is a {@link Boolean} {@link Indicator} to provide a random {@link Boolean} for each
  * <code>index</code>.
  */
+@NullMarked
 public class RandomBoolean extends CachingIndicator<Boolean> { // Cache so same 'index' yields same result
 
     /**

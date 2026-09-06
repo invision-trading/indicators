@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.statistical.regression;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.cumulative.CumulativeSum;
 import trade.invision.indicators.indicators.statistical.regression.LinearRegressionResult.LinearRegressionResultBuilder;
@@ -30,6 +31,7 @@ import static trade.invision.indicators.indicators.statistical.regression.Linear
  *
  * @see <a href="https://en.wikipedia.org/wiki/Simple_linear_regression">Wikipedia</a>
  */
+@NullMarked
 public class LinearRegression extends Indicator<LinearRegressionResult> {
 
     /**

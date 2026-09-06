@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.vwap;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.cumulative.CumulativeSum;
 import trade.invision.indicators.series.bar.Bar;
@@ -20,6 +21,7 @@ import static trade.invision.indicators.indicators.mf.MoneyFlow.moneyFlow;
  *
  * @see <a href="https://www.investopedia.com/terms/v/vwap.asp">Investopedia</a>
  */
+@NullMarked
 public class VolumeWeightedAveragePrice extends Indicator<Num> {
 
     /**

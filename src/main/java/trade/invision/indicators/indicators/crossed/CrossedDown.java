@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.crossed;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.num.Num;
 
@@ -10,6 +11,7 @@ import trade.invision.num.Num;
  * {@link CrossedDown} is a {@link Boolean} {@link Indicator} to provide a negative crossing signal. A negative crossing
  * occurs when <code>first</code> crosses below <code>second</code>.
  */
+@NullMarked
 public class CrossedDown extends CrossedUp {
 
     /**

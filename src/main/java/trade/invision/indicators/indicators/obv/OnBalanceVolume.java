@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.obv;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.RecursiveIndicator;
 import trade.invision.indicators.indicators.bar.Close;
@@ -18,6 +19,7 @@ import static trade.invision.indicators.indicators.previous.PreviousValue.previo
  *
  * @see <a href="https://www.investopedia.com/terms/o/onbalancevolume.asp">Investopedia</a>
  */
+@NullMarked
 public class OnBalanceVolume extends RecursiveIndicator<Num> {
 
     /**

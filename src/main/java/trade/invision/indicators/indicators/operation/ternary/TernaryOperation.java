@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.operation.ternary;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 
 import static java.lang.Math.max;
@@ -15,6 +16,7 @@ import static java.lang.Math.max;
  *
  * @see <a href="https://en.wikipedia.org/wiki/Ternary_operation">Wikipedia</a>
  */
+@NullMarked
 public class TernaryOperation<A, B, C, R> extends Indicator<R> {
 
     /**

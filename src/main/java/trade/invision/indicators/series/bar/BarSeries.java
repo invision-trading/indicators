@@ -1,6 +1,7 @@
 package trade.invision.indicators.series.bar;
 
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.series.Series;
 import trade.invision.num.Num;
@@ -13,6 +14,7 @@ import java.util.Collection;
  * not have identical {@link Bar#getDuration()}s or are not added chronologically may cause {@link Indicator}s to behave
  * unexpectedly.
  */
+@NullMarked
 public class BarSeries extends Series<Bar> {
 
     /**

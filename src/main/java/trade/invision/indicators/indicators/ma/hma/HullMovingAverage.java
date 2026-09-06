@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.ma.hma;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.ma.wma.WeightedMovingAverage;
 import trade.invision.num.Num;
@@ -21,6 +22,7 @@ import static trade.invision.indicators.indicators.operation.binary.NumBinaryOpe
  *
  * @see <a href="https://alanhull.com/hull-moving-average">Alan Hull</a>
  */
+@NullMarked
 public class HullMovingAverage extends Indicator<Num> {
 
     /**

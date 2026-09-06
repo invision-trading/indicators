@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.ma.kama;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.RecursiveIndicator;
 import trade.invision.num.Num;
@@ -18,6 +19,7 @@ import static java.lang.Math.rint;
  * @see <a
  * href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/kaufmans-adaptive-moving-average-kama">StockCharts</a>
  */
+@NullMarked
 public class KaufmansAdaptiveMovingAverage extends RecursiveIndicator<Num> {
 
     /**

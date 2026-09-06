@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.pvo;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.bar.Volume;
 import trade.invision.indicators.indicators.ma.MovingAverageSupplier;
@@ -21,6 +22,7 @@ import static trade.invision.indicators.indicators.bar.Volume.volume;
  * @see <a
  * href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/percentage-volume-oscillator-pvo">StockCharts</a>
  */
+@NullMarked
 public class PercentageVolumeOscillator extends PercentagePriceOscillator {
 
     /**

@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.chaikin;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.ad.AccumulationDistribution;
 import trade.invision.indicators.indicators.ma.ema.ExponentialMovingAverage;
@@ -21,6 +22,7 @@ import static trade.invision.indicators.indicators.ma.ema.ExponentialMovingAvera
  *
  * @see <a href="https://www.fmlabs.com/reference/default.htm?url=ChaikinOscillator.htm">FM Labs</a>
  */
+@NullMarked
 public class ChaikinOscillator extends Indicator<Num> {
 
     /**

@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.chaikin;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.bar.Volume;
 import trade.invision.indicators.indicators.cumulative.CumulativeSum;
@@ -22,6 +23,7 @@ import static trade.invision.indicators.indicators.operation.binary.NumBinaryOpe
  *
  * @see <a href="https://www.fmlabs.com/reference/default.htm?url=ChaikinMoneyFlow.htm">FM Labs</a>
  */
+@NullMarked
 public class ChaikinMoneyFlow extends Indicator<Num> {
 
     /**

@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.operation.binary;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 
 import java.util.function.BiFunction;
@@ -15,6 +16,7 @@ import static java.lang.Math.max;
  *
  * @see <a href="https://en.wikipedia.org/wiki/Binary_operation">Wikipedia</a>
  */
+@NullMarked
 public class BinaryOperation<A, B, R> extends Indicator<R> {
 
     /**

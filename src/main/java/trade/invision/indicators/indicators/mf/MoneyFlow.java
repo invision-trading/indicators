@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.mf;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.bar.Volume;
 import trade.invision.indicators.indicators.barprice.Hlc3;
@@ -18,6 +19,7 @@ import static trade.invision.indicators.indicators.barprice.Hlc3.hlc3;
  *
  * @see <a href="https://www.investopedia.com/terms/m/moneyflow.asp">Investopedia</a>
  */
+@NullMarked
 public class MoneyFlow extends Indicator<Num> {
 
     /**

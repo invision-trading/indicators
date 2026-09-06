@@ -3,7 +3,8 @@ package trade.invision.indicators.indicators;
 import com.google.errorprone.annotations.Immutable;
 import com.google.errorprone.annotations.ImmutableTypeParameter;
 import lombok.Getter;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import trade.invision.indicators.series.Series;
 import trade.invision.num.Num;
 import trade.invision.num.NumFactory;
@@ -20,6 +21,7 @@ import java.math.BigDecimal;
  *
  * @see <a href="https://www.investopedia.com/terms/i/indicator.asp">Investopedia</a>
  */
+@NullMarked
 public abstract class Indicator<@ImmutableTypeParameter T> {
 
     /**

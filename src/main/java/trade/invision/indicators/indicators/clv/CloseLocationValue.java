@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.clv;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.series.bar.Bar;
 import trade.invision.indicators.series.bar.BarSeries;
@@ -14,6 +15,7 @@ import trade.invision.num.Num;
  *
  * @see <a href="http://www.investopedia.com/terms/c/close_location_value.asp">Investopedia</a>
  */
+@NullMarked
 public class CloseLocationValue extends Indicator<Num> {
 
     /**

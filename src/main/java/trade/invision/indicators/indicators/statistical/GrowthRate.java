@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.statistical;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.previous.PreviousRatio;
 import trade.invision.num.Num;
@@ -18,6 +19,7 @@ import static trade.invision.indicators.indicators.previous.PreviousRatio.previo
  *
  * @see <a href="https://www.investopedia.com/terms/a/annual-return.asp">Investopedia</a>
  */
+@NullMarked
 public class GrowthRate extends Indicator<Num> {
 
     /**

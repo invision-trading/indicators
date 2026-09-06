@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.instant;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 
 import java.time.Instant;
@@ -17,6 +18,7 @@ import static java.time.ZoneOffset.UTC;
  * a copy of the original {@link Instant} with fields smaller than the given <code>unit</code> set to zero. For example,
  * truncating with the {@link ChronoUnit#MINUTES} unit will set the seconds and milliseconds to zero.
  */
+@NullMarked
 public class TruncateTo extends Indicator<Instant> {
 
     /**

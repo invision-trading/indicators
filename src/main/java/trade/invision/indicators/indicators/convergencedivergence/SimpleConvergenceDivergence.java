@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.convergencedivergence;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.risingfalling.local.LocalFallingPercentage;
 import trade.invision.indicators.indicators.risingfalling.local.LocalRisingPercentage;
@@ -23,6 +24,7 @@ import static trade.invision.indicators.indicators.risingfalling.local.LocalRisi
  *
  * @see <a href="https://www.investopedia.com/terms/d/divergence.asp">Investopedia</a>
  */
+@NullMarked
 public class SimpleConvergenceDivergence extends Indicator<Boolean> {
 
     /**

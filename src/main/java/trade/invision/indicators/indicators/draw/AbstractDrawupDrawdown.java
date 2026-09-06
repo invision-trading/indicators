@@ -1,6 +1,6 @@
 package trade.invision.indicators.indicators.draw;
 
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.num.Num;
 

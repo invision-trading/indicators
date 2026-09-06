@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.meta.indicator;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.CachelessIndicator;
 import trade.invision.indicators.indicators.Indicator;
 
@@ -10,6 +11,7 @@ import trade.invision.indicators.indicators.Indicator;
  *
  * @param <T> the type
  */
+@NullMarked
 public class Replacement<T> extends CachelessIndicator<T> {
 
     /**

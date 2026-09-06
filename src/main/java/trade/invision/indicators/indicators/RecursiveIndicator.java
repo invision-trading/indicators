@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.series.Series;
 
 import static java.lang.Math.max;
@@ -11,6 +12,7 @@ import static java.lang.Math.max;
  *
  * @param <T> the {@link Indicator} type
  */
+@NullMarked
 public abstract class RecursiveIndicator<T> extends CachingIndicator<T> {
 
     /**

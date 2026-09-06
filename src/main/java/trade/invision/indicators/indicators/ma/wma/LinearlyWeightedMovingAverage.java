@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.ma.wma;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.num.Num;
 
@@ -15,6 +16,7 @@ import static java.lang.Math.min;
  *
  * @see <a href="https://www.investopedia.com/terms/l/linearlyweightedmovingaverage.asp">Investopedia</a>
  */
+@NullMarked
 public class LinearlyWeightedMovingAverage extends Indicator<Num> {
 
     /**

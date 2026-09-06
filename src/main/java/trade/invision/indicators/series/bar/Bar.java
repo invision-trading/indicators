@@ -4,7 +4,8 @@ import com.google.errorprone.annotations.Immutable;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Value;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import trade.invision.num.Num;
 
 import java.time.Duration;
@@ -21,6 +22,7 @@ import static java.time.Duration.between;
  */
 @Value @AllArgsConstructor @Builder(toBuilder = true)
 @Immutable
+@NullMarked
 public class Bar {
 
     /**
@@ -103,7 +105,7 @@ public class Bar {
      */
     public Bar addTrade(Num price, @Nullable Num volume) {
         return new Bar(start, end,
-                open, high.maximum(price), low.minimum(price), price,
+                open, high.max(price), low.min(price), price,
                 volume == null ? this.volume : this.volume.add(volume), tradeCount.increment());
     }
 
@@ -118,7 +120,7 @@ public class Bar {
         final boolean thisStart = !start.isAfter(bar.start);
         final boolean otherEnd = !bar.end.isBefore(end);
         return new Bar(thisStart ? start : bar.start, otherEnd ? bar.end : end,
-                thisStart ? open : bar.open, high.maximum(bar.high), low.minimum(bar.low), otherEnd ? bar.close : close,
+                thisStart ? open : bar.open, high.max(bar.high), low.min(bar.low), otherEnd ? bar.close : close,
                 volume.add(bar.volume), tradeCount.add(bar.tradeCount));
     }
 

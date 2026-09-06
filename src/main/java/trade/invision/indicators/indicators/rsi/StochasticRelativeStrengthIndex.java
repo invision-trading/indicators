@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.rsi;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.extrema.local.LocalMaximum;
 import trade.invision.indicators.indicators.extrema.local.LocalMinimum;
@@ -20,6 +21,7 @@ import static trade.invision.indicators.indicators.rsi.RelativeStrengthIndex.rel
  *
  * @see <a href="https://www.investopedia.com/terms/s/stochrsi.asp">Investopedia</a>
  */
+@NullMarked
 public class StochasticRelativeStrengthIndex extends Indicator<Num> {
 
     /**

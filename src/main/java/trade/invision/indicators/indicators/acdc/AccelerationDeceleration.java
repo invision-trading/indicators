@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.acdc;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.ma.MovingAverageSupplier;
 import trade.invision.indicators.indicators.macd.MovingAverageConvergenceDivergence;
@@ -19,6 +20,7 @@ import static trade.invision.indicators.indicators.macd.MovingAverageConvergence
  * @see <a
  * href="https://toslc.thinkorswim.com/center/reference/Tech-Indicators/studies-library/A-B/AccelerationDecelerationOsc">thinkorswim</a>
  */
+@NullMarked
 public class AccelerationDeceleration extends Indicator<Num> {
 
     /**

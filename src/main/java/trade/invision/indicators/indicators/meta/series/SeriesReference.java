@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.meta.series;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.CachelessIndicator;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.series.Series;
@@ -9,6 +10,7 @@ import trade.invision.indicators.series.Series;
  *
  * @param <T> the type
  */
+@NullMarked
 public class SeriesReference<T> extends CachelessIndicator<T> {
 
     /**

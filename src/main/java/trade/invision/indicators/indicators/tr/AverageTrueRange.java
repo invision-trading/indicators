@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.tr;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.ma.MovingAverageSupplier;
 import trade.invision.indicators.series.bar.Bar;
@@ -18,6 +19,7 @@ import static trade.invision.indicators.indicators.tr.TrueRange.trueRange;
  *
  * @see <a href="https://www.investopedia.com/terms/a/atr.asp">Investopedia</a>
  */
+@NullMarked
 public class AverageTrueRange extends Indicator<Num> {
 
     /**

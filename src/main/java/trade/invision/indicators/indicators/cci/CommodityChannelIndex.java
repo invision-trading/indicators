@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.cci;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.ma.MovingAverageSupplier;
 import trade.invision.indicators.indicators.statistical.MeanDeviation;
@@ -17,6 +18,7 @@ import static trade.invision.indicators.indicators.statistical.MeanDeviation.mea
  *
  * @see <a href="https://www.investopedia.com/terms/c/commoditychannelindex.asp">Investopedia</a>
  */
+@NullMarked
 public class CommodityChannelIndex extends Indicator<Num> {
 
     /**

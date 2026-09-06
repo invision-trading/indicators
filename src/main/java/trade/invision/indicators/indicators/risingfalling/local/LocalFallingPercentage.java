@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.risingfalling.local;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.num.Num;
 
@@ -12,6 +13,7 @@ import trade.invision.num.Num;
  * percentage is represented as a fractional. For example, a provided value of <code>0.15</code> would represent
  * <code>15%</code>.
  */
+@NullMarked
 public class LocalFallingPercentage extends AbstractLocalRisingFallingPercentage {
 
     /**

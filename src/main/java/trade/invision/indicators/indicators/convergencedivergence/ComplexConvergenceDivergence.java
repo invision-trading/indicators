@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.convergencedivergence;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.statistical.CorrelationCoefficient;
 import trade.invision.indicators.indicators.statistical.regression.LinearRegression;
@@ -23,6 +24,7 @@ import static trade.invision.indicators.indicators.statistical.regression.Linear
  *
  * @see <a href="https://www.investopedia.com/terms/d/divergence.asp">Investopedia</a>
  */
+@NullMarked
 public class ComplexConvergenceDivergence extends Indicator<Boolean> {
 
     /**

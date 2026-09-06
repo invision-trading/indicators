@@ -1,14 +1,14 @@
 package trade.invision.indicators.indicators.bb;
 
-import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.num.Num;
 
 /**
  * {@link BollingerBandsResult} contains the results for {@link BollingerBands}.
  */
-@Value @AllArgsConstructor @Builder(toBuilder = true)
+@Value @Builder(toBuilder = true) @NullMarked
 public class BollingerBandsResult {
 
     /**

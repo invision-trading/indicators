@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.ma.ema;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.num.Num;
 
@@ -9,6 +10,7 @@ import trade.invision.num.Num;
  *
  * @see <a href="https://www.investopedia.com/terms/e/ema.asp">Investopedia</a>
  */
+@NullMarked
 public class ExponentialMovingAverage extends AbstractExponentialMovingAverage {
 
     /**

@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.operation.unary;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 
 import java.util.function.Function;
@@ -12,6 +13,7 @@ import java.util.function.Function;
  *
  * @see <a href="https://en.wikipedia.org/wiki/Unary_operation">Wikipedia</a>
  */
+@NullMarked
 public class UnaryOperation<I, R> extends Indicator<R> {
 
     /**

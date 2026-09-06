@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.ao;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.ma.MovingAverageSupplier;
 import trade.invision.indicators.indicators.macd.MovingAverageConvergenceDivergence;
@@ -18,6 +19,7 @@ import static trade.invision.indicators.indicators.barprice.Hl2.hl2;
  *
  * @see <a href="https://www.tradingview.com/support/solutions/43000501826-awesome-oscillator-ao/">TradingView</a>
  */
+@NullMarked
 public class AwesomeOscillator extends MovingAverageConvergenceDivergence {
 
     /**

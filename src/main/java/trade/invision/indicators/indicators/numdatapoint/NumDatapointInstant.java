@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.numdatapoint;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.CachelessIndicator;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.series.num.NumDatapoint;
@@ -10,6 +11,7 @@ import java.time.Instant;
 /**
  * {@link NumDatapointInstant} is an {@link Instant} {@link Indicator} to provide {@link NumDatapoint#getInstant()}.
  */
+@NullMarked
 public class NumDatapointInstant extends CachelessIndicator<Instant> {
 
     /**

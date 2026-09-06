@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.extrema.global;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.num.Num;
 
@@ -12,6 +13,7 @@ import trade.invision.num.Num;
  *
  * @see <a href="https://en.wikipedia.org/wiki/Maximum_and_minimum">Wikipedia</a>
  */
+@NullMarked
 public class GlobalMaximum extends AbstractGlobalExtrema {
 
     /**

@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.bar;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.CachelessIndicator;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.series.bar.Bar;
@@ -11,6 +12,7 @@ import trade.invision.num.Num;
  *
  * @see <a href="https://www.investopedia.com/articles/investing/082614/how-stock-market-works.asp">Investopedia</a>
  */
+@NullMarked
 public class TradeCount extends CachelessIndicator<Num> {
 
     /**

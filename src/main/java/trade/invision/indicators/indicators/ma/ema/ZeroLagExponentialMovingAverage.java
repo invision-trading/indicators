@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.ma.ema;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.RecursiveIndicator;
 import trade.invision.indicators.indicators.ma.sma.SimpleMovingAverage;
@@ -18,6 +19,7 @@ import static trade.invision.indicators.indicators.ma.sma.SimpleMovingAverage.si
  *
  * @see <a href="https://www.fmlabs.com/reference/default.htm?url=ZeroLagExpMA.htm">FM Labs</a>
  */
+@NullMarked
 public class ZeroLagExponentialMovingAverage extends RecursiveIndicator<Num> {
 
     /**

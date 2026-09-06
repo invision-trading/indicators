@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.gainloss;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.previous.PreviousDifference;
 import trade.invision.num.Num;
@@ -11,6 +12,7 @@ import trade.invision.num.Num;
  * {@link Loss} is a {@link Num} {@link Indicator} to provide the loss of the current value compared to the
  * <i>n</i>-th previous value. This will always return a positive number or zero.
  */
+@NullMarked
 public class Loss extends PreviousDifference {
 
     /**

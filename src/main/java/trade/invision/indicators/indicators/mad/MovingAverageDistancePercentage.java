@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.mad;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.ma.MovingAverageSupplier;
 import trade.invision.num.Num;
@@ -17,6 +18,7 @@ import static com.google.common.base.Preconditions.checkArgument;
  * @see <a
  * href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/distance-from-moving-average">StockCharts</a>
  */
+@NullMarked
 public class MovingAverageDistancePercentage extends Indicator<Num> {
 
     /**

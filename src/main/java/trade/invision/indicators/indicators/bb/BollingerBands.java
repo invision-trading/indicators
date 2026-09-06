@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.bb;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.bb.BollingerBandsResult.BollingerBandsResultBuilder;
 import trade.invision.indicators.indicators.ma.MovingAverageSupplier;
@@ -27,6 +28,7 @@ import static trade.invision.indicators.indicators.statistical.StandardDeviation
  *
  * @see <a href="https://www.investopedia.com/terms/b/bollingerbands.asp">Investopedia</a>
  */
+@NullMarked
 public class BollingerBands extends Indicator<BollingerBandsResult> {
 
     /**

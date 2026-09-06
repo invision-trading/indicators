@@ -1,9 +1,9 @@
 package trade.invision.indicators.indicators.ma;
 
-import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Value;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.ma.ema.DoubleExponentialMovingAverage;
 import trade.invision.indicators.indicators.ma.ema.ExponentialMovingAverage;
@@ -11,7 +11,18 @@ import trade.invision.indicators.indicators.ma.ema.TripleExponentialMovingAverag
 import trade.invision.indicators.indicators.ma.kama.KaufmansAdaptiveMovingAverage;
 import trade.invision.num.Num;
 
-import static trade.invision.indicators.indicators.ma.MovingAverageType.*;
+import static trade.invision.indicators.indicators.ma.MovingAverageType.DOUBLE_EXPONENTIAL;
+import static trade.invision.indicators.indicators.ma.MovingAverageType.EXPONENTIAL;
+import static trade.invision.indicators.indicators.ma.MovingAverageType.HULL;
+import static trade.invision.indicators.indicators.ma.MovingAverageType.KAUFMANS_ADAPTIVE;
+import static trade.invision.indicators.indicators.ma.MovingAverageType.LEAST_SQUARES;
+import static trade.invision.indicators.indicators.ma.MovingAverageType.LINEARLY_WEIGHTED;
+import static trade.invision.indicators.indicators.ma.MovingAverageType.PREDICTIVE_LEAST_SQUARES;
+import static trade.invision.indicators.indicators.ma.MovingAverageType.SIMPLE;
+import static trade.invision.indicators.indicators.ma.MovingAverageType.TRIPLE_EXPONENTIAL;
+import static trade.invision.indicators.indicators.ma.MovingAverageType.WEIGHTED;
+import static trade.invision.indicators.indicators.ma.MovingAverageType.WELLES_WILDER;
+import static trade.invision.indicators.indicators.ma.MovingAverageType.ZERO_LAG_EXPONENTIAL;
 import static trade.invision.indicators.indicators.ma.ema.DoubleExponentialMovingAverage.dema;
 import static trade.invision.indicators.indicators.ma.ema.ExponentialMovingAverage.ema;
 import static trade.invision.indicators.indicators.ma.ema.TripleExponentialMovingAverage.tema;
@@ -28,7 +39,7 @@ import static trade.invision.indicators.indicators.ma.wma.WeightedMovingAverage.
 /**
  * {@link MovingAverageSupplier} supplies a moving average {@link Indicator} configured with the given options.
  */
-@Value @AllArgsConstructor @Builder(toBuilder = true)
+@Value @Builder(toBuilder = true) @NullMarked
 public class MovingAverageSupplier {
 
     /**

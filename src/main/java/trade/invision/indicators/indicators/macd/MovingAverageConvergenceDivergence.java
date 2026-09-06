@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.macd;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.ma.MovingAverageSupplier;
 import trade.invision.num.Num;
@@ -16,6 +17,7 @@ import static java.lang.Math.max;
  *
  * @see <a href="https://www.investopedia.com/terms/m/macd.asp">Investopedia</a>
  */
+@NullMarked
 public class MovingAverageConvergenceDivergence extends Indicator<Num> {
 
     /**

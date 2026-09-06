@@ -3,6 +3,7 @@ package trade.invision.indicators.indicators.volume;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.bar.Volume;
 import trade.invision.indicators.indicators.previous.PreviousDifference;
@@ -14,6 +15,7 @@ import static trade.invision.indicators.indicators.bar.Volume.volume;
 /**
  * {@link VolumeDifference} is a {@link Num} {@link Indicator} to use {@link PreviousDifference} with {@link Volume}.
  */
+@NullMarked
 public class VolumeDifference extends PreviousDifference {
 
     /**

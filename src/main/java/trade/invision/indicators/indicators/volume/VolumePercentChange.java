@@ -23,7 +23,7 @@ public class VolumePercentChange extends PreviousPercentChange {
     /**
      * Calls {@link #volumePricePercentChange(BarSeries, int)} with <code>n</code> set to <code>1</code>.
      */
-    public static VolumePercentChange volumePricePercentChange(BarSeries barSeries) {
+    public static VolumePercentChange volumePricePercentChange(final BarSeries barSeries) {
         return volumePricePercentChange(barSeries, 1);
     }
 
@@ -33,7 +33,7 @@ public class VolumePercentChange extends PreviousPercentChange {
      * @param barSeries the {@link BarSeries}
      * @param n         the previous <i>n</i>-th value to look back at
      */
-    public static VolumePercentChange volumePricePercentChange(BarSeries barSeries, int n) {
+    public static VolumePercentChange volumePricePercentChange(final BarSeries barSeries, final int n) {
         return CACHE.get(new CacheKey(barSeries, n), key -> new VolumePercentChange(barSeries, n));
     }
 
@@ -46,7 +46,7 @@ public class VolumePercentChange extends PreviousPercentChange {
         int n;
     }
 
-    protected VolumePercentChange(BarSeries barSeries, int n) {
+    protected VolumePercentChange(final BarSeries barSeries, final int n) {
         super(volume(barSeries), n);
     }
 }

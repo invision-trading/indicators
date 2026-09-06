@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.operation.unary;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 
 import java.time.Instant;
@@ -15,12 +16,13 @@ import static trade.invision.indicators.indicators.operation.unary.UnaryOperatio
  * {@link InstantUnaryOperations} provides convenience static methods for creating {@link Instant}
  * {@link UnaryOperation} {@link Indicator}s.
  */
+@NullMarked
 public final class InstantUnaryOperations {
 
     /**
      * Calls {@link #zeroTime(Indicator, ZoneId)} with <code>zoneId</code> set to {@link ZoneOffset#UTC}.
      */
-    public static Indicator<Instant> zeroTime(Indicator<Instant> operand) {
+    public static Indicator<Instant> zeroTime(final Indicator<Instant> operand) {
         return zeroTime(operand, UTC);
     }
 
@@ -35,14 +37,14 @@ public final class InstantUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Instant> zeroTime(Indicator<Instant> operand, ZoneId zoneId) {
+    public static Indicator<Instant> zeroTime(final Indicator<Instant> operand, final ZoneId zoneId) {
         return unaryOperation(o -> o.atZone(zoneId).with(LocalTime.MIN).toInstant(), operand);
     }
 
     /**
      * @see #epochDate(Indicator)
      */
-    public static Indicator<Instant> zeroDate(Indicator<Instant> operand) {
+    public static Indicator<Instant> zeroDate(final Indicator<Instant> operand) {
         return epochDate(operand);
     }
 
@@ -56,7 +58,7 @@ public final class InstantUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Instant> epochDate(Indicator<Instant> operand) {
+    public static Indicator<Instant> epochDate(final Indicator<Instant> operand) {
         return unaryOperation(o -> o.atZone(UTC).with(LocalDate.EPOCH).toInstant(), operand);
     }
 }

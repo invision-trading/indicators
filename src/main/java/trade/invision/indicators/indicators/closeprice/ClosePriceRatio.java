@@ -21,7 +21,7 @@ public class ClosePriceRatio extends PreviousRatio {
     /**
      * Calls {@link #closePriceRatio(BarSeries, int)} with <code>n</code> set to <code>1</code>.
      */
-    public static ClosePriceRatio closePriceRatio(BarSeries barSeries) {
+    public static ClosePriceRatio closePriceRatio(final BarSeries barSeries) {
         return closePriceRatio(barSeries, 1);
     }
 
@@ -31,7 +31,7 @@ public class ClosePriceRatio extends PreviousRatio {
      * @param barSeries the {@link BarSeries}
      * @param n         the previous <i>n</i>-th value to look back at
      */
-    public static ClosePriceRatio closePriceRatio(BarSeries barSeries, int n) {
+    public static ClosePriceRatio closePriceRatio(final BarSeries barSeries, final int n) {
         return CACHE.get(new CacheKey(barSeries, n), key -> new ClosePriceRatio(barSeries, n));
     }
 
@@ -44,7 +44,7 @@ public class ClosePriceRatio extends PreviousRatio {
         int n;
     }
 
-    protected ClosePriceRatio(BarSeries barSeries, int n) {
+    protected ClosePriceRatio(final BarSeries barSeries, final int n) {
         super(close(barSeries), n);
     }
 }

@@ -25,7 +25,7 @@ public class LocalBearishPercentage extends AbstractLocalBullishBearishPercentag
      * @param barSeries the {@link BarSeries}
      * @param length    the number of values to look back at
      */
-    public static LocalBearishPercentage localBearishPercentage(BarSeries barSeries, int length) {
+    public static LocalBearishPercentage localBearishPercentage(final BarSeries barSeries, final int length) {
         return CACHE.get(new CacheKey(barSeries, length), key -> new LocalBearishPercentage(barSeries, length));
     }
 
@@ -38,7 +38,7 @@ public class LocalBearishPercentage extends AbstractLocalBullishBearishPercentag
         int length;
     }
 
-    protected LocalBearishPercentage(BarSeries barSeries, int length) {
+    protected LocalBearishPercentage(final BarSeries barSeries, final int length) {
         super(barSeries, length, false);
     }
 }

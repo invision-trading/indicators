@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.draw;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.num.Num;
@@ -13,6 +14,7 @@ import static trade.invision.indicators.indicators.extrema.local.LocalMinimum.lo
  * {@link AbstractDrawupDrawdown} is an abstract {@link Num} {@link Indicator} for local/global drawup/drawdown
  * percentage/difference {@link Indicator}s.
  */
+@NullMarked
 public abstract class AbstractDrawupDrawdown extends Indicator<Num> {
 
     private final Indicator<Num> indicator;
@@ -28,8 +30,8 @@ public abstract class AbstractDrawupDrawdown extends Indicator<Num> {
      * @param drawup     <code>true</code> for drawup, <code>false</code> for drawdown
      * @param percentage <code>true</code> for percentage, <code>false</code> for difference
      */
-    protected AbstractDrawupDrawdown(Indicator<Num> indicator, @Nullable Integer length,
-            boolean drawup, boolean percentage) {
+    protected AbstractDrawupDrawdown(final Indicator<Num> indicator, final @Nullable Integer length,
+            final boolean drawup, final boolean percentage) {
         super(indicator.getSeries(), 0);
         this.indicator = indicator;
         this.drawup = drawup;
@@ -42,10 +44,10 @@ public abstract class AbstractDrawupDrawdown extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
-        final Num extremaValue = extremaIndicator.getValue(index);
-        final Num currentValue = indicator.getValue(index);
-        final Num value = percentage ? currentValue.divide(extremaValue).decrement() :
+    protected Num calculate(final long index) {
+        final var extremaValue = extremaIndicator.getValue(index);
+        final var currentValue = indicator.getValue(index);
+        final var value = percentage ? currentValue.divide(extremaValue).decrement() :
                 currentValue.subtract(extremaValue);
         return drawup ? numOfZero().maximum(value) : numOfZero().minimum(value);
     }

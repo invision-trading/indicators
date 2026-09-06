@@ -20,7 +20,7 @@ public class RealBody extends Indicator<Num> {
     /**
      * @see #realBody(BarSeries)
      */
-    public static RealBody rb(BarSeries barSeries) {
+    public static RealBody rb(final BarSeries barSeries) {
         return realBody(barSeries);
     }
 
@@ -29,7 +29,7 @@ public class RealBody extends Indicator<Num> {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static RealBody realBody(BarSeries barSeries) {
+    public static RealBody realBody(final BarSeries barSeries) {
         return CACHE.get(new CacheKey(barSeries), key -> new RealBody(barSeries));
     }
 
@@ -43,14 +43,14 @@ public class RealBody extends Indicator<Num> {
 
     private final BarSeries barSeries;
 
-    protected RealBody(BarSeries barSeries) {
+    protected RealBody(final BarSeries barSeries) {
         super(barSeries, 0);
         this.barSeries = barSeries;
     }
 
     @Override
-    protected Num calculate(long index) {
-        final Bar bar = barSeries.get(index);
+    protected Num calculate(final long index) {
+        final var bar = barSeries.get(index);
         return bar.getClose().subtract(bar.getOpen());
     }
 }

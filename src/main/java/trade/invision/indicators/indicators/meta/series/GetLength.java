@@ -21,7 +21,7 @@ public class GetLength extends CachingIndicator<Num> { // Cache so same `index` 
      *
      * @param series the {@link #getSeries()}
      */
-    public static GetLength getLength(Series<?> series) {
+    public static GetLength getLength(final Series<?> series) {
         return CACHE.get(new CacheKey(series), key -> new GetLength(series));
     }
 
@@ -33,12 +33,12 @@ public class GetLength extends CachingIndicator<Num> { // Cache so same `index` 
         Series<?> series;
     }
 
-    protected GetLength(Series<?> series) {
+    protected GetLength(final Series<?> series) {
         super(series, 0);
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return numOf(series.getLength());
     }
 }

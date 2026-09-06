@@ -29,7 +29,7 @@ public class ChaikinMoneyFlow extends Indicator<Num> {
     /**
      * @see #chaikinMoneyFlow(BarSeries, int)
      */
-    public static ChaikinMoneyFlow cmf(BarSeries barSeries, int length) {
+    public static ChaikinMoneyFlow cmf(final BarSeries barSeries, final int length) {
         return chaikinMoneyFlow(barSeries, length);
     }
 
@@ -39,7 +39,7 @@ public class ChaikinMoneyFlow extends Indicator<Num> {
      * @param barSeries the {@link BarSeries}
      * @param length    the number of values to look back at
      */
-    public static ChaikinMoneyFlow chaikinMoneyFlow(BarSeries barSeries, int length) {
+    public static ChaikinMoneyFlow chaikinMoneyFlow(final BarSeries barSeries, final int length) {
         return CACHE.get(new CacheKey(barSeries, length), key -> new ChaikinMoneyFlow(barSeries, length));
     }
 
@@ -55,16 +55,16 @@ public class ChaikinMoneyFlow extends Indicator<Num> {
     private final CumulativeSum cumulativeNumerator;
     private final CumulativeSum cumulativeVolume;
 
-    protected ChaikinMoneyFlow(BarSeries barSeries, int length) {
+    protected ChaikinMoneyFlow(final BarSeries barSeries, final int length) {
         super(barSeries, length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
-        final Volume volume = volume(barSeries);
+        final var volume = volume(barSeries);
         cumulativeNumerator = cumulativeSum(multiply(closeLocationValue(barSeries), volume), length);
         cumulativeVolume = cumulativeSum(volume, length);
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return cumulativeNumerator.getValue(index).divide(cumulativeVolume.getValue(index));
     }
 }

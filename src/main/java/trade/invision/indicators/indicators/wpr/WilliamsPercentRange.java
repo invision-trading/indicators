@@ -26,7 +26,7 @@ public class WilliamsPercentRange extends Indicator<Num> {
     /**
      * @see #williamsPercentRange(Indicator, int)
      */
-    public static WilliamsPercentRange wpr(Indicator<Num> indicator, int length) {
+    public static WilliamsPercentRange wpr(final Indicator<Num> indicator, final int length) {
         return williamsPercentRange(indicator, length);
     }
 
@@ -36,7 +36,7 @@ public class WilliamsPercentRange extends Indicator<Num> {
      * @param indicator the {@link Indicator}
      * @param length    the number of values to look back at (typically 14)
      */
-    public static WilliamsPercentRange williamsPercentRange(Indicator<Num> indicator, int length) {
+    public static WilliamsPercentRange williamsPercentRange(final Indicator<Num> indicator, final int length) {
         return CACHE.get(new CacheKey(indicator, length), key -> new WilliamsPercentRange(indicator, length));
     }
 
@@ -54,7 +54,7 @@ public class WilliamsPercentRange extends Indicator<Num> {
     private final LocalMinimum lowestLow;
     private final Num negativeHundred;
 
-    protected WilliamsPercentRange(Indicator<Num> indicator, int length) {
+    protected WilliamsPercentRange(final Indicator<Num> indicator, final int length) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         this.indicator = indicator;
@@ -64,10 +64,10 @@ public class WilliamsPercentRange extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
-        final Num value = indicator.getValue(index);
-        final Num highestHighValue = highestHigh.getValue(index);
-        final Num lowestLowValue = lowestLow.getValue(index);
+    protected Num calculate(final long index) {
+        final var value = indicator.getValue(index);
+        final var highestHighValue = highestHigh.getValue(index);
+        final var lowestLowValue = lowestLow.getValue(index);
         return highestHighValue.subtract(value).divide(highestHighValue.subtract(lowestLowValue))
                 .multiply(negativeHundred);
     }

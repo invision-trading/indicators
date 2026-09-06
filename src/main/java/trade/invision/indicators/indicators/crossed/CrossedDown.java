@@ -20,7 +20,7 @@ public class CrossedDown extends CrossedUp {
      * @param first  the first {@link Indicator}
      * @param second the second {@link Indicator}
      */
-    public static CrossedDown crossedDown(Indicator<Num> first, Indicator<Num> second) {
+    public static CrossedDown crossedDown(final Indicator<Num> first, final Indicator<Num> second) {
         return CACHE.get(new CacheKey(first, second), key -> new CrossedDown(first, second));
     }
 
@@ -33,7 +33,7 @@ public class CrossedDown extends CrossedUp {
         Indicator<Num> second;
     }
 
-    protected CrossedDown(Indicator<Num> first, Indicator<Num> second) {
+    protected CrossedDown(final Indicator<Num> first, final Indicator<Num> second) {
         super(second, first);
     }
 }

@@ -18,19 +18,19 @@ public class NumDatapointValue extends CachelessIndicator<Num> {
      *
      * @param numSeries the {@link NumSeries}
      */
-    public static NumDatapointValue valueOf(NumSeries numSeries) {
+    public static NumDatapointValue valueOf(final NumSeries numSeries) {
         return new NumDatapointValue(numSeries);
     }
 
     private final NumSeries numSeries;
 
-    protected NumDatapointValue(NumSeries numSeries) {
+    protected NumDatapointValue(final NumSeries numSeries) {
         super(numSeries, 0);
         this.numSeries = numSeries;
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return numSeries.get(index).getValue();
     }
 }

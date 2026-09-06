@@ -24,7 +24,7 @@ public class GlobalBearishPercentage extends AbstractGlobalBullishBearishPercent
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static GlobalBearishPercentage globalBearishPercentage(BarSeries barSeries) {
+    public static GlobalBearishPercentage globalBearishPercentage(final BarSeries barSeries) {
         return CACHE.get(new CacheKey(barSeries), key -> new GlobalBearishPercentage(barSeries));
     }
 
@@ -36,7 +36,7 @@ public class GlobalBearishPercentage extends AbstractGlobalBullishBearishPercent
         BarSeries barSeries;
     }
 
-    protected GlobalBearishPercentage(BarSeries barSeries) {
+    protected GlobalBearishPercentage(final BarSeries barSeries) {
         super(barSeries, false);
     }
 }

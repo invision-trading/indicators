@@ -21,7 +21,7 @@ public class LocalDrawdownPercentage extends AbstractDrawupDrawdown {
     /**
      * @see #localDrawdownPercentage(Indicator, int)
      */
-    public static LocalDrawdownPercentage dd(Indicator<Num> indicator, int length) {
+    public static LocalDrawdownPercentage dd(final Indicator<Num> indicator, final int length) {
         return localDrawdownPercentage(indicator, length);
     }
 
@@ -31,7 +31,7 @@ public class LocalDrawdownPercentage extends AbstractDrawupDrawdown {
      * @param indicator the {@link Indicator}
      * @param length    the number of values to look back at
      */
-    public static LocalDrawdownPercentage localDrawdownPercentage(Indicator<Num> indicator, int length) {
+    public static LocalDrawdownPercentage localDrawdownPercentage(final Indicator<Num> indicator, final int length) {
         return CACHE.get(new CacheKey(indicator, length), key -> new LocalDrawdownPercentage(indicator, length));
     }
 
@@ -44,7 +44,7 @@ public class LocalDrawdownPercentage extends AbstractDrawupDrawdown {
         int length;
     }
 
-    protected LocalDrawdownPercentage(Indicator<Num> indicator, int length) {
+    protected LocalDrawdownPercentage(final Indicator<Num> indicator, final int length) {
         super(indicator, length, false, true);
     }
 }

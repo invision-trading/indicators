@@ -19,7 +19,7 @@ public class IsCaching extends CachingIndicator<Boolean> { // Cache so same `ind
      *
      * @param indicator the {@link Indicator}
      */
-    public static IsCaching isCaching(Indicator<?> indicator) {
+    public static IsCaching isCaching(final Indicator<?> indicator) {
         return CACHE.get(new CacheKey(indicator), key -> new IsCaching(indicator));
     }
 
@@ -33,13 +33,13 @@ public class IsCaching extends CachingIndicator<Boolean> { // Cache so same `ind
 
     private final Indicator<?> indicator;
 
-    protected IsCaching(Indicator<?> indicator) {
+    protected IsCaching(final Indicator<?> indicator) {
         super(indicator.getSeries(), 0);
         this.indicator = indicator;
     }
 
     @Override
-    protected Boolean calculate(long index) {
+    protected Boolean calculate(final long index) {
         return indicator.isCaching();
     }
 }

@@ -23,7 +23,7 @@ public class CumulativeProduct extends Indicator<Num> {
     /**
      * @see #cumulativeProduct(Indicator, int)
      */
-    public static CumulativeProduct multiplication(Indicator<Num> indicator, int length) {
+    public static CumulativeProduct multiplication(final Indicator<Num> indicator, final int length) {
         return cumulativeProduct(indicator, length);
     }
 
@@ -33,7 +33,7 @@ public class CumulativeProduct extends Indicator<Num> {
      * @param indicator the {@link Num} {@link Indicator}
      * @param length    the number of values to multiply over
      */
-    public static CumulativeProduct cumulativeProduct(Indicator<Num> indicator, int length) {
+    public static CumulativeProduct cumulativeProduct(final Indicator<Num> indicator, final int length) {
         return CACHE.get(new CacheKey(indicator, length), key -> new CumulativeProduct(indicator, length));
     }
 
@@ -49,7 +49,7 @@ public class CumulativeProduct extends Indicator<Num> {
     private final Indicator<Num> indicator;
     private final int length;
 
-    protected CumulativeProduct(Indicator<Num> indicator, int length) {
+    protected CumulativeProduct(final Indicator<Num> indicator, final int length) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         this.indicator = indicator.caching();
@@ -57,9 +57,9 @@ public class CumulativeProduct extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
-        Num product = numOfOne();
-        for (long productIndex = max(0, index - length + 1); productIndex <= index; productIndex++) {
+    protected Num calculate(final long index) {
+        var product = numOfOne();
+        for (var productIndex = max(0, index - length + 1); productIndex <= index; productIndex++) {
             product = product.multiply(indicator.getValue(productIndex));
         }
         return product;

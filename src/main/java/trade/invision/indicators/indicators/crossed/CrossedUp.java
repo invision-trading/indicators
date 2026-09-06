@@ -22,7 +22,7 @@ public class CrossedUp extends Indicator<Boolean> {
      * @param first  the first {@link Indicator}
      * @param second the second {@link Indicator}
      */
-    public static CrossedUp crossedUp(Indicator<Num> first, Indicator<Num> second) {
+    public static CrossedUp crossedUp(final Indicator<Num> first, final Indicator<Num> second) {
         return CACHE.get(new CacheKey(first, second), key -> new CrossedUp(first, second));
     }
 
@@ -38,7 +38,7 @@ public class CrossedUp extends Indicator<Boolean> {
     private final Indicator<Num> first;
     private final Indicator<Num> second;
 
-    protected CrossedUp(Indicator<Num> first, Indicator<Num> second) {
+    protected CrossedUp(final Indicator<Num> first, final Indicator<Num> second) {
         super(first.getSeries(), max(first.getMinimumStableIndex(), second.getMinimumStableIndex()));
         this.first = first.caching();
         this.second = second.caching();

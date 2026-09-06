@@ -16,7 +16,7 @@ public class ConstantArray<T> extends CachelessIndicator<T> {
     /**
      * Calls {@link #constantArray(Series, Collection, boolean)} with {@link Series#listView()} on <code>series</code>.
      */
-    public static <T> ConstantArray<T> constantArray(Series<T> series, boolean loop) {
+    public static <T> ConstantArray<T> constantArray(final Series<T> series, final boolean loop) {
         return constantArray(series, series.listView(), loop);
     }
 
@@ -25,7 +25,7 @@ public class ConstantArray<T> extends CachelessIndicator<T> {
      * <code>constantArray</code>.
      */
     @SuppressWarnings("unchecked")
-    public static <T> ConstantArray<T> constantArray(Series<?> series, Collection<T> constantArray, boolean loop) {
+    public static <T> ConstantArray<T> constantArray(final Series<?> series, final Collection<T> constantArray, final boolean loop) {
         return constantArray(series, (T[]) constantArray.toArray(), loop);
     }
 
@@ -33,7 +33,7 @@ public class ConstantArray<T> extends CachelessIndicator<T> {
      * Calls {@link #constantArray(Series, Object[], boolean)} with varargs <code>constantArray</code>.
      */
     @SafeVarargs
-    public static <T> ConstantArray<T> constantArray(Series<?> series, boolean loop, T... constantArray) {
+    public static <T> ConstantArray<T> constantArray(final Series<?> series, final boolean loop, final T... constantArray) {
         return new ConstantArray<>(series, constantArray, loop);
     }
 
@@ -46,21 +46,21 @@ public class ConstantArray<T> extends CachelessIndicator<T> {
      *                      is reached, otherwise the last value of <code>constantArray</code> will be used when the end
      *                      is reached
      */
-    public static <T> ConstantArray<T> constantArray(Series<?> series, T[] constantArray, boolean loop) {
+    public static <T> ConstantArray<T> constantArray(final Series<?> series, final T[] constantArray, final boolean loop) {
         return new ConstantArray<>(series, constantArray, loop);
     }
 
     private final T[] constantArray;
     private final boolean loop;
 
-    protected ConstantArray(Series<?> series, T[] constantArray, boolean loop) {
+    protected ConstantArray(final Series<?> series, final T[] constantArray, final boolean loop) {
         super(series, 0);
         this.constantArray = constantArray;
         this.loop = loop;
     }
 
     @Override
-    protected T calculate(long index) {
+    protected T calculate(final long index) {
         if (loop) {
             return constantArray[(int) (index % (long) constantArray.length)];
         } else {

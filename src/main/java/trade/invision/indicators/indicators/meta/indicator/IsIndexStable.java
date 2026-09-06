@@ -16,19 +16,19 @@ public class IsIndexStable extends CachelessIndicator<Boolean> {
      *
      * @param indicator the {@link Indicator}
      */
-    public static IsIndexStable isIndexStable(Indicator<?> indicator) {
+    public static IsIndexStable isIndexStable(final Indicator<?> indicator) {
         return new IsIndexStable(indicator);
     }
 
     private final int stableIndex;
 
-    protected IsIndexStable(Indicator<?> indicator) {
+    protected IsIndexStable(final Indicator<?> indicator) {
         super(indicator.getSeries(), 0);
         stableIndex = indicator.getMinimumStableIndex();
     }
 
     @Override
-    protected Boolean calculate(long index) {
+    protected Boolean calculate(final long index) {
         return index >= stableIndex;
     }
 }

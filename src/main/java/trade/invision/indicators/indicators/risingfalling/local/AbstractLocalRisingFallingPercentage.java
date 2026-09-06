@@ -25,7 +25,7 @@ abstract class AbstractLocalRisingFallingPercentage extends Indicator<Num> {
      * @param length    the number of values to look back at
      * @param rising    <code>true</code> for rising, <code>false</code> for falling
      */
-    protected AbstractLocalRisingFallingPercentage(Indicator<Num> indicator, int length, boolean rising) {
+    protected AbstractLocalRisingFallingPercentage(final Indicator<Num> indicator, final int length, final boolean rising) {
         super(indicator.getSeries(), 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         this.indicator = indicator.caching();
@@ -34,12 +34,12 @@ abstract class AbstractLocalRisingFallingPercentage extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         // TODO this can be optimized similar to `CumulativeSum`.
-        final long startIndex = max(1, index - length + 1);
-        final long observations = index - startIndex + 1;
-        int count = 0;
-        for (long indicatorIndex = startIndex; indicatorIndex <= index; indicatorIndex++) {
+        final var startIndex = max(1, index - length + 1);
+        final var observations = index - startIndex + 1;
+        var count = 0;
+        for (var indicatorIndex = startIndex; indicatorIndex <= index; indicatorIndex++) {
             if (predicate.test(indicator.getValue(indicatorIndex), indicator.getValue(indicatorIndex - 1))) {
                 count++;
             }

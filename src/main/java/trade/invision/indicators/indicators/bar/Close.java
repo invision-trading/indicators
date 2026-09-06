@@ -18,7 +18,7 @@ public class Close extends CachelessIndicator<Num> {
     /**
      * @see #close(BarSeries)
      */
-    public static Close c(BarSeries barSeries) {
+    public static Close c(final BarSeries barSeries) {
         return close(barSeries);
     }
 
@@ -27,19 +27,19 @@ public class Close extends CachelessIndicator<Num> {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static Close close(BarSeries barSeries) {
+    public static Close close(final BarSeries barSeries) {
         return new Close(barSeries);
     }
 
     private final BarSeries barSeries;
 
-    protected Close(BarSeries barSeries) {
+    protected Close(final BarSeries barSeries) {
         super(barSeries, 0);
         this.barSeries = barSeries;
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return barSeries.get(index).getClose();
     }
 }

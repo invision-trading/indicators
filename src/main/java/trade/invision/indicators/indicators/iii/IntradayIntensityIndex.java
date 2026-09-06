@@ -21,7 +21,7 @@ public class IntradayIntensityIndex extends Indicator<Num> {
     /**
      * @see #intradayIntensityIndex(BarSeries)
      */
-    public static IntradayIntensityIndex iii(BarSeries barSeries) {
+    public static IntradayIntensityIndex iii(final BarSeries barSeries) {
         return intradayIntensityIndex(barSeries);
     }
 
@@ -30,7 +30,7 @@ public class IntradayIntensityIndex extends Indicator<Num> {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static IntradayIntensityIndex intradayIntensityIndex(BarSeries barSeries) {
+    public static IntradayIntensityIndex intradayIntensityIndex(final BarSeries barSeries) {
         return CACHE.get(new CacheKey(barSeries), key -> new IntradayIntensityIndex(barSeries));
     }
 
@@ -44,18 +44,18 @@ public class IntradayIntensityIndex extends Indicator<Num> {
 
     private final BarSeries barSeries;
 
-    protected IntradayIntensityIndex(BarSeries barSeries) {
+    protected IntradayIntensityIndex(final BarSeries barSeries) {
         super(barSeries, 0);
         this.barSeries = barSeries;
     }
 
     @Override
-    protected Num calculate(long index) {
-        final Bar bar = barSeries.get(index);
-        final Num close = bar.getClose();
-        final Num high = bar.getHigh();
-        final Num low = bar.getLow();
-        final Num volume = bar.getVolume();
+    protected Num calculate(final long index) {
+        final var bar = barSeries.get(index);
+        final var close = bar.getClose();
+        final var high = bar.getHigh();
+        final var low = bar.getLow();
+        final var volume = bar.getVolume();
         return numOfTwo().multiply(close).subtract(high).subtract(low).divide(high.subtract(low).multiply(volume));
     }
 }

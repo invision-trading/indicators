@@ -23,19 +23,19 @@ abstract class AbstractGlobalBullishBearishPercentage extends RecursiveIndicator
      * @param barSeries the {@link BarSeries}
      * @param bullish   <code>true</code> for {@link Bar#isBullish()}, <code>false</code> for {@link Bar#isBearish()}
      */
-    protected AbstractGlobalBullishBearishPercentage(BarSeries barSeries, boolean bullish) {
+    protected AbstractGlobalBullishBearishPercentage(final BarSeries barSeries, final boolean bullish) {
         super(barSeries, 0);
         this.barSeries = barSeries;
         predicate = bullish ? Bar::isBullish : Bar::isBearish;
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         if (index == 0) {
             return predicate.test(barSeries.get(index)) ? numOfOne() : numOfZero();
         }
-        final Num previousValue = getValue(index - 1);
-        Num count = previousValue.multiply(index);
+        final var previousValue = getValue(index - 1);
+        var count = previousValue.multiply(index);
         if (predicate.test(barSeries.get(index))) {
             count = count.increment();
         }

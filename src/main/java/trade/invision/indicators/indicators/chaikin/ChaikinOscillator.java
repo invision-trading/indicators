@@ -28,7 +28,7 @@ public class ChaikinOscillator extends Indicator<Num> {
     /**
      * @see #chaikinOscillator(BarSeries, int, int, Num)
      */
-    public static ChaikinOscillator co(BarSeries barSeries, int shortEmaLength, int longEmaLength, Num smoothing) {
+    public static ChaikinOscillator co(final BarSeries barSeries, final int shortEmaLength, final int longEmaLength, final Num smoothing) {
         return chaikinOscillator(barSeries, shortEmaLength, longEmaLength, smoothing);
     }
 
@@ -40,8 +40,8 @@ public class ChaikinOscillator extends Indicator<Num> {
      * @param longEmaLength  the length of the long EMA (typically 10)
      * @param smoothing      the smoothing factor for the EMA (typically 2)
      */
-    public static ChaikinOscillator chaikinOscillator(BarSeries barSeries, int shortEmaLength, int longEmaLength,
-            Num smoothing) {
+    public static ChaikinOscillator chaikinOscillator(final BarSeries barSeries, final int shortEmaLength, final int longEmaLength,
+            final Num smoothing) {
         return CACHE.get(new CacheKey(barSeries, shortEmaLength, longEmaLength, smoothing),
                 key -> new ChaikinOscillator(barSeries, shortEmaLength, longEmaLength, smoothing));
     }
@@ -61,7 +61,7 @@ public class ChaikinOscillator extends Indicator<Num> {
     private final ExponentialMovingAverage emaShort;
     private final ExponentialMovingAverage emaLong;
 
-    protected ChaikinOscillator(BarSeries barSeries, int shortEmaLength, int longEmaLength, Num smoothing) {
+    protected ChaikinOscillator(final BarSeries barSeries, final int shortEmaLength, final int longEmaLength, final Num smoothing) {
         super(barSeries, max(shortEmaLength, longEmaLength));
         checkArgument(shortEmaLength > 0, "`shortEmaLength` must be greater than zero!");
         checkArgument(longEmaLength > 0, "`longEmaLength` must be greater than zero!");
@@ -71,7 +71,7 @@ public class ChaikinOscillator extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return emaShort.getValue(index).subtract(emaLong.getValue(index));
     }
 }

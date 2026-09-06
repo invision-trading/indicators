@@ -24,7 +24,7 @@ public class Variance extends Indicator<Num> {
     /**
      * @see #variance(Indicator, int, boolean)
      */
-    public static Variance var(Indicator<Num> indicator, int length, boolean unbiased) {
+    public static Variance var(final Indicator<Num> indicator, final int length, final boolean unbiased) {
         return variance(indicator, length, unbiased);
     }
 
@@ -36,7 +36,7 @@ public class Variance extends Indicator<Num> {
      * @param unbiased  <code>true</code> to use <code>n - 1</code> (unbiased) for the divisor in the variance
      *                  calculation, <code>false</code> to use <code>n</code> (biased)
      */
-    public static Variance variance(Indicator<Num> indicator, int length, boolean unbiased) {
+    public static Variance variance(final Indicator<Num> indicator, final int length, final boolean unbiased) {
         return CACHE.get(new CacheKey(indicator, length, unbiased), key -> new Variance(indicator, length, unbiased));
     }
 
@@ -55,7 +55,7 @@ public class Variance extends Indicator<Num> {
     private final boolean unbiased;
     private final SimpleMovingAverage sma;
 
-    protected Variance(Indicator<Num> indicator, int length, boolean unbiased) {
+    protected Variance(final Indicator<Num> indicator, final int length, final boolean unbiased) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         this.indicator = indicator.caching();
@@ -65,12 +65,12 @@ public class Variance extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
-        final long startIndex = max(0, index - length + 1);
-        final long observations = index - startIndex + 1;
-        final Num average = sma.getValue(index);
-        Num variance = numOfZero();
-        for (long indicatorIndex = startIndex; indicatorIndex <= index; indicatorIndex++) {
+    protected Num calculate(final long index) {
+        final var startIndex = max(0, index - length + 1);
+        final var observations = index - startIndex + 1;
+        final var average = sma.getValue(index);
+        var variance = numOfZero();
+        for (var indicatorIndex = startIndex; indicatorIndex <= index; indicatorIndex++) {
             variance = variance.add(indicator.getValue(indicatorIndex).subtract(average).square());
         }
         return variance.divide(unbiased ? max(1, observations - 1) : observations);

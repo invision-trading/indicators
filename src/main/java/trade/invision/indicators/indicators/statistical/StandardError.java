@@ -23,7 +23,7 @@ public class StandardError extends Indicator<Num> {
     /**
      * @see #standardError(Indicator, int, boolean)
      */
-    public static StandardError stderr(Indicator<Num> indicator, int length, boolean unbiased) {
+    public static StandardError stderr(final Indicator<Num> indicator, final int length, final boolean unbiased) {
         return standardError(indicator, length, unbiased);
     }
 
@@ -35,7 +35,7 @@ public class StandardError extends Indicator<Num> {
      * @param unbiased  <code>true</code> to use <code>n - 1</code> (unbiased) for the divisor in the
      *                  standard error calculation, <code>false</code> to use <code>n</code> (biased)
      */
-    public static StandardError standardError(Indicator<Num> indicator, int length, boolean unbiased) {
+    public static StandardError standardError(final Indicator<Num> indicator, final int length, final boolean unbiased) {
         return CACHE.get(new CacheKey(indicator, length, unbiased),
                 key -> new StandardError(indicator, length, unbiased));
     }
@@ -53,7 +53,7 @@ public class StandardError extends Indicator<Num> {
     private final int length;
     private final StandardDeviation standardDeviation;
 
-    protected StandardError(Indicator<Num> indicator, int length, boolean unbiased) {
+    protected StandardError(final Indicator<Num> indicator, final int length, final boolean unbiased) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         this.length = length;
@@ -61,9 +61,9 @@ public class StandardError extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
-        final long startIndex = max(0, index - length + 1);
-        final long observations = index - startIndex + 1;
+    protected Num calculate(final long index) {
+        final var startIndex = max(0, index - length + 1);
+        final var observations = index - startIndex + 1;
         return standardDeviation.getValue(index).divide(numOf(observations).squareRoot());
     }
 }

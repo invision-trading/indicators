@@ -24,7 +24,7 @@ public class StandardScore extends Indicator<Num> {
     /**
      * @see #standardScore(Indicator, int, boolean)
      */
-    public static StandardScore zScore(Indicator<Num> indicator, int length, boolean unbiased) {
+    public static StandardScore zScore(final Indicator<Num> indicator, final int length, final boolean unbiased) {
         return standardScore(indicator, length, unbiased);
     }
 
@@ -36,7 +36,7 @@ public class StandardScore extends Indicator<Num> {
      * @param unbiased  <code>true</code> to use <code>n - 1</code> (unbiased) for the divisor in the
      *                  standard score calculation, <code>false</code> to use <code>n</code> (biased)
      */
-    public static StandardScore standardScore(Indicator<Num> indicator, int length, boolean unbiased) {
+    public static StandardScore standardScore(final Indicator<Num> indicator, final int length, final boolean unbiased) {
         return CACHE.get(new CacheKey(indicator, length, unbiased),
                 key -> new StandardScore(indicator, length, unbiased));
     }
@@ -55,7 +55,7 @@ public class StandardScore extends Indicator<Num> {
     private final SimpleMovingAverage sma;
     private final StandardDeviation standardDeviation;
 
-    protected StandardScore(Indicator<Num> indicator, int length, boolean unbiased) {
+    protected StandardScore(final Indicator<Num> indicator, final int length, final boolean unbiased) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         this.indicator = indicator;
@@ -64,7 +64,7 @@ public class StandardScore extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return indicator.getValue(index).subtract(sma.getValue(index)).divide(standardDeviation.getValue(index));
     }
 }

@@ -22,7 +22,7 @@ public class LinearlyWeightedMovingAverage extends Indicator<Num> {
     /**
      * @see #linearlyWeightedMovingAverage(Indicator, int)
      */
-    public static LinearlyWeightedMovingAverage lwma(Indicator<Num> indicator, int length) {
+    public static LinearlyWeightedMovingAverage lwma(final Indicator<Num> indicator, final int length) {
         return linearlyWeightedMovingAverage(indicator, length);
     }
 
@@ -32,7 +32,7 @@ public class LinearlyWeightedMovingAverage extends Indicator<Num> {
      * @param indicator the {@link Indicator}
      * @param length    the number of values to look back at
      */
-    public static LinearlyWeightedMovingAverage linearlyWeightedMovingAverage(Indicator<Num> indicator, int length) {
+    public static LinearlyWeightedMovingAverage linearlyWeightedMovingAverage(final Indicator<Num> indicator, final int length) {
         return CACHE.get(new CacheKey(indicator, length), key -> new LinearlyWeightedMovingAverage(indicator, length));
     }
 
@@ -49,7 +49,7 @@ public class LinearlyWeightedMovingAverage extends Indicator<Num> {
     private final Indicator<Num> indicator;
     private final int length;
 
-    protected LinearlyWeightedMovingAverage(Indicator<Num> indicator, int length) {
+    protected LinearlyWeightedMovingAverage(final Indicator<Num> indicator, final int length) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         this.indicator = indicator.caching();
@@ -57,12 +57,12 @@ public class LinearlyWeightedMovingAverage extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
-        Num weightedSum = numOfZero();
+    protected Num calculate(final long index) {
+        var weightedSum = numOfZero();
         long sumOfWeights = 0;
-        final long loopLength = min(index + 1, length);
-        long indicatorIndex = index;
-        for (long loopIndex = loopLength; loopIndex > 0; loopIndex--) {
+        final var loopLength = min(index + 1, length);
+        var indicatorIndex = index;
+        for (var loopIndex = loopLength; loopIndex > 0; loopIndex--) {
             weightedSum = weightedSum.add(indicator.getValue(indicatorIndex).multiply(loopIndex));
             sumOfWeights += loopIndex;
             indicatorIndex--;

@@ -23,8 +23,8 @@ public class MovingAverageDistanceDifference extends Indicator<Num> {
     /**
      * @see #movingAverageDistanceDifference(Indicator, int, MovingAverageSupplier)
      */
-    public static MovingAverageDistanceDifference madd(Indicator<Num> indicator, int length,
-            MovingAverageSupplier movingAverageSupplier) {
+    public static MovingAverageDistanceDifference madd(final Indicator<Num> indicator, final int length,
+            final MovingAverageSupplier movingAverageSupplier) {
         return movingAverageDistanceDifference(indicator, length, movingAverageSupplier);
     }
 
@@ -35,8 +35,8 @@ public class MovingAverageDistanceDifference extends Indicator<Num> {
      * @param length                the number of values to look back at
      * @param movingAverageSupplier the {@link MovingAverageSupplier}
      */
-    public static MovingAverageDistanceDifference movingAverageDistanceDifference(Indicator<Num> indicator, int length,
-            MovingAverageSupplier movingAverageSupplier) {
+    public static MovingAverageDistanceDifference movingAverageDistanceDifference(final Indicator<Num> indicator, final int length,
+            final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(indicator, length, movingAverageSupplier),
                 key -> new MovingAverageDistanceDifference(indicator, length, movingAverageSupplier));
     }
@@ -55,8 +55,8 @@ public class MovingAverageDistanceDifference extends Indicator<Num> {
     private final Indicator<Num> indicator;
     private final Indicator<Num> ma;
 
-    protected MovingAverageDistanceDifference(Indicator<Num> indicator, int length,
-            MovingAverageSupplier movingAverageSupplier) {
+    protected MovingAverageDistanceDifference(final Indicator<Num> indicator, final int length,
+            final MovingAverageSupplier movingAverageSupplier) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         this.indicator = indicator;
@@ -64,7 +64,7 @@ public class MovingAverageDistanceDifference extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return indicator.getValue(index).subtract(ma.getValue(index));
     }
 }

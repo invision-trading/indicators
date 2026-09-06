@@ -25,7 +25,7 @@ public class LeastSquaresMovingAverage extends Indicator<Num> {
     /**
      * @see #leastSquaresMovingAverage(Indicator, int)
      */
-    public static LeastSquaresMovingAverage lsma(Indicator<Num> indicator, int length) {
+    public static LeastSquaresMovingAverage lsma(final Indicator<Num> indicator, final int length) {
         return leastSquaresMovingAverage(indicator, length);
     }
 
@@ -35,7 +35,7 @@ public class LeastSquaresMovingAverage extends Indicator<Num> {
      * @param indicator the {@link Indicator}
      * @param length    the number of values to look back at
      */
-    public static LeastSquaresMovingAverage leastSquaresMovingAverage(Indicator<Num> indicator, int length) {
+    public static LeastSquaresMovingAverage leastSquaresMovingAverage(final Indicator<Num> indicator, final int length) {
         return CACHE.get(new CacheKey(indicator, length), key -> new LeastSquaresMovingAverage(indicator, length));
     }
 
@@ -50,14 +50,14 @@ public class LeastSquaresMovingAverage extends Indicator<Num> {
 
     private final Indicator<Num> linearRegressionY;
 
-    protected LeastSquaresMovingAverage(Indicator<Num> indicator, int length) {
+    protected LeastSquaresMovingAverage(final Indicator<Num> indicator, final int length) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         linearRegressionY = linearRegressionY(indicator, length);
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return linearRegressionY.getValue(index);
     }
 }

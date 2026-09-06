@@ -25,8 +25,8 @@ public class MovingVolumeWeightedAveragePrice extends Indicator<Num> {
     /**
      * @see #movingVolumeWeightedAveragePrice(BarSeries, int, MovingAverageSupplier)
      */
-    public static MovingVolumeWeightedAveragePrice mvwap(BarSeries barSeries, int length,
-            MovingAverageSupplier movingAverageSupplier) {
+    public static MovingVolumeWeightedAveragePrice mvwap(final BarSeries barSeries, final int length,
+            final MovingAverageSupplier movingAverageSupplier) {
         return movingVolumeWeightedAveragePrice(barSeries, length, movingAverageSupplier);
     }
 
@@ -37,8 +37,8 @@ public class MovingVolumeWeightedAveragePrice extends Indicator<Num> {
      * @param length                the number of values to look back at
      * @param movingAverageSupplier the {@link MovingAverageSupplier}
      */
-    public static MovingVolumeWeightedAveragePrice movingVolumeWeightedAveragePrice(BarSeries barSeries, int length,
-            MovingAverageSupplier movingAverageSupplier) {
+    public static MovingVolumeWeightedAveragePrice movingVolumeWeightedAveragePrice(final BarSeries barSeries, final int length,
+            final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(barSeries, length, movingAverageSupplier),
                 key -> new MovingVolumeWeightedAveragePrice(barSeries, length, movingAverageSupplier));
     }
@@ -56,15 +56,15 @@ public class MovingVolumeWeightedAveragePrice extends Indicator<Num> {
 
     private final Indicator<Num> averagingIndicator;
 
-    protected MovingVolumeWeightedAveragePrice(BarSeries barSeries, int length,
-            MovingAverageSupplier movingAverageSupplier) {
+    protected MovingVolumeWeightedAveragePrice(final BarSeries barSeries, final int length,
+            final MovingAverageSupplier movingAverageSupplier) {
         super(barSeries, length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         averagingIndicator = movingAverageSupplier.supply(volumeWeightedAveragePrice(barSeries, length), length);
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return averagingIndicator.getValue(index);
     }
 }

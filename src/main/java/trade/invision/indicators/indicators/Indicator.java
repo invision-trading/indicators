@@ -44,7 +44,7 @@ public abstract class Indicator<@ImmutableTypeParameter T> {
      * @param series             the {@link #getSeries()}
      * @param minimumStableIndex the {@link #getMinimumStableIndex()}
      */
-    public Indicator(Series<?> series, int minimumStableIndex) {
+    public Indicator(final Series<?> series, final int minimumStableIndex) {
         this.series = series;
         this.minimumStableIndex = minimumStableIndex;
         cachedIndex = -1;
@@ -80,7 +80,7 @@ public abstract class Indicator<@ImmutableTypeParameter T> {
      *
      * @see #caching()
      */
-    public T getValue(long index) {
+    public T getValue(final long index) {
         if (index > series.getEndIndex()) {
             return calculate(index);
         } else if (index < series.getStartIndex()) {
@@ -91,7 +91,7 @@ public abstract class Indicator<@ImmutableTypeParameter T> {
             T value;
             if (cacheSeries != null) {
                 // Ensure the `cacheSeries` indices follow the `series` indices.
-                for (long count = cacheSeries.getEndIndex(); count < series.getEndIndex(); count++) {
+                for (var count = cacheSeries.getEndIndex(); count < series.getEndIndex(); count++) {
                     cacheSeries.add(null);
                 }
                 if (index == series.getEndIndex() && series.getAddCallCount() != cachedAddCallCount) {
@@ -120,7 +120,7 @@ public abstract class Indicator<@ImmutableTypeParameter T> {
             super(series.getMaximumLength());
         }
 
-        private void set(long index, T value) {
+        private void set(final long index, final T value) {
             values.set((int) (index - startIndex), value);
         }
     }
@@ -167,28 +167,28 @@ public abstract class Indicator<@ImmutableTypeParameter T> {
     /**
      * Convenience method for {@link #getSeries()} {@link Series#getNumFactory()} {@link NumFactory#of(Number)}.
      */
-    protected Num numOf(Number number) {
+    protected Num numOf(final Number number) {
         return series.getNumFactory().of(number);
     }
 
     /**
      * Convenience method for {@link #getSeries()} {@link Series#getNumFactory()} {@link NumFactory#of(BigDecimal)}.
      */
-    protected Num numOf(BigDecimal bigDecimal) {
+    protected Num numOf(final BigDecimal bigDecimal) {
         return series.getNumFactory().of(bigDecimal);
     }
 
     /**
      * Convenience method for {@link #getSeries()} {@link Series#getNumFactory()} {@link NumFactory#of(String)}.
      */
-    protected Num numOf(String string) {
+    protected Num numOf(final String string) {
         return series.getNumFactory().of(string);
     }
 
     /**
      * Convenience method for {@link #getSeries()} {@link Series#getNumFactory()} {@link NumFactory#of(Num)}.
      */
-    protected Num numOf(Num num) {
+    protected Num numOf(final Num num) {
         return series.getNumFactory().of(num);
     }
 

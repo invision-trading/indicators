@@ -21,7 +21,7 @@ public class VolumeDifference extends PreviousDifference {
     /**
      * Calls {@link #volumePriceDifference(BarSeries, int)} with <code>n</code> set to <code>1</code>.
      */
-    public static VolumeDifference volumePriceDifference(BarSeries barSeries) {
+    public static VolumeDifference volumePriceDifference(final BarSeries barSeries) {
         return volumePriceDifference(barSeries, 1);
     }
 
@@ -31,7 +31,7 @@ public class VolumeDifference extends PreviousDifference {
      * @param barSeries the {@link BarSeries}
      * @param n         the previous <i>n</i>-th value to look back at
      */
-    public static VolumeDifference volumePriceDifference(BarSeries barSeries, int n) {
+    public static VolumeDifference volumePriceDifference(final BarSeries barSeries, final int n) {
         return CACHE.get(new CacheKey(barSeries, n), key -> new VolumeDifference(barSeries, n));
     }
 
@@ -44,7 +44,7 @@ public class VolumeDifference extends PreviousDifference {
         int n;
     }
 
-    protected VolumeDifference(BarSeries barSeries, int n) {
+    protected VolumeDifference(final BarSeries barSeries, final int n) {
         super(volume(barSeries), n);
     }
 }

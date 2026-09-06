@@ -21,7 +21,7 @@ public class GlobalMaximum extends AbstractGlobalExtrema {
      *
      * @param indicator the {@link Indicator}
      */
-    public static GlobalMaximum globalMaximum(Indicator<Num> indicator) {
+    public static GlobalMaximum globalMaximum(final Indicator<Num> indicator) {
         return CACHE.get(new CacheKey(indicator), key -> new GlobalMaximum(indicator));
     }
 
@@ -33,7 +33,7 @@ public class GlobalMaximum extends AbstractGlobalExtrema {
         Indicator<Num> indicator;
     }
 
-    protected GlobalMaximum(Indicator<Num> indicator) {
+    protected GlobalMaximum(final Indicator<Num> indicator) {
         super(indicator, true);
     }
 }

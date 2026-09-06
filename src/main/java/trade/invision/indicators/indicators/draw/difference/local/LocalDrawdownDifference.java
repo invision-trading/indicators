@@ -24,7 +24,7 @@ public class LocalDrawdownDifference extends AbstractDrawupDrawdown {
      * @param indicator the {@link Indicator}
      * @param length    the number of values to look back at
      */
-    public static LocalDrawdownDifference localDrawdownDifference(Indicator<Num> indicator, int length) {
+    public static LocalDrawdownDifference localDrawdownDifference(final Indicator<Num> indicator, final int length) {
         return CACHE.get(new CacheKey(indicator, length), key -> new LocalDrawdownDifference(indicator, length));
     }
 
@@ -37,7 +37,7 @@ public class LocalDrawdownDifference extends AbstractDrawupDrawdown {
         int length;
     }
 
-    protected LocalDrawdownDifference(Indicator<Num> indicator, int length) {
+    protected LocalDrawdownDifference(final Indicator<Num> indicator, final int length) {
         super(indicator, length, false, false);
     }
 }

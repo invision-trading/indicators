@@ -69,7 +69,7 @@ public class Series<@ImmutableTypeParameter T> {
      * <code>null</code>, <code>numFactory</code> set to <code>null</code>, and <code>epsilon</code> set to
      * <code>null</code>.
      */
-    public Series(int maximumLength) {
+    public Series(final int maximumLength) {
         this(null, maximumLength, null, null);
     }
 
@@ -77,7 +77,7 @@ public class Series<@ImmutableTypeParameter T> {
      * Calls {@link #Series(Collection, int, NumFactory, Num)} with <code>numFactory</code> set to <code>null</code> and
      * <code>epsilon</code> set to <code>null</code>.
      */
-    public Series(@Nullable Collection<T> initialValues, int maximumLength) {
+    public Series(final @Nullable Collection<T> initialValues, final int maximumLength) {
         this(initialValues, maximumLength, null, null);
     }
 
@@ -85,7 +85,7 @@ public class Series<@ImmutableTypeParameter T> {
      * Calls {@link #Series(Collection, int, NumFactory, Num)} with <code>initialValues</code> set to <code>null</code>
      * and <code>epsilon</code> set to <code>null</code>.
      */
-    public Series(int maximumLength, @Nullable NumFactory numFactory) {
+    public Series(final int maximumLength, final @Nullable NumFactory numFactory) {
         this(null, maximumLength, numFactory, null);
     }
 
@@ -98,8 +98,8 @@ public class Series<@ImmutableTypeParameter T> {
      *                      {@link DecimalNum#decimalNum64Factory()}
      * @param epsilon       the {@link #getEpsilon()}, or <code>null</code> for {@link NumFactory#zero()}
      */
-    public Series(@Nullable Collection<T> initialValues, int maximumLength,
-            @Nullable NumFactory numFactory, @Nullable Num epsilon) {
+    public Series(final @Nullable Collection<T> initialValues, final int maximumLength,
+            final @Nullable NumFactory numFactory, final @Nullable Num epsilon) {
         checkArgument(maximumLength > 0, "`maximumLength` must be greater than zero!");
         this.maximumLength = maximumLength;
         this.numFactory = numFactory != null ? numFactory : decimalNum64Factory();
@@ -121,14 +121,14 @@ public class Series<@ImmutableTypeParameter T> {
     /**
      * Calls {@link #add(Object, boolean)} with <code>replaceLast</code> set to <code>true</code>.
      */
-    public void replaceLast(T value) {
+    public void replaceLast(final T value) {
         add(value, true);
     }
 
     /**
      * Calls {@link #add(Object, boolean)} with <code>replaceLast</code> set to <code>false</code>.
      */
-    public void add(T value) {
+    public void add(final T value) {
         add(value, false);
     }
 
@@ -139,7 +139,7 @@ public class Series<@ImmutableTypeParameter T> {
      * @param replaceLast <code>true</code> to replace the last value in this {@link Series}, <code>false</code> to
      *                    add the value to the end of this {@link Series}
      */
-    public void add(T value, boolean replaceLast) {
+    public void add(final T value, final boolean replaceLast) {
         addCallCount++;
         if (replaceLast && !values.isEmpty()) {
             values.set(values.size() - 1, value);
@@ -166,10 +166,10 @@ public class Series<@ImmutableTypeParameter T> {
      *
      * @throws IndexOutOfBoundsException thrown if the index is outside the range of this {@link Series}
      */
-    public T get(long index) {
+    public T get(final long index) {
         try {
             return values.get((int) max(index - startIndex, 0));
-        } catch (IndexOutOfBoundsException indexOutOfBoundsException) {
+        } catch (final IndexOutOfBoundsException indexOutOfBoundsException) {
             throw new IndexOutOfBoundsException(format("length=%d, startIndex=%d, endIndex=%d, index=%d",
                     getLength(), startIndex, endIndex, index));
         }
@@ -223,28 +223,28 @@ public class Series<@ImmutableTypeParameter T> {
     /**
      * Convenience method for {@link #getNumFactory()} {@link NumFactory#of(Number)}.
      */
-    public Num numOf(Number number) {
+    public Num numOf(final Number number) {
         return numFactory.of(number);
     }
 
     /**
      * Convenience method for {@link #getNumFactory()} {@link NumFactory#of(BigDecimal)}.
      */
-    public Num numOf(BigDecimal bigDecimal) {
+    public Num numOf(final BigDecimal bigDecimal) {
         return numFactory.of(bigDecimal);
     }
 
     /**
      * Convenience method for {@link #getNumFactory()} {@link NumFactory#of(String)}.
      */
-    public Num numOf(String string) {
+    public Num numOf(final String string) {
         return numFactory.of(string);
     }
 
     /**
      * Convenience method for {@link #getNumFactory()} {@link NumFactory#of(Num)}.
      */
-    public Num numOf(Num num) {
+    public Num numOf(final Num num) {
         return numFactory.of(num);
     }
 }

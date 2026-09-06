@@ -23,7 +23,7 @@ public class ClosePricePercentChange extends PreviousPercentChange {
     /**
      * Calls {@link #closePricePercentChange(BarSeries, int)} with <code>n</code> set to <code>1</code>.
      */
-    public static ClosePricePercentChange closePricePercentChange(BarSeries barSeries) {
+    public static ClosePricePercentChange closePricePercentChange(final BarSeries barSeries) {
         return closePricePercentChange(barSeries, 1);
     }
 
@@ -33,7 +33,7 @@ public class ClosePricePercentChange extends PreviousPercentChange {
      * @param barSeries the {@link BarSeries}
      * @param n         the previous <i>n</i>-th value to look back at
      */
-    public static ClosePricePercentChange closePricePercentChange(BarSeries barSeries, int n) {
+    public static ClosePricePercentChange closePricePercentChange(final BarSeries barSeries, final int n) {
         return CACHE.get(new CacheKey(barSeries, n), key -> new ClosePricePercentChange(barSeries, n));
     }
 
@@ -46,7 +46,7 @@ public class ClosePricePercentChange extends PreviousPercentChange {
         int n;
     }
 
-    protected ClosePricePercentChange(BarSeries barSeries, int n) {
+    protected ClosePricePercentChange(final BarSeries barSeries, final int n) {
         super(close(barSeries), n);
     }
 }

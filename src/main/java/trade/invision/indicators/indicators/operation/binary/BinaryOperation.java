@@ -26,8 +26,8 @@ public class BinaryOperation<A, B, R> extends Indicator<R> {
      * @param firstOperand  the first {@link Indicator} operand
      * @param secondOperand the second {@link Indicator} operand
      */
-    public static <A, B, R> BinaryOperation<A, B, R> binaryOperation(BiFunction<A, B, R> operator,
-            Indicator<A> firstOperand, Indicator<B> secondOperand) {
+    public static <A, B, R> BinaryOperation<A, B, R> binaryOperation(final BiFunction<A, B, R> operator,
+            final Indicator<A> firstOperand, final Indicator<B> secondOperand) {
         return new BinaryOperation<>(operator, firstOperand, secondOperand);
     }
 
@@ -35,7 +35,7 @@ public class BinaryOperation<A, B, R> extends Indicator<R> {
     private final Indicator<A> firstOperand;
     private final Indicator<B> secondOperand;
 
-    protected BinaryOperation(BiFunction<A, B, R> operator, Indicator<A> firstOperand, Indicator<B> secondOperand) {
+    protected BinaryOperation(final BiFunction<A, B, R> operator, final Indicator<A> firstOperand, final Indicator<B> secondOperand) {
         super(firstOperand.getSeries(),
                 max(firstOperand.getMinimumStableIndex(), secondOperand.getMinimumStableIndex()));
         this.operator = operator;
@@ -44,7 +44,7 @@ public class BinaryOperation<A, B, R> extends Indicator<R> {
     }
 
     @Override
-    protected R calculate(long index) {
+    protected R calculate(final long index) {
         return operator.apply(firstOperand.getValue(index), secondOperand.getValue(index));
     }
 }

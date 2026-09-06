@@ -8,7 +8,8 @@ import trade.invision.num.Num;
 /**
  * {@link LinearRegressionResult} contains the results for {@link LinearRegression}.
  */
-@Value @Builder(toBuilder = true) @NullMarked
+@Value @Builder(toBuilder = true)
+@NullMarked
 public class LinearRegressionResult {
 
     /**

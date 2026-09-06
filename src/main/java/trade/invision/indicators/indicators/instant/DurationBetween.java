@@ -28,8 +28,8 @@ public class DurationBetween extends Indicator<Num> {
      * @param second the second {@link Indicator}
      * @param unit   the {@link ChronoUnit}
      */
-    public static DurationBetween durationBetween(Indicator<Instant> first, Indicator<Instant> second,
-            ChronoUnit unit) {
+    public static DurationBetween durationBetween(final Indicator<Instant> first, final Indicator<Instant> second,
+            final ChronoUnit unit) {
         return CACHE.get(new CacheKey(first, second, unit), key -> new DurationBetween(first, second, unit));
     }
 
@@ -47,7 +47,7 @@ public class DurationBetween extends Indicator<Num> {
     private final Indicator<Instant> second;
     private final ChronoUnit unit;
 
-    protected DurationBetween(Indicator<Instant> first, Indicator<Instant> second, ChronoUnit unit) {
+    protected DurationBetween(final Indicator<Instant> first, final Indicator<Instant> second, final ChronoUnit unit) {
         super(first.getSeries(), 0);
         this.first = first;
         this.second = second;
@@ -55,7 +55,7 @@ public class DurationBetween extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return numOf(unit.between(first.getValue(index).atZone(UTC), second.getValue(index).atZone(UTC)));
     }
 }

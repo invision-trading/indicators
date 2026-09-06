@@ -20,7 +20,7 @@ public class Overlaps extends Indicator<Boolean> {
      * @param barSeries the {@link BarSeries}
      * @param check     the check {@link BarSeries}
      */
-    public static Overlaps overlaps(BarSeries barSeries, BarSeries check) {
+    public static Overlaps overlaps(final BarSeries barSeries, final BarSeries check) {
         return CACHE.get(new CacheKey(barSeries, check), key -> new Overlaps(barSeries, check));
     }
 
@@ -36,14 +36,14 @@ public class Overlaps extends Indicator<Boolean> {
     private final BarSeries barSeries;
     private final BarSeries check;
 
-    protected Overlaps(BarSeries barSeries, BarSeries check) {
+    protected Overlaps(final BarSeries barSeries, final BarSeries check) {
         super(barSeries, 0);
         this.barSeries = barSeries;
         this.check = check;
     }
 
     @Override
-    protected Boolean calculate(long index) {
+    protected Boolean calculate(final long index) {
         return barSeries.get(index).overlaps(check.get(index));
     }
 }

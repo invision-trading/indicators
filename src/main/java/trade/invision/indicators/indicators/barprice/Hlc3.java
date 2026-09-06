@@ -21,7 +21,7 @@ public class Hlc3 extends Indicator<Num> {
     /**
      * @see #hlc3(BarSeries)
      */
-    public static Hlc3 typicalPrice(BarSeries barSeries) {
+    public static Hlc3 typicalPrice(final BarSeries barSeries) {
         return hlc3(barSeries);
     }
 
@@ -30,7 +30,7 @@ public class Hlc3 extends Indicator<Num> {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static Hlc3 hlc3(BarSeries barSeries) {
+    public static Hlc3 hlc3(final BarSeries barSeries) {
         return CACHE.get(new CacheKey(barSeries), key -> new Hlc3(barSeries));
     }
 
@@ -44,14 +44,14 @@ public class Hlc3 extends Indicator<Num> {
 
     private final BarSeries barSeries;
 
-    protected Hlc3(BarSeries barSeries) {
+    protected Hlc3(final BarSeries barSeries) {
         super(barSeries, 0);
         this.barSeries = barSeries;
     }
 
     @Override
-    protected Num calculate(long index) {
-        final Bar bar = barSeries.get(index);
+    protected Num calculate(final long index) {
+        final var bar = barSeries.get(index);
         return bar.getHigh().add(bar.getLow()).add(bar.getClose()).divide(numOfThree());
     }
 }

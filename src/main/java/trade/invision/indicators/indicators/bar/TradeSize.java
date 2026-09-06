@@ -23,7 +23,7 @@ public class TradeSize extends Indicator<Num> {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static TradeSize tradeSize(BarSeries barSeries) {
+    public static TradeSize tradeSize(final BarSeries barSeries) {
         return CACHE.get(new CacheKey(barSeries), key -> new TradeSize(barSeries));
     }
 
@@ -37,14 +37,14 @@ public class TradeSize extends Indicator<Num> {
 
     private final BarSeries barSeries;
 
-    protected TradeSize(BarSeries barSeries) {
+    protected TradeSize(final BarSeries barSeries) {
         super(barSeries, 0);
         this.barSeries = barSeries;
     }
 
     @Override
-    protected Num calculate(long index) {
-        final Bar bar = barSeries.get(index);
+    protected Num calculate(final long index) {
+        final var bar = barSeries.get(index);
         return bar.getVolume().divide(numOf(bar.getTradeCount())).ifNaN(numOfZero());
     }
 }

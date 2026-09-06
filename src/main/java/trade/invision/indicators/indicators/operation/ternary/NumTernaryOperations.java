@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.operation.ternary;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.num.Num;
 
@@ -9,6 +10,7 @@ import static trade.invision.indicators.indicators.operation.ternary.TernaryOper
  * {@link NumTernaryOperations} provides convenience static methods for creating {@link Num} {@link TernaryOperation}
  * {@link Indicator}s.
  */
+@NullMarked
 public final class NumTernaryOperations {
 
     /**
@@ -23,7 +25,7 @@ public final class NumTernaryOperations {
      *
      * @see TernaryOperation
      */
-    public static Indicator<Num> clamp(Indicator<Num> num, Indicator<Num> minimum, Indicator<Num> maximum) {
+    public static Indicator<Num> clamp(final Indicator<Num> num, final Indicator<Num> minimum, final Indicator<Num> maximum) {
         return ternaryOperation(Num::clamp, num, minimum, maximum);
     }
 
@@ -39,7 +41,7 @@ public final class NumTernaryOperations {
      *
      * @see TernaryOperation
      */
-    public static Indicator<Boolean> isBetween(Indicator<Num> num, Indicator<Num> minimum, Indicator<Num> maximum) {
+    public static Indicator<Boolean> isBetween(final Indicator<Num> num, final Indicator<Num> minimum, final Indicator<Num> maximum) {
         return ternaryOperation((i, min, max) -> i.isGreaterThanOrEqual(min, num.getSeries().getEpsilon()) &&
                 i.isLessThanOrEqual(max, num.getSeries().getEpsilon()), num, minimum, maximum);
     }
@@ -55,8 +57,8 @@ public final class NumTernaryOperations {
      *
      * @see TernaryOperation
      */
-    public static Indicator<Num> ifElse(Indicator<Boolean> conditional,
-            Indicator<Num> trueCondition, Indicator<Num> falseCondition) {
+    public static Indicator<Num> ifElse(final Indicator<Boolean> conditional,
+            final Indicator<Num> trueCondition, final Indicator<Num> falseCondition) {
         return ternaryOperation((c, t, f) -> c ? t : f, conditional, trueCondition, falseCondition);
     }
 }

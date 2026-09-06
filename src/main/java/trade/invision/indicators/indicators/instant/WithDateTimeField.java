@@ -24,8 +24,8 @@ public class WithDateTimeField extends Indicator<Instant> {
      * Calls {@link #withDateTimeField(Indicator, Indicator, ChronoField, ZoneId)} with <code>zoneId</code> set to
      * {@link ZoneOffset#UTC}.
      */
-    public static WithDateTimeField withDateTimeField(Indicator<Instant> base, Indicator<Instant> reference,
-            ChronoField field) {
+    public static WithDateTimeField withDateTimeField(final Indicator<Instant> base, final Indicator<Instant> reference,
+            final ChronoField field) {
         return withDateTimeField(base, reference, field, UTC);
     }
 
@@ -37,8 +37,8 @@ public class WithDateTimeField extends Indicator<Instant> {
      * @param field     the {@link ChronoField}
      * @param zoneId    the {@link ZoneId} to perform the operation in
      */
-    public static WithDateTimeField withDateTimeField(Indicator<Instant> base, Indicator<Instant> reference,
-            ChronoField field, ZoneId zoneId) {
+    public static WithDateTimeField withDateTimeField(final Indicator<Instant> base, final Indicator<Instant> reference,
+            final ChronoField field, final ZoneId zoneId) {
         return CACHE.get(new CacheKey(base, reference, field, zoneId),
                 key -> new WithDateTimeField(base, reference, field, zoneId));
     }
@@ -59,8 +59,8 @@ public class WithDateTimeField extends Indicator<Instant> {
     private final ChronoField field;
     private final ZoneId zoneId;
 
-    protected WithDateTimeField(Indicator<Instant> base, Indicator<Instant> reference, ChronoField field,
-            ZoneId zoneId) {
+    protected WithDateTimeField(final Indicator<Instant> base, final Indicator<Instant> reference, final ChronoField field,
+            final ZoneId zoneId) {
         super(base.getSeries(), 0);
         this.base = base;
         this.reference = reference;
@@ -69,7 +69,7 @@ public class WithDateTimeField extends Indicator<Instant> {
     }
 
     @Override
-    protected Instant calculate(long index) {
+    protected Instant calculate(final long index) {
         return base.getValue(index).atZone(zoneId)
                 .with(field, reference.getValue(index).atZone(zoneId).get(field)).toInstant();
     }

@@ -24,7 +24,7 @@ public class Crossed extends Indicator<Boolean> {
      * @param first  the first {@link Indicator}
      * @param second the second {@link Indicator}
      */
-    public static Crossed crossed(Indicator<Num> first, Indicator<Num> second) {
+    public static Crossed crossed(final Indicator<Num> first, final Indicator<Num> second) {
         return CACHE.get(new CacheKey(first, second), key -> new Crossed(first, second));
     }
 
@@ -40,14 +40,14 @@ public class Crossed extends Indicator<Boolean> {
     private final CrossedUp crossedUp;
     private final CrossedDown crossedDown;
 
-    protected Crossed(Indicator<Num> first, Indicator<Num> second) {
+    protected Crossed(final Indicator<Num> first, final Indicator<Num> second) {
         super(first.getSeries(), max(first.getMinimumStableIndex(), second.getMinimumStableIndex()));
         crossedUp = crossedUp(first, second);
         crossedDown = crossedDown(first, second);
     }
 
     @Override
-    protected Boolean calculate(long index) {
+    protected Boolean calculate(final long index) {
         return crossedUp.getValue(index) || crossedDown.getValue(index);
     }
 }

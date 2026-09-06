@@ -21,7 +21,7 @@ public class CloseLocationValue extends Indicator<Num> {
     /**
      * @see #closeLocationValue(BarSeries)
      */
-    public static CloseLocationValue clv(BarSeries barSeries) {
+    public static CloseLocationValue clv(final BarSeries barSeries) {
         return closeLocationValue(barSeries);
     }
 
@@ -30,7 +30,7 @@ public class CloseLocationValue extends Indicator<Num> {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static CloseLocationValue closeLocationValue(BarSeries barSeries) {
+    public static CloseLocationValue closeLocationValue(final BarSeries barSeries) {
         return CACHE.get(new CacheKey(barSeries), key -> new CloseLocationValue(barSeries));
     }
 
@@ -44,17 +44,17 @@ public class CloseLocationValue extends Indicator<Num> {
 
     private final BarSeries barSeries;
 
-    protected CloseLocationValue(BarSeries barSeries) {
+    protected CloseLocationValue(final BarSeries barSeries) {
         super(barSeries, 0);
         this.barSeries = barSeries;
     }
 
     @Override
-    protected Num calculate(long index) {
-        final Bar bar = barSeries.get(index);
-        final Num low = bar.getLow();
-        final Num high = bar.getHigh();
-        final Num close = bar.getClose();
+    protected Num calculate(final long index) {
+        final var bar = barSeries.get(index);
+        final var low = bar.getLow();
+        final var high = bar.getHigh();
+        final var close = bar.getClose();
         return close.subtract(low).subtract(high.subtract(close)).divide(high.subtract(low));
     }
 }

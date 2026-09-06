@@ -22,7 +22,7 @@ public class StandardDeviation extends Indicator<Num> {
     /**
      * @see #standardDeviation(Indicator, int, boolean)
      */
-    public static StandardDeviation stddev(Indicator<Num> indicator, int length, boolean unbiased) {
+    public static StandardDeviation stddev(final Indicator<Num> indicator, final int length, final boolean unbiased) {
         return standardDeviation(indicator, length, unbiased);
     }
 
@@ -34,7 +34,7 @@ public class StandardDeviation extends Indicator<Num> {
      * @param unbiased  <code>true</code> to use <code>n - 1</code> (unbiased) for the divisor in the standard
      *                  deviation calculation, <code>false</code> to use <code>n</code> (biased)
      */
-    public static StandardDeviation standardDeviation(Indicator<Num> indicator, int length, boolean unbiased) {
+    public static StandardDeviation standardDeviation(final Indicator<Num> indicator, final int length, final boolean unbiased) {
         return CACHE.get(new CacheKey(indicator, length, unbiased),
                 key -> new StandardDeviation(indicator, length, unbiased));
     }
@@ -51,14 +51,14 @@ public class StandardDeviation extends Indicator<Num> {
 
     private final Variance variance;
 
-    protected StandardDeviation(Indicator<Num> indicator, int length, boolean unbiased) {
+    protected StandardDeviation(final Indicator<Num> indicator, final int length, final boolean unbiased) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         variance = variance(indicator, length, unbiased);
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return variance.getValue(index).squareRoot();
     }
 }

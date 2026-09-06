@@ -39,184 +39,185 @@ import static trade.invision.indicators.indicators.ma.wma.WeightedMovingAverage.
 /**
  * {@link MovingAverageSupplier} supplies a moving average {@link Indicator} configured with the given options.
  */
-@Value @Builder(toBuilder = true) @NullMarked
+@Value @Builder(toBuilder = true)
+@NullMarked
 public class MovingAverageSupplier {
 
     /**
-     * Calls {@link MovingAverageSupplierBuilder#build()} on {@link #simpleBuilder()}.
+     * Calls {@link MovingAverageSupplier.Builder#build()} on {@link #simpleBuilder()}.
      */
     public static MovingAverageSupplier simple() {
         return simpleBuilder().build();
     }
 
     /**
-     * Creates a {@link MovingAverageSupplierBuilder} with {@link #getType()} set to {@link MovingAverageType#SIMPLE}.
+     * Creates a {@link MovingAverageSupplier.Builder} with {@link #getType()} set to {@link MovingAverageType#SIMPLE}.
      */
-    public static MovingAverageSupplierBuilder simpleBuilder() {
+    public static MovingAverageSupplier.Builder simpleBuilder() {
         return MovingAverageSupplier.builder().type(SIMPLE);
     }
 
     /**
-     * Calls {@link MovingAverageSupplierBuilder#build()} on {@link #exponentialBuilder()}.
+     * Calls {@link MovingAverageSupplier.Builder#build()} on {@link #exponentialBuilder()}.
      */
     public static MovingAverageSupplier exponential() {
         return exponentialBuilder().build();
     }
 
     /**
-     * Creates a {@link MovingAverageSupplierBuilder} with {@link #getType()} set to
+     * Creates a {@link MovingAverageSupplier.Builder} with {@link #getType()} set to
      * {@link MovingAverageType#EXPONENTIAL}.
      */
-    public static MovingAverageSupplierBuilder exponentialBuilder() {
+    public static MovingAverageSupplier.Builder exponentialBuilder() {
         return MovingAverageSupplier.builder().type(EXPONENTIAL);
     }
 
     /**
-     * Calls {@link MovingAverageSupplierBuilder#build()} on {@link #doubleExponentialBuilder()}.
+     * Calls {@link MovingAverageSupplier.Builder#build()} on {@link #doubleExponentialBuilder()}.
      */
     public static MovingAverageSupplier doubleExponential() {
         return doubleExponentialBuilder().build();
     }
 
     /**
-     * Creates a {@link MovingAverageSupplierBuilder} with {@link #getType()} set to
+     * Creates a {@link MovingAverageSupplier.Builder} with {@link #getType()} set to
      * {@link MovingAverageType#DOUBLE_EXPONENTIAL}.
      */
-    public static MovingAverageSupplierBuilder doubleExponentialBuilder() {
+    public static MovingAverageSupplier.Builder doubleExponentialBuilder() {
         return MovingAverageSupplier.builder().type(DOUBLE_EXPONENTIAL);
     }
 
     /**
-     * Calls {@link MovingAverageSupplierBuilder#build()} on {@link #tripleExponentialBuilder()}.
+     * Calls {@link MovingAverageSupplier.Builder#build()} on {@link #tripleExponentialBuilder()}.
      */
     public static MovingAverageSupplier tripleExponential() {
         return tripleExponentialBuilder().build();
     }
 
     /**
-     * Creates a {@link MovingAverageSupplierBuilder} with {@link #getType()} set to
+     * Creates a {@link MovingAverageSupplier.Builder} with {@link #getType()} set to
      * {@link MovingAverageType#TRIPLE_EXPONENTIAL}.
      */
-    public static MovingAverageSupplierBuilder tripleExponentialBuilder() {
+    public static MovingAverageSupplier.Builder tripleExponentialBuilder() {
         return MovingAverageSupplier.builder().type(TRIPLE_EXPONENTIAL);
     }
 
     /**
-     * Calls {@link MovingAverageSupplierBuilder#build()} on {@link #wellesWilderBuilder()}.
+     * Calls {@link MovingAverageSupplier.Builder#build()} on {@link #wellesWilderBuilder()}.
      */
     public static MovingAverageSupplier wellesWilder() {
         return wellesWilderBuilder().build();
     }
 
     /**
-     * Creates a {@link MovingAverageSupplierBuilder} with {@link #getType()} set to
+     * Creates a {@link MovingAverageSupplier.Builder} with {@link #getType()} set to
      * {@link MovingAverageType#WELLES_WILDER}.
      */
-    public static MovingAverageSupplierBuilder wellesWilderBuilder() {
+    public static MovingAverageSupplier.Builder wellesWilderBuilder() {
         return MovingAverageSupplier.builder().type(WELLES_WILDER);
     }
 
     /**
-     * Calls {@link MovingAverageSupplierBuilder#build()} on {@link #zeroLagExponentialBuilder()}.
+     * Calls {@link MovingAverageSupplier.Builder#build()} on {@link #zeroLagExponentialBuilder()}.
      */
     public static MovingAverageSupplier zeroLagExponential() {
         return zeroLagExponentialBuilder().build();
     }
 
     /**
-     * Creates a {@link MovingAverageSupplierBuilder} with {@link #getType()} set to
+     * Creates a {@link MovingAverageSupplier.Builder} with {@link #getType()} set to
      * {@link MovingAverageType#ZERO_LAG_EXPONENTIAL}.
      */
-    public static MovingAverageSupplierBuilder zeroLagExponentialBuilder() {
+    public static MovingAverageSupplier.Builder zeroLagExponentialBuilder() {
         return MovingAverageSupplier.builder().type(ZERO_LAG_EXPONENTIAL);
     }
 
     /**
-     * Calls {@link MovingAverageSupplierBuilder#build()} on {@link #hullBuilder()}.
+     * Calls {@link MovingAverageSupplier.Builder#build()} on {@link #hullBuilder()}.
      */
     public static MovingAverageSupplier hull() {
         return hullBuilder().build();
     }
 
     /**
-     * Creates a {@link MovingAverageSupplierBuilder} with {@link #getType()} set to {@link MovingAverageType#HULL}.
+     * Creates a {@link MovingAverageSupplier.Builder} with {@link #getType()} set to {@link MovingAverageType#HULL}.
      */
-    public static MovingAverageSupplierBuilder hullBuilder() {
+    public static MovingAverageSupplier.Builder hullBuilder() {
         return MovingAverageSupplier.builder().type(HULL);
     }
 
     /**
-     * Calls {@link MovingAverageSupplierBuilder#build()} on {@link #kaufmansAdaptiveBuilder()}.
+     * Calls {@link MovingAverageSupplier.Builder#build()} on {@link #kaufmansAdaptiveBuilder()}.
      */
     public static MovingAverageSupplier kaufmansAdaptive() {
         return kaufmansAdaptiveBuilder().build();
     }
 
     /**
-     * Creates a {@link MovingAverageSupplierBuilder} with {@link #getType()} set to
+     * Creates a {@link MovingAverageSupplier.Builder} with {@link #getType()} set to
      * {@link MovingAverageType#KAUFMANS_ADAPTIVE}.
      */
-    public static MovingAverageSupplierBuilder kaufmansAdaptiveBuilder() {
+    public static MovingAverageSupplier.Builder kaufmansAdaptiveBuilder() {
         return MovingAverageSupplier.builder().type(KAUFMANS_ADAPTIVE);
     }
 
     /**
-     * Calls {@link MovingAverageSupplierBuilder#build()} on {@link #leastSquaresBuilder()}.
+     * Calls {@link MovingAverageSupplier.Builder#build()} on {@link #leastSquaresBuilder()}.
      */
     public static MovingAverageSupplier leastSquares() {
         return leastSquaresBuilder().build();
     }
 
     /**
-     * Creates a {@link MovingAverageSupplierBuilder} with {@link #getType()} set to
+     * Creates a {@link MovingAverageSupplier.Builder} with {@link #getType()} set to
      * {@link MovingAverageType#LEAST_SQUARES}.
      */
-    public static MovingAverageSupplierBuilder leastSquaresBuilder() {
+    public static MovingAverageSupplier.Builder leastSquaresBuilder() {
         return MovingAverageSupplier.builder().type(LEAST_SQUARES);
     }
 
     /**
-     * Calls {@link MovingAverageSupplierBuilder#build()} on {@link #predictiveLeastSquaresBuilder()}.
+     * Calls {@link MovingAverageSupplier.Builder#build()} on {@link #predictiveLeastSquaresBuilder()}.
      */
     public static MovingAverageSupplier predictiveLeastSquares() {
         return predictiveLeastSquaresBuilder().build();
     }
 
     /**
-     * Creates a {@link MovingAverageSupplierBuilder} with {@link #getType()} set to
+     * Creates a {@link MovingAverageSupplier.Builder} with {@link #getType()} set to
      * {@link MovingAverageType#PREDICTIVE_LEAST_SQUARES}.
      */
-    public static MovingAverageSupplierBuilder predictiveLeastSquaresBuilder() {
+    public static MovingAverageSupplier.Builder predictiveLeastSquaresBuilder() {
         return MovingAverageSupplier.builder().type(PREDICTIVE_LEAST_SQUARES);
     }
 
     /**
-     * Calls {@link MovingAverageSupplierBuilder#build()} on {@link #weightedBuilder()}.
+     * Calls {@link MovingAverageSupplier.Builder#build()} on {@link #weightedBuilder()}.
      */
     public static MovingAverageSupplier weighted() {
         return weightedBuilder().build();
     }
 
     /**
-     * Creates a {@link MovingAverageSupplierBuilder} with {@link #getType()} set to
+     * Creates a {@link MovingAverageSupplier.Builder} with {@link #getType()} set to
      * {@link MovingAverageType#WEIGHTED}.
      */
-    public static MovingAverageSupplierBuilder weightedBuilder() {
+    public static MovingAverageSupplier.Builder weightedBuilder() {
         return MovingAverageSupplier.builder().type(WEIGHTED);
     }
 
     /**
-     * Calls {@link MovingAverageSupplierBuilder#build()} on {@link #linearlyWeightedBuilder()}.
+     * Calls {@link MovingAverageSupplier.Builder#build()} on {@link #linearlyWeightedBuilder()}.
      */
     public static MovingAverageSupplier linearlyWeighted() {
         return linearlyWeightedBuilder().build();
     }
 
     /**
-     * Creates a {@link MovingAverageSupplierBuilder} with {@link #getType()} set to
+     * Creates a {@link MovingAverageSupplier.Builder} with {@link #getType()} set to
      * {@link MovingAverageType#LINEARLY_WEIGHTED}.
      */
-    public static MovingAverageSupplierBuilder linearlyWeightedBuilder() {
+    public static MovingAverageSupplier.Builder linearlyWeightedBuilder() {
         return MovingAverageSupplier.builder().type(LINEARLY_WEIGHTED);
     }
 
@@ -247,7 +248,7 @@ public class MovingAverageSupplier {
      *
      * @return the moving average {@link Num} {@link Indicator}
      */
-    public Indicator<Num> supply(Indicator<Num> indicator, int length) {
+    public Indicator<Num> supply(final Indicator<Num> indicator, final int length) {
         return switch (type) {
             case SIMPLE -> sma(indicator, length);
             case EXPONENTIAL -> smoothing != null ? ema(indicator, length, smoothing) : ema(indicator, length);

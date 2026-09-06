@@ -23,7 +23,7 @@ public class GlobalDrawupDifference extends AbstractDrawupDrawdown {
      *
      * @param indicator the {@link Indicator}
      */
-    public static GlobalDrawupDifference globalDrawupDifference(Indicator<Num> indicator) {
+    public static GlobalDrawupDifference globalDrawupDifference(final Indicator<Num> indicator) {
         return CACHE.get(new CacheKey(indicator), key -> new GlobalDrawupDifference(indicator));
     }
 
@@ -35,7 +35,7 @@ public class GlobalDrawupDifference extends AbstractDrawupDrawdown {
         Indicator<Num> indicator;
     }
 
-    protected GlobalDrawupDifference(Indicator<Num> indicator) {
+    protected GlobalDrawupDifference(final Indicator<Num> indicator) {
         super(indicator, null, true, false);
     }
 }

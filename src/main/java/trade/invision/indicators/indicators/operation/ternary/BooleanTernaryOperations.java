@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.operation.ternary;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 
 import static trade.invision.indicators.indicators.operation.ternary.TernaryOperation.ternaryOperation;
@@ -8,6 +9,7 @@ import static trade.invision.indicators.indicators.operation.ternary.TernaryOper
  * {@link BooleanTernaryOperations} provides convenience static methods for creating {@link Boolean}
  * {@link TernaryOperation} {@link Indicator}s.
  */
+@NullMarked
 public final class BooleanTernaryOperations {
 
     /**
@@ -21,8 +23,8 @@ public final class BooleanTernaryOperations {
      *
      * @see TernaryOperation
      */
-    public static Indicator<Boolean> ifElse(Indicator<Boolean> conditional,
-            Indicator<Boolean> trueCondition, Indicator<Boolean> falseCondition) {
+    public static Indicator<Boolean> ifElse(final Indicator<Boolean> conditional,
+            final Indicator<Boolean> trueCondition, final Indicator<Boolean> falseCondition) {
         return ternaryOperation((c, t, f) -> c ? t : f, conditional, trueCondition, falseCondition);
     }
 }

@@ -24,8 +24,8 @@ public class RelativeStrengthIndex extends Indicator<Num> {
     /**
      * @see #relativeStrengthIndex(Indicator, int, MovingAverageSupplier)
      */
-    public static RelativeStrengthIndex rsi(Indicator<Num> indicator, int length,
-            MovingAverageSupplier movingAverageSupplier) {
+    public static RelativeStrengthIndex rsi(final Indicator<Num> indicator, final int length,
+            final MovingAverageSupplier movingAverageSupplier) {
         return relativeStrengthIndex(indicator, length, movingAverageSupplier);
     }
 
@@ -36,8 +36,8 @@ public class RelativeStrengthIndex extends Indicator<Num> {
      * @param length                the number of values to look back at
      * @param movingAverageSupplier the {@link MovingAverageSupplier}
      */
-    public static RelativeStrengthIndex relativeStrengthIndex(Indicator<Num> indicator, int length,
-            MovingAverageSupplier movingAverageSupplier) {
+    public static RelativeStrengthIndex relativeStrengthIndex(final Indicator<Num> indicator, final int length,
+            final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(indicator, length, movingAverageSupplier),
                 key -> new RelativeStrengthIndex(indicator, length, movingAverageSupplier));
     }
@@ -55,7 +55,7 @@ public class RelativeStrengthIndex extends Indicator<Num> {
     private final Indicator<Num> averageGain;
     private final Indicator<Num> averageLoss;
 
-    protected RelativeStrengthIndex(Indicator<Num> indicator, int length, MovingAverageSupplier movingAverageSupplier) {
+    protected RelativeStrengthIndex(final Indicator<Num> indicator, final int length, final MovingAverageSupplier movingAverageSupplier) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         averageGain = movingAverageSupplier.supply(gain(indicator), length);
@@ -63,9 +63,9 @@ public class RelativeStrengthIndex extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
-        final Num gain = averageGain.getValue(index);
-        final Num loss = averageLoss.getValue(index);
+    protected Num calculate(final long index) {
+        final var gain = averageGain.getValue(index);
+        final var loss = averageLoss.getValue(index);
         if (loss.isZero(series.getEpsilon())) {
             return gain.isZero(series.getEpsilon()) ? numOfZero() : numOfHundred();
         }

@@ -21,7 +21,7 @@ public class VolumeRatio extends PreviousRatio {
     /**
      * Calls {@link #volumePriceRatio(BarSeries, int)} with <code>n</code> set to <code>1</code>.
      */
-    public static VolumeRatio volumePriceRatio(BarSeries barSeries) {
+    public static VolumeRatio volumePriceRatio(final BarSeries barSeries) {
         return volumePriceRatio(barSeries, 1);
     }
 
@@ -31,7 +31,7 @@ public class VolumeRatio extends PreviousRatio {
      * @param barSeries the {@link BarSeries}
      * @param n         the previous <i>n</i>-th value to look back at
      */
-    public static VolumeRatio volumePriceRatio(BarSeries barSeries, int n) {
+    public static VolumeRatio volumePriceRatio(final BarSeries barSeries, final int n) {
         return CACHE.get(new CacheKey(barSeries, n), key -> new VolumeRatio(barSeries, n));
     }
 
@@ -44,7 +44,7 @@ public class VolumeRatio extends PreviousRatio {
         int n;
     }
 
-    protected VolumeRatio(BarSeries barSeries, int n) {
+    protected VolumeRatio(final BarSeries barSeries, final int n) {
         super(volume(barSeries), n);
     }
 }

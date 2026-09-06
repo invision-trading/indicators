@@ -31,7 +31,7 @@ public class EpochOffset extends Indicator<Num> {
      * @param indicator the {@link Indicator}
      * @param unit      the {@link ChronoUnit}
      */
-    public static EpochOffset epochOffset(Indicator<Instant> indicator, ChronoUnit unit) {
+    public static EpochOffset epochOffset(final Indicator<Instant> indicator, final ChronoUnit unit) {
         return CACHE.get(new CacheKey(indicator, unit), key -> new EpochOffset(indicator, unit));
     }
 
@@ -49,14 +49,14 @@ public class EpochOffset extends Indicator<Num> {
     private final Indicator<Instant> indicator;
     private final ChronoUnit unit;
 
-    protected EpochOffset(Indicator<Instant> indicator, ChronoUnit unit) {
+    protected EpochOffset(final Indicator<Instant> indicator, final ChronoUnit unit) {
         super(indicator.getSeries(), 0);
         this.indicator = indicator;
         this.unit = unit;
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return numOf(unit.between(EPOCH_AT_UTC, indicator.getValue(index).atZone(UTC)));
     }
 }

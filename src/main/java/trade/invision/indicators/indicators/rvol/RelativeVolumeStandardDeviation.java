@@ -29,8 +29,8 @@ public class RelativeVolumeStandardDeviation extends Indicator<Num> {
     /**
      * @see #relativeVolume(BarSeries, int, MovingAverageSupplier, boolean)
      */
-    public static RelativeVolumeStandardDeviation rvolstddev(BarSeries barSeries, int length,
-            MovingAverageSupplier movingAverageSupplier, boolean unbiased) {
+    public static RelativeVolumeStandardDeviation rvolstddev(final BarSeries barSeries, final int length,
+            final MovingAverageSupplier movingAverageSupplier, final boolean unbiased) {
         return relativeVolume(barSeries, length, movingAverageSupplier, unbiased);
     }
 
@@ -43,8 +43,8 @@ public class RelativeVolumeStandardDeviation extends Indicator<Num> {
      * @param unbiased              <code>true</code> to use <code>n - 1</code> (unbiased) for the divisor in the
      *                              standard deviation calculation, <code>false</code> to use <code>n</code> (biased)
      */
-    public static RelativeVolumeStandardDeviation relativeVolume(BarSeries barSeries, int length,
-            MovingAverageSupplier movingAverageSupplier, boolean unbiased) {
+    public static RelativeVolumeStandardDeviation relativeVolume(final BarSeries barSeries, final int length,
+            final MovingAverageSupplier movingAverageSupplier, final boolean unbiased) {
         return CACHE.get(new CacheKey(barSeries, length, movingAverageSupplier, unbiased),
                 key -> new RelativeVolumeStandardDeviation(barSeries, length, movingAverageSupplier, unbiased));
     }
@@ -65,9 +65,9 @@ public class RelativeVolumeStandardDeviation extends Indicator<Num> {
     private final Indicator<Num> averageVolume;
     private final StandardDeviation volumeStandardDeviation;
 
-    protected RelativeVolumeStandardDeviation(BarSeries barSeries, int length,
-            MovingAverageSupplier movingAverageSupplier,
-            boolean unbiased) {
+    protected RelativeVolumeStandardDeviation(final BarSeries barSeries, final int length,
+            final MovingAverageSupplier movingAverageSupplier,
+            final boolean unbiased) {
         super(barSeries, length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         volume = volume(barSeries);
@@ -76,7 +76,7 @@ public class RelativeVolumeStandardDeviation extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return volume.getValue(index).subtract(averageVolume.getValue(index))
                 .divide(volumeStandardDeviation.getValue(index));
     }

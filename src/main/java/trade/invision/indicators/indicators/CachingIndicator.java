@@ -15,7 +15,7 @@ public abstract class CachingIndicator<T> extends Indicator<T> {
     /**
      * @see Indicator#Indicator(Series, int)
      */
-    public CachingIndicator(Series<?> series, int minimumStableIndex) {
+    public CachingIndicator(final Series<?> series, final int minimumStableIndex) {
         super(series, minimumStableIndex);
         caching();
     }

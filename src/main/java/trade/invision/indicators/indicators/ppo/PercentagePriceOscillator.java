@@ -24,8 +24,8 @@ public class PercentagePriceOscillator extends Indicator<Num> {
     /**
      * @see #percentagePriceOscillator(Indicator, int, int, MovingAverageSupplier)
      */
-    public static PercentagePriceOscillator ppo(Indicator<Num> indicator,
-            int shortLength, int longLength, MovingAverageSupplier movingAverageSupplier) {
+    public static PercentagePriceOscillator ppo(final Indicator<Num> indicator,
+            final int shortLength, final int longLength, final MovingAverageSupplier movingAverageSupplier) {
         return percentagePriceOscillator(indicator, shortLength, longLength, movingAverageSupplier);
     }
 
@@ -37,8 +37,8 @@ public class PercentagePriceOscillator extends Indicator<Num> {
      * @param longLength            the long averaging length (typically 26)
      * @param movingAverageSupplier the {@link MovingAverageSupplier}
      */
-    public static PercentagePriceOscillator percentagePriceOscillator(Indicator<Num> indicator,
-            int shortLength, int longLength, MovingAverageSupplier movingAverageSupplier) {
+    public static PercentagePriceOscillator percentagePriceOscillator(final Indicator<Num> indicator,
+            final int shortLength, final int longLength, final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(indicator, shortLength, longLength, movingAverageSupplier),
                 key -> new PercentagePriceOscillator(indicator, shortLength, longLength, movingAverageSupplier));
     }
@@ -57,8 +57,8 @@ public class PercentagePriceOscillator extends Indicator<Num> {
     private final Indicator<Num> shortAverage;
     private final Indicator<Num> longAverage;
 
-    protected PercentagePriceOscillator(Indicator<Num> indicator, int shortLength, int longLength,
-            MovingAverageSupplier movingAverageSupplier) {
+    protected PercentagePriceOscillator(final Indicator<Num> indicator, final int shortLength, final int longLength,
+            final MovingAverageSupplier movingAverageSupplier) {
         super(indicator.getSeries(), max(shortLength, longLength));
         checkArgument(shortLength > 0, "`shortLength` must be greater than zero!");
         checkArgument(longLength > 0, "`longLength` must be greater than zero!");
@@ -67,7 +67,7 @@ public class PercentagePriceOscillator extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return shortAverage.getValue(index).divide(longAverage.getValue(index)).decrement().multiply(numOfHundred());
     }
 }

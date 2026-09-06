@@ -23,7 +23,7 @@ public class CurrentRealTime extends CachingIndicator<Instant> { // Cache so sam
      *
      * @param series the {@link #getSeries()}
      */
-    public static CurrentRealTime currentRealTime(Series<?> series) {
+    public static CurrentRealTime currentRealTime(final Series<?> series) {
         return CACHE.get(new CacheKey(series), key -> new CurrentRealTime(series));
     }
 
@@ -35,12 +35,12 @@ public class CurrentRealTime extends CachingIndicator<Instant> { // Cache so sam
         Series<?> series;
     }
 
-    protected CurrentRealTime(Series<?> series) {
+    protected CurrentRealTime(final Series<?> series) {
         super(series, 0);
     }
 
     @Override
-    protected Instant calculate(long index) {
+    protected Instant calculate(final long index) {
         return now();
     }
 }

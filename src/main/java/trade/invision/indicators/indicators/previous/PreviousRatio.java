@@ -19,7 +19,7 @@ public class PreviousRatio extends Indicator<Num> {
     /**
      * Calls {@link #previousRatio(Indicator, int)} with <code>n</code> set to <code>1</code>.
      */
-    public static PreviousRatio previousRatio(Indicator<Num> indicator) {
+    public static PreviousRatio previousRatio(final Indicator<Num> indicator) {
         return previousRatio(indicator, 1);
     }
 
@@ -29,7 +29,7 @@ public class PreviousRatio extends Indicator<Num> {
      * @param indicator the {@link Num} {@link Indicator}
      * @param n         the previous <i>n</i>-th value to look back at
      */
-    public static PreviousRatio previousRatio(Indicator<Num> indicator, int n) {
+    public static PreviousRatio previousRatio(final Indicator<Num> indicator, final int n) {
         return CACHE.get(new CacheKey(indicator, n), key -> new PreviousRatio(indicator, n));
     }
 
@@ -45,14 +45,14 @@ public class PreviousRatio extends Indicator<Num> {
     private final Indicator<Num> indicator;
     private final PreviousValue<Num> previousValue;
 
-    protected PreviousRatio(Indicator<Num> indicator, int n) {
+    protected PreviousRatio(final Indicator<Num> indicator, final int n) {
         super(indicator.getSeries(), n);
         this.indicator = indicator;
         previousValue = previousValue(indicator, n);
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return indicator.getValue(index).divide(previousValue.getValue(index));
     }
 }

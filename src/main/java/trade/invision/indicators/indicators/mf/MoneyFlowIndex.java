@@ -27,7 +27,7 @@ public class MoneyFlowIndex extends Indicator<Num> {
     /**
      * @see #moneyFlowIndex(BarSeries, int)
      */
-    public static MoneyFlowIndex mf(BarSeries barSeries, int length) {
+    public static MoneyFlowIndex mf(final BarSeries barSeries, final int length) {
         return moneyFlowIndex(barSeries, length);
     }
 
@@ -37,7 +37,7 @@ public class MoneyFlowIndex extends Indicator<Num> {
      * @param barSeries the {@link BarSeries}
      * @param length    the number of values to look back at
      */
-    public static MoneyFlowIndex moneyFlowIndex(BarSeries barSeries, int length) {
+    public static MoneyFlowIndex moneyFlowIndex(final BarSeries barSeries, final int length) {
         return CACHE.get(new CacheKey(barSeries, length), key -> new MoneyFlowIndex(barSeries, length));
     }
 
@@ -53,7 +53,7 @@ public class MoneyFlowIndex extends Indicator<Num> {
     private final CumulativeSum positiveMoneyFlow;
     private final CumulativeSum negativeMoneyFlow;
 
-    protected MoneyFlowIndex(BarSeries barSeries, int length) {
+    protected MoneyFlowIndex(final BarSeries barSeries, final int length) {
         super(barSeries, length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         positiveMoneyFlow = cumulativeSum(positiveDirectionalMoneyFlow(barSeries), length);
@@ -61,9 +61,9 @@ public class MoneyFlowIndex extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
-        final Num positiveMoneyFlowSum = positiveMoneyFlow.getValue(index);
-        final Num negativeMoneyFlowSum = negativeMoneyFlow.getValue(index);
+    protected Num calculate(final long index) {
+        final var positiveMoneyFlowSum = positiveMoneyFlow.getValue(index);
+        final var negativeMoneyFlowSum = negativeMoneyFlow.getValue(index);
         return numOfHundred().subtract(numOfHundred().divide(numOfOne()
                 .add(positiveMoneyFlowSum.divide(negativeMoneyFlowSum)))).ifNaN(numOfHundred());
     }

@@ -24,7 +24,7 @@ public class MeanDeviation extends Indicator<Num> {
     /**
      * @see #meanDeviation(Indicator, int)
      */
-    public static MeanDeviation md(Indicator<Num> indicator, int length) {
+    public static MeanDeviation md(final Indicator<Num> indicator, final int length) {
         return meanDeviation(indicator, length);
     }
 
@@ -34,7 +34,7 @@ public class MeanDeviation extends Indicator<Num> {
      * @param indicator the {@link Indicator}
      * @param length    the number of values to look back at
      */
-    public static MeanDeviation meanDeviation(Indicator<Num> indicator, int length) {
+    public static MeanDeviation meanDeviation(final Indicator<Num> indicator, final int length) {
         return CACHE.get(new CacheKey(indicator, length), key -> new MeanDeviation(indicator, length));
     }
 
@@ -51,7 +51,7 @@ public class MeanDeviation extends Indicator<Num> {
     private final int length;
     private final SimpleMovingAverage sma;
 
-    protected MeanDeviation(Indicator<Num> indicator, int length) {
+    protected MeanDeviation(final Indicator<Num> indicator, final int length) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         this.indicator = indicator.caching();
@@ -60,12 +60,12 @@ public class MeanDeviation extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
-        final Num mean = sma.getValue(index);
-        final long startIndex = max(0, index - length + 1);
-        final long observations = index - startIndex + 1;
-        Num absoluteDeviations = numOfZero();
-        for (long indicatorIndex = startIndex; indicatorIndex <= index; indicatorIndex++) {
+    protected Num calculate(final long index) {
+        final var mean = sma.getValue(index);
+        final var startIndex = max(0, index - length + 1);
+        final var observations = index - startIndex + 1;
+        var absoluteDeviations = numOfZero();
+        for (var indicatorIndex = startIndex; indicatorIndex <= index; indicatorIndex++) {
             absoluteDeviations = absoluteDeviations
                     .add(indicator.getValue(indicatorIndex).subtract(mean).absoluteValue());
         }

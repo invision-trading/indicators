@@ -21,7 +21,7 @@ public class Ohlc4 extends Indicator<Num> {
     /**
      * @see #ohlc4(BarSeries)
      */
-    public static Ohlc4 averagePrice(BarSeries barSeries) {
+    public static Ohlc4 averagePrice(final BarSeries barSeries) {
         return ohlc4(barSeries);
     }
 
@@ -30,7 +30,7 @@ public class Ohlc4 extends Indicator<Num> {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static Ohlc4 ohlc4(BarSeries barSeries) {
+    public static Ohlc4 ohlc4(final BarSeries barSeries) {
         return CACHE.get(new CacheKey(barSeries), key -> new Ohlc4(barSeries));
     }
 
@@ -44,14 +44,14 @@ public class Ohlc4 extends Indicator<Num> {
 
     private final BarSeries barSeries;
 
-    protected Ohlc4(BarSeries barSeries) {
+    protected Ohlc4(final BarSeries barSeries) {
         super(barSeries, 0);
         this.barSeries = barSeries;
     }
 
     @Override
-    protected Num calculate(long index) {
-        final Bar bar = barSeries.get(index);
+    protected Num calculate(final long index) {
+        final var bar = barSeries.get(index);
         return bar.getOpen().add(bar.getHigh()).add(bar.getLow()).add(bar.getClose()).divide(numOfFour());
     }
 }

@@ -22,7 +22,7 @@ public class OffsetBy extends Indicator<Instant> {
      * @param indicator the {@link Indicator}
      * @param offset    the {@link Duration} offset
      */
-    public static OffsetBy offsetBy(Indicator<Instant> indicator, Duration offset) {
+    public static OffsetBy offsetBy(final Indicator<Instant> indicator, final Duration offset) {
         return CACHE.get(new CacheKey(indicator, offset), key -> new OffsetBy(indicator, offset));
     }
 
@@ -38,14 +38,14 @@ public class OffsetBy extends Indicator<Instant> {
     private final Indicator<Instant> indicator;
     private final Duration offset;
 
-    protected OffsetBy(Indicator<Instant> indicator, Duration offset) {
+    protected OffsetBy(final Indicator<Instant> indicator, final Duration offset) {
         super(indicator.getSeries(), 0);
         this.indicator = indicator;
         this.offset = offset;
     }
 
     @Override
-    protected Instant calculate(long index) {
+    protected Instant calculate(final long index) {
         return indicator.getValue(index).plus(offset);
     }
 }

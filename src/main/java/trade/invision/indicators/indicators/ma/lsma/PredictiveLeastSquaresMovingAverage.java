@@ -24,7 +24,7 @@ public class PredictiveLeastSquaresMovingAverage extends Indicator<Num> {
     /**
      * @see #predictiveLeastSquaresMovingAverage(Indicator, int)
      */
-    public static PredictiveLeastSquaresMovingAverage plsma(Indicator<Num> indicator, int length) {
+    public static PredictiveLeastSquaresMovingAverage plsma(final Indicator<Num> indicator, final int length) {
         return predictiveLeastSquaresMovingAverage(indicator, length);
     }
 
@@ -34,8 +34,8 @@ public class PredictiveLeastSquaresMovingAverage extends Indicator<Num> {
      * @param indicator the {@link Indicator}
      * @param length    the number of values to look back at
      */
-    public static PredictiveLeastSquaresMovingAverage predictiveLeastSquaresMovingAverage(Indicator<Num> indicator,
-            int length) {
+    public static PredictiveLeastSquaresMovingAverage predictiveLeastSquaresMovingAverage(final Indicator<Num> indicator,
+            final int length) {
         return CACHE.get(new CacheKey(indicator, length),
                 key -> new PredictiveLeastSquaresMovingAverage(indicator, length));
     }
@@ -52,14 +52,14 @@ public class PredictiveLeastSquaresMovingAverage extends Indicator<Num> {
 
     private final Indicator<Num> linearRegressionNextY;
 
-    protected PredictiveLeastSquaresMovingAverage(Indicator<Num> indicator, int length) {
+    protected PredictiveLeastSquaresMovingAverage(final Indicator<Num> indicator, final int length) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         linearRegressionNextY = linearRegressionNextY(indicator, length);
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return linearRegressionNextY.getValue(index);
     }
 }

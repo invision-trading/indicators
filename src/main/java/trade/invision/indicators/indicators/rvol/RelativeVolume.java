@@ -27,7 +27,7 @@ public class RelativeVolume extends Indicator<Num> {
     /**
      * @see #relativeVolume(BarSeries, int, MovingAverageSupplier)
      */
-    public static RelativeVolume rvol(BarSeries barSeries, int length, MovingAverageSupplier movingAverageSupplier) {
+    public static RelativeVolume rvol(final BarSeries barSeries, final int length, final MovingAverageSupplier movingAverageSupplier) {
         return relativeVolume(barSeries, length, movingAverageSupplier);
     }
 
@@ -38,8 +38,8 @@ public class RelativeVolume extends Indicator<Num> {
      * @param length                the number of values to look back at
      * @param movingAverageSupplier the {@link MovingAverageSupplier}
      */
-    public static RelativeVolume relativeVolume(BarSeries barSeries, int length,
-            MovingAverageSupplier movingAverageSupplier) {
+    public static RelativeVolume relativeVolume(final BarSeries barSeries, final int length,
+            final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(barSeries, length, movingAverageSupplier),
                 key -> new RelativeVolume(barSeries, length, movingAverageSupplier));
     }
@@ -57,7 +57,7 @@ public class RelativeVolume extends Indicator<Num> {
     private final Volume volume;
     private final Indicator<Num> averageVolume;
 
-    protected RelativeVolume(BarSeries barSeries, int length, MovingAverageSupplier movingAverageSupplier) {
+    protected RelativeVolume(final BarSeries barSeries, final int length, final MovingAverageSupplier movingAverageSupplier) {
         super(barSeries, length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         volume = volume(barSeries);
@@ -65,7 +65,7 @@ public class RelativeVolume extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return volume.getValue(index).divide(averageVolume.getValue(index));
     }
 }

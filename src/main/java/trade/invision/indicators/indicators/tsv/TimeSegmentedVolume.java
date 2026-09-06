@@ -27,7 +27,7 @@ public class TimeSegmentedVolume extends Indicator<Num> {
     /**
      * @see #timeSegmentedVolume(BarSeries, int)
      */
-    public static TimeSegmentedVolume tsv(BarSeries barSeries, int length) {
+    public static TimeSegmentedVolume tsv(final BarSeries barSeries, final int length) {
         return timeSegmentedVolume(barSeries, length);
     }
 
@@ -37,7 +37,7 @@ public class TimeSegmentedVolume extends Indicator<Num> {
      * @param barSeries the {@link BarSeries}
      * @param length    the number of values to look back at
      */
-    public static TimeSegmentedVolume timeSegmentedVolume(BarSeries barSeries, int length) {
+    public static TimeSegmentedVolume timeSegmentedVolume(final BarSeries barSeries, final int length) {
         return CACHE.get(new CacheKey(barSeries, length), key -> new TimeSegmentedVolume(barSeries, length));
     }
 
@@ -52,14 +52,14 @@ public class TimeSegmentedVolume extends Indicator<Num> {
 
     private final Indicator<Num> tsv;
 
-    protected TimeSegmentedVolume(BarSeries barSeries, int length) {
+    protected TimeSegmentedVolume(final BarSeries barSeries, final int length) {
         super(barSeries, length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         tsv = cumulativeSum(multiply(closePriceDifference(barSeries), volume(barSeries)), length);
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return tsv.getValue(index);
     }
 }

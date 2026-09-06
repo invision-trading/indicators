@@ -20,7 +20,7 @@ public class GlobalRisingPercentage extends AbstractGlobalRisingFallingPercentag
      *
      * @param indicator the {@link Indicator}
      */
-    public static GlobalRisingPercentage globalRisingPercentage(Indicator<Num> indicator) {
+    public static GlobalRisingPercentage globalRisingPercentage(final Indicator<Num> indicator) {
         return CACHE.get(new CacheKey(indicator), key -> new GlobalRisingPercentage(indicator));
     }
 
@@ -32,7 +32,7 @@ public class GlobalRisingPercentage extends AbstractGlobalRisingFallingPercentag
         Indicator<Num> indicator;
     }
 
-    protected GlobalRisingPercentage(Indicator<Num> indicator) {
+    protected GlobalRisingPercentage(final Indicator<Num> indicator) {
         super(indicator, true);
     }
 }

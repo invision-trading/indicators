@@ -40,9 +40,9 @@ public class ComplexConvergenceDivergence extends Indicator<Boolean> {
      *                             correlation coefficient calculation, <code>false</code> to use <code>n</code>
      *                             (biased)
      */
-    public static ComplexConvergenceDivergence complexConvergenceDivergence(Indicator<Num> first, Indicator<Num> second,
-            ConvergenceDivergenceType type, int length, Num correlationThreshold, Num slopeThreshold,
-            boolean unbiased) {
+    public static ComplexConvergenceDivergence complexConvergenceDivergence(final Indicator<Num> first, final Indicator<Num> second,
+            final ConvergenceDivergenceType type, final int length, final Num correlationThreshold, final Num slopeThreshold,
+            final boolean unbiased) {
         return CACHE.get(new CacheKey(first, second, type, length, correlationThreshold, slopeThreshold, unbiased),
                 key -> new ComplexConvergenceDivergence(first, second,
                         type, length, correlationThreshold, slopeThreshold, unbiased));
@@ -71,8 +71,8 @@ public class ComplexConvergenceDivergence extends Indicator<Boolean> {
     private final Indicator<Num> firstSlope;
     private final Indicator<Num> secondSlope;
 
-    protected ComplexConvergenceDivergence(Indicator<Num> first, Indicator<Num> second, ConvergenceDivergenceType type,
-            int length, Num correlationThreshold, Num slopeThreshold, boolean unbiased) {
+    protected ComplexConvergenceDivergence(final Indicator<Num> first, final Indicator<Num> second, final ConvergenceDivergenceType type,
+            final int length, final Num correlationThreshold, final Num slopeThreshold, final boolean unbiased) {
         super(first.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         checkArgument(correlationThreshold.isGreaterThan(numOfZero()) && correlationThreshold.isLessThan(numOfOne()),
@@ -98,12 +98,12 @@ public class ComplexConvergenceDivergence extends Indicator<Boolean> {
     }
 
     @Override
-    protected Boolean calculate(long index) {
+    protected Boolean calculate(final long index) {
         if (correlationCoefficient != null && correlationCoefficient.getValue(index).isLessThan(correlationThreshold)) {
             return false;
         }
         if (firstSlope != null && secondSlope != null) {
-            final Num firstSlopeValue = firstSlope.getValue(index);
+            final var firstSlopeValue = firstSlope.getValue(index);
             switch (type) {
                 case POSITIVE_CONVERGENCE, POSITIVE_DIVERGENCE -> {
                     if (firstSlopeValue.isLessThan(slopeThreshold)) {
@@ -117,7 +117,7 @@ public class ComplexConvergenceDivergence extends Indicator<Boolean> {
                 }
                 default -> throw new UnsupportedOperationException();
             }
-            final Num secondSlopeValue = secondSlope.getValue(index);
+            final var secondSlopeValue = secondSlope.getValue(index);
             switch (type) {
                 case POSITIVE_CONVERGENCE, POSITIVE_DIVERGENCE -> {
                     return secondSlopeValue.isGreaterThan(slopeThreshold);

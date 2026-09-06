@@ -22,7 +22,7 @@ public class RandomBoolean extends CachingIndicator<Boolean> { // Cache so same 
      *
      * @param series the {@link #getSeries()}
      */
-    public static RandomBoolean randomBoolean(Series<?> series) {
+    public static RandomBoolean randomBoolean(final Series<?> series) {
         return CACHE.get(new CacheKey(series), key -> new RandomBoolean(series));
     }
 
@@ -34,12 +34,12 @@ public class RandomBoolean extends CachingIndicator<Boolean> { // Cache so same 
         Series<?> series;
     }
 
-    protected RandomBoolean(Series<?> series) {
+    protected RandomBoolean(final Series<?> series) {
         super(series, 0);
     }
 
     @Override
-    protected Boolean calculate(long index) {
+    protected Boolean calculate(final long index) {
         return ThreadLocalRandom.current().nextBoolean();
     }
 }

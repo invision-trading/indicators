@@ -19,19 +19,19 @@ public class NumDatapointInstant extends CachelessIndicator<Instant> {
      *
      * @param numSeries the {@link NumSeries}
      */
-    public static NumDatapointInstant instantOf(NumSeries numSeries) {
+    public static NumDatapointInstant instantOf(final NumSeries numSeries) {
         return new NumDatapointInstant(numSeries);
     }
 
     private final NumSeries numSeries;
 
-    protected NumDatapointInstant(NumSeries numSeries) {
+    protected NumDatapointInstant(final NumSeries numSeries) {
         super(numSeries, 0);
         this.numSeries = numSeries;
     }
 
     @Override
-    protected Instant calculate(long index) {
+    protected Instant calculate(final long index) {
         return numSeries.get(index).getInstant();
     }
 }

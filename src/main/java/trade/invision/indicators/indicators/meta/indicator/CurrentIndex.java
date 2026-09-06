@@ -18,16 +18,16 @@ public class CurrentIndex extends CachelessIndicator<Num> {
      *
      * @param series the {@link #getSeries()}
      */
-    public static CurrentIndex currentIndex(Series<?> series) {
+    public static CurrentIndex currentIndex(final Series<?> series) {
         return new CurrentIndex(series);
     }
 
-    protected CurrentIndex(Series<?> series) {
+    protected CurrentIndex(final Series<?> series) {
         super(series, 0);
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return numOf(index);
     }
 }

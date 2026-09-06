@@ -27,8 +27,8 @@ public class TernaryOperation<A, B, C, R> extends Indicator<R> {
      * @param secondOperand the second {@link Indicator} operand
      * @param thirdOperand  the third {@link Indicator} operand
      */
-    public static <A, B, C, R> TernaryOperation<A, B, C, R> ternaryOperation(TriFunction<A, B, C, R> operator,
-            Indicator<A> firstOperand, Indicator<B> secondOperand, Indicator<C> thirdOperand) {
+    public static <A, B, C, R> TernaryOperation<A, B, C, R> ternaryOperation(final TriFunction<A, B, C, R> operator,
+            final Indicator<A> firstOperand, final Indicator<B> secondOperand, final Indicator<C> thirdOperand) {
         return new TernaryOperation<>(operator, firstOperand, secondOperand, thirdOperand);
     }
 
@@ -37,8 +37,8 @@ public class TernaryOperation<A, B, C, R> extends Indicator<R> {
     private final Indicator<B> secondOperand;
     private final Indicator<C> thirdOperand;
 
-    protected TernaryOperation(TriFunction<A, B, C, R> operator,
-            Indicator<A> firstOperand, Indicator<B> secondOperand, Indicator<C> thirdOperand) {
+    protected TernaryOperation(final TriFunction<A, B, C, R> operator,
+            final Indicator<A> firstOperand, final Indicator<B> secondOperand, final Indicator<C> thirdOperand) {
         super(firstOperand.getSeries(), max(firstOperand.getMinimumStableIndex(),
                 max(secondOperand.getMinimumStableIndex(), thirdOperand.getMinimumStableIndex())));
         this.operator = operator;
@@ -48,7 +48,7 @@ public class TernaryOperation<A, B, C, R> extends Indicator<R> {
     }
 
     @Override
-    protected R calculate(long index) {
+    protected R calculate(final long index) {
         return operator.apply(firstOperand.getValue(index),
                 secondOperand.getValue(index), thirdOperand.getValue(index));
     }

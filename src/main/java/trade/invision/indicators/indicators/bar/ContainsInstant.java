@@ -23,7 +23,7 @@ public class ContainsInstant extends Indicator<Boolean> {
      * @param barSeries the {@link BarSeries}
      * @param check     the check {@link Indicator}
      */
-    public static ContainsInstant containsInstant(BarSeries barSeries, Indicator<Instant> check) {
+    public static ContainsInstant containsInstant(final BarSeries barSeries, final Indicator<Instant> check) {
         return CACHE.get(new CacheKey(barSeries, check), key -> new ContainsInstant(barSeries, check));
     }
 
@@ -39,14 +39,14 @@ public class ContainsInstant extends Indicator<Boolean> {
     private final BarSeries barSeries;
     private final Indicator<Instant> check;
 
-    protected ContainsInstant(BarSeries barSeries, Indicator<Instant> check) {
+    protected ContainsInstant(final BarSeries barSeries, final Indicator<Instant> check) {
         super(barSeries, 0);
         this.barSeries = barSeries;
         this.check = check;
     }
 
     @Override
-    protected Boolean calculate(long index) {
+    protected Boolean calculate(final long index) {
         return barSeries.get(index).containsInstant(check.getValue(index));
     }
 }

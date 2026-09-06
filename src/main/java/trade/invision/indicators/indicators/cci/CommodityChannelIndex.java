@@ -24,8 +24,8 @@ public class CommodityChannelIndex extends Indicator<Num> {
     /**
      * @see #commodityChannelIndex(Indicator, int, MovingAverageSupplier)
      */
-    public static CommodityChannelIndex cci(Indicator<Num> indicator, int length,
-            MovingAverageSupplier movingAverageSupplier) {
+    public static CommodityChannelIndex cci(final Indicator<Num> indicator, final int length,
+            final MovingAverageSupplier movingAverageSupplier) {
         return commodityChannelIndex(indicator, length, movingAverageSupplier);
     }
 
@@ -36,8 +36,8 @@ public class CommodityChannelIndex extends Indicator<Num> {
      * @param length                the number of values to look back at (typically 20)
      * @param movingAverageSupplier the {@link MovingAverageSupplier}
      */
-    public static CommodityChannelIndex commodityChannelIndex(Indicator<Num> indicator, int length,
-            MovingAverageSupplier movingAverageSupplier) {
+    public static CommodityChannelIndex commodityChannelIndex(final Indicator<Num> indicator, final int length,
+            final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(indicator, length, movingAverageSupplier),
                 key -> new CommodityChannelIndex(indicator, length, movingAverageSupplier));
     }
@@ -57,7 +57,7 @@ public class CommodityChannelIndex extends Indicator<Num> {
     private final MeanDeviation meanDeviation;
     private final Num fifteenThousands;
 
-    protected CommodityChannelIndex(Indicator<Num> indicator, int length, MovingAverageSupplier movingAverageSupplier) {
+    protected CommodityChannelIndex(final Indicator<Num> indicator, final int length, final MovingAverageSupplier movingAverageSupplier) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         this.indicator = indicator;
@@ -67,7 +67,7 @@ public class CommodityChannelIndex extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return indicator.getValue(index).subtract(averagingIndicator.getValue(index))
                 .divide(fifteenThousands.multiply(meanDeviation.getValue(index)));
     }

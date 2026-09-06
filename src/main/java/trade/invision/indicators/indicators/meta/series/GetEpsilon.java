@@ -18,11 +18,11 @@ public class GetEpsilon extends ConstantValue<Num> {
      *
      * @param series the {@link #getSeries()}
      */
-    public static GetEpsilon getEpsilon(Series<?> series) {
+    public static GetEpsilon getEpsilon(final Series<?> series) {
         return new GetEpsilon(series);
     }
 
-    protected GetEpsilon(Series<?> series) {
+    protected GetEpsilon(final Series<?> series) {
         super(series, series.getEpsilon());
     }
 }

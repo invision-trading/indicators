@@ -19,7 +19,7 @@ public class PreviousDifference extends Indicator<Num> {
     /**
      * Calls {@link #previousDifference(Indicator, int)} with <code>n</code> set to <code>1</code>.
      */
-    public static PreviousDifference previousDifference(Indicator<Num> indicator) {
+    public static PreviousDifference previousDifference(final Indicator<Num> indicator) {
         return previousDifference(indicator, 1);
     }
 
@@ -29,7 +29,7 @@ public class PreviousDifference extends Indicator<Num> {
      * @param indicator the {@link Num} {@link Indicator}
      * @param n         the previous <i>n</i>-th value to look back at
      */
-    public static PreviousDifference previousDifference(Indicator<Num> indicator, int n) {
+    public static PreviousDifference previousDifference(final Indicator<Num> indicator, final int n) {
         return CACHE.get(new CacheKey(indicator, n), key -> new PreviousDifference(indicator, n));
     }
 
@@ -45,14 +45,14 @@ public class PreviousDifference extends Indicator<Num> {
     private final Indicator<Num> indicator;
     private final PreviousValue<Num> previousValue;
 
-    protected PreviousDifference(Indicator<Num> indicator, int n) {
+    protected PreviousDifference(final Indicator<Num> indicator, final int n) {
         super(indicator.getSeries(), n);
         this.indicator = indicator;
         previousValue = previousValue(indicator, n);
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return indicator.getValue(index).subtract(previousValue.getValue(index));
     }
 }

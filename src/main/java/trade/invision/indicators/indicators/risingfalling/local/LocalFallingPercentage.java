@@ -22,7 +22,7 @@ public class LocalFallingPercentage extends AbstractLocalRisingFallingPercentage
      * @param indicator the {@link Indicator}
      * @param length    the number of values to look back at
      */
-    public static LocalFallingPercentage localFallingPercentage(Indicator<Num> indicator, int length) {
+    public static LocalFallingPercentage localFallingPercentage(final Indicator<Num> indicator, final int length) {
         return CACHE.get(new CacheKey(indicator, length), key -> new LocalFallingPercentage(indicator, length));
     }
 
@@ -35,7 +35,7 @@ public class LocalFallingPercentage extends AbstractLocalRisingFallingPercentage
         int length;
     }
 
-    protected LocalFallingPercentage(Indicator<Num> indicator, int length) {
+    protected LocalFallingPercentage(final Indicator<Num> indicator, final int length) {
         super(indicator, length, false);
     }
 }

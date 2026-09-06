@@ -21,19 +21,19 @@ public class BarStart extends CachelessIndicator<Instant> {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static BarStart barStart(BarSeries barSeries) {
+    public static BarStart barStart(final BarSeries barSeries) {
         return new BarStart(barSeries);
     }
 
     private final BarSeries barSeries;
 
-    protected BarStart(BarSeries barSeries) {
+    protected BarStart(final BarSeries barSeries) {
         super(barSeries, 0);
         this.barSeries = barSeries;
     }
 
     @Override
-    protected Instant calculate(long index) {
+    protected Instant calculate(final long index) {
         return barSeries.get(index).getStart();
     }
 }

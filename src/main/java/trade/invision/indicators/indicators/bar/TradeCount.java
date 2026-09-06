@@ -20,19 +20,19 @@ public class TradeCount extends CachelessIndicator<Num> {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static TradeCount tradeCount(BarSeries barSeries) {
+    public static TradeCount tradeCount(final BarSeries barSeries) {
         return new TradeCount(barSeries);
     }
 
     private final BarSeries barSeries;
 
-    protected TradeCount(BarSeries barSeries) {
+    protected TradeCount(final BarSeries barSeries) {
         super(barSeries, 0);
         this.barSeries = barSeries;
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return barSeries.get(index).getTradeCount();
     }
 }

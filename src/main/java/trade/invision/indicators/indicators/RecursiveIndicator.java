@@ -18,14 +18,14 @@ public abstract class RecursiveIndicator<T> extends CachingIndicator<T> {
     /**
      * @see CachingIndicator#CachingIndicator(Series, int)
      */
-    public RecursiveIndicator(Series<?> series, int minimumStableIndex) {
+    public RecursiveIndicator(final Series<?> series, final int minimumStableIndex) {
         super(series, minimumStableIndex);
     }
 
     @SuppressWarnings("DataFlowIssue")
     @Override
-    public T getValue(long index) {
-        for (long seriesIndex = max(series.getStartIndex() - 1, cacheSeries.getEndIndex() + 1);
+    public T getValue(final long index) {
+        for (var seriesIndex = max(series.getStartIndex() - 1, cacheSeries.getEndIndex() + 1);
                 seriesIndex < index; seriesIndex++) {
             super.getValue(seriesIndex);
         }

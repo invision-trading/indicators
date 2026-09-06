@@ -20,29 +20,29 @@ public class BarSeries extends Series<Bar> {
     /**
      * @see Series#Series(int)
      */
-    public BarSeries(int maximumLength) {
+    public BarSeries(final int maximumLength) {
         super(maximumLength);
     }
 
     /**
      * @see Series#Series(Collection, int)
      */
-    public BarSeries(@Nullable Collection<Bar> initialValues, int maximumLength) {
+    public BarSeries(final @Nullable Collection<Bar> initialValues, final int maximumLength) {
         super(initialValues, maximumLength);
     }
 
     /**
      * @see Series#Series(int, NumFactory)
      */
-    public BarSeries(int maximumLength, @Nullable NumFactory numFactory) {
+    public BarSeries(final int maximumLength, final @Nullable NumFactory numFactory) {
         super(maximumLength, numFactory);
     }
 
     /**
      * @see Series#Series(Collection, int, NumFactory, Num)
      */
-    public BarSeries(@Nullable Collection<Bar> initialValues, int maximumLength,
-            @Nullable NumFactory numFactory, @Nullable Num epsilon) {
+    public BarSeries(final @Nullable Collection<Bar> initialValues, final int maximumLength,
+            final @Nullable NumFactory numFactory, final @Nullable Num epsilon) {
         super(initialValues, maximumLength, numFactory, epsilon);
     }
 }

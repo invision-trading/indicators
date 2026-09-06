@@ -22,7 +22,7 @@ public class UlcerIndex extends Indicator<Num> {
     /**
      * @see #ulcerIndex(Indicator, int)
      */
-    public static UlcerIndex ui(Indicator<Num> indicator, int length) {
+    public static UlcerIndex ui(final Indicator<Num> indicator, final int length) {
         return ulcerIndex(indicator, length);
     }
 
@@ -32,7 +32,7 @@ public class UlcerIndex extends Indicator<Num> {
      * @param indicator the {@link Indicator}
      * @param length    the number of values to look back at
      */
-    public static UlcerIndex ulcerIndex(Indicator<Num> indicator, int length) {
+    public static UlcerIndex ulcerIndex(final Indicator<Num> indicator, final int length) {
         return CACHE.get(new CacheKey(indicator, length), key -> new UlcerIndex(indicator, length));
     }
 
@@ -48,7 +48,7 @@ public class UlcerIndex extends Indicator<Num> {
     private final Indicator<Num> indicator;
     private final int length;
 
-    protected UlcerIndex(Indicator<Num> indicator, int length) {
+    protected UlcerIndex(final Indicator<Num> indicator, final int length) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         this.indicator = indicator;
@@ -56,13 +56,13 @@ public class UlcerIndex extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
-        final long startIndex = max(0, index - length + 1);
-        final long observations = index - startIndex + 1;
+    protected Num calculate(final long index) {
+        final var startIndex = max(0, index - length + 1);
+        final var observations = index - startIndex + 1;
         Num highestValue = null;
-        Num meanSquare = numOfZero();
-        for (long indicatorIndex = startIndex + 1; indicatorIndex <= index; indicatorIndex++) {
-            final Num value = indicator.getValue(indicatorIndex);
+        var meanSquare = numOfZero();
+        for (var indicatorIndex = startIndex + 1; indicatorIndex <= index; indicatorIndex++) {
+            final var value = indicator.getValue(indicatorIndex);
             if (highestValue == null || value.isGreaterThan(highestValue)) {
                 highestValue = value;
             }

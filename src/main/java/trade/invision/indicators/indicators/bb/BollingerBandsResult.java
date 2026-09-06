@@ -8,7 +8,8 @@ import trade.invision.num.Num;
 /**
  * {@link BollingerBandsResult} contains the results for {@link BollingerBands}.
  */
-@Value @Builder(toBuilder = true) @NullMarked
+@Value @Builder(toBuilder = true)
+@NullMarked
 public class BollingerBandsResult {
 
     /**

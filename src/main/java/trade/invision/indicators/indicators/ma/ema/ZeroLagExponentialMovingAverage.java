@@ -25,7 +25,7 @@ public class ZeroLagExponentialMovingAverage extends RecursiveIndicator<Num> {
     /**
      * @see #zeroLagExponentialMovingAverage(Indicator, int)
      */
-    public static ZeroLagExponentialMovingAverage zlema(Indicator<Num> indicator, int length) {
+    public static ZeroLagExponentialMovingAverage zlema(final Indicator<Num> indicator, final int length) {
         return zeroLagExponentialMovingAverage(indicator, length);
     }
 
@@ -35,8 +35,8 @@ public class ZeroLagExponentialMovingAverage extends RecursiveIndicator<Num> {
      * @param indicator the {@link Indicator}
      * @param length    the number of values to look back at
      */
-    public static ZeroLagExponentialMovingAverage zeroLagExponentialMovingAverage(Indicator<Num> indicator,
-            int length) {
+    public static ZeroLagExponentialMovingAverage zeroLagExponentialMovingAverage(final Indicator<Num> indicator,
+            final int length) {
         return CACHE.get(new CacheKey(indicator, length),
                 key -> new ZeroLagExponentialMovingAverage(indicator, length));
     }
@@ -57,7 +57,7 @@ public class ZeroLagExponentialMovingAverage extends RecursiveIndicator<Num> {
     private final int lag;
     private final SimpleMovingAverage initialSma;
 
-    protected ZeroLagExponentialMovingAverage(Indicator<Num> indicator, int length) {
+    protected ZeroLagExponentialMovingAverage(final Indicator<Num> indicator, final int length) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         this.indicator = indicator.caching();
@@ -68,14 +68,14 @@ public class ZeroLagExponentialMovingAverage extends RecursiveIndicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         if (index == 0) {
             return indicator.getValue(0);
         }
         if (index + 1 < length) {
             return initialSma.getValue(index);
         }
-        final Num previousValue = getValue(index - 1);
+        final var previousValue = getValue(index - 1);
         return k.multiply(numOfTwo().multiply(indicator.getValue(index)).subtract(indicator.getValue(index - lag)))
                 .add(numOfOne().subtract(k).multiply(previousValue));
     }

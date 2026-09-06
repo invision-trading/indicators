@@ -24,7 +24,7 @@ public class ChandeMomentumOscillator extends Indicator<Num> {
     /**
      * @see #chandeMomentumOscillator(Indicator, int)
      */
-    public static ChandeMomentumOscillator cmo(Indicator<Num> indicator, int length) {
+    public static ChandeMomentumOscillator cmo(final Indicator<Num> indicator, final int length) {
         return chandeMomentumOscillator(indicator, length);
     }
 
@@ -34,7 +34,7 @@ public class ChandeMomentumOscillator extends Indicator<Num> {
      * @param indicator the {@link Indicator}
      * @param length    the number of values to look back at
      */
-    public static ChandeMomentumOscillator chandeMomentumOscillator(Indicator<Num> indicator, int length) {
+    public static ChandeMomentumOscillator chandeMomentumOscillator(final Indicator<Num> indicator, final int length) {
         return CACHE.get(new CacheKey(indicator, length), key -> new ChandeMomentumOscillator(indicator, length));
     }
 
@@ -50,7 +50,7 @@ public class ChandeMomentumOscillator extends Indicator<Num> {
     private final Indicator<Num> cumulativeGain;
     private final Indicator<Num> cumulativeLoss;
 
-    protected ChandeMomentumOscillator(Indicator<Num> indicator, int length) {
+    protected ChandeMomentumOscillator(final Indicator<Num> indicator, final int length) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         cumulativeGain = cumulativeSum(gain(indicator), length);
@@ -58,9 +58,9 @@ public class ChandeMomentumOscillator extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
-        final Num cumulativeGainValue = cumulativeGain.getValue(index);
-        final Num cumulativeLossValue = cumulativeLoss.getValue(index);
+    protected Num calculate(final long index) {
+        final var cumulativeGainValue = cumulativeGain.getValue(index);
+        final var cumulativeLossValue = cumulativeLoss.getValue(index);
         return cumulativeGainValue.subtract(cumulativeLossValue).divide(cumulativeGainValue.add(cumulativeLossValue))
                 .multiply(numOfHundred());
     }

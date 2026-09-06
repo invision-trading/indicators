@@ -20,7 +20,7 @@ public class NegativeVolumeIndex extends AbstractPositiveNegativeVolumeIndex {
     /**
      * @see #negativeVolumeIndex(BarSeries)
      */
-    public static NegativeVolumeIndex pvi(BarSeries barSeries) {
+    public static NegativeVolumeIndex pvi(final BarSeries barSeries) {
         return negativeVolumeIndex(barSeries);
     }
 
@@ -29,7 +29,7 @@ public class NegativeVolumeIndex extends AbstractPositiveNegativeVolumeIndex {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static NegativeVolumeIndex negativeVolumeIndex(BarSeries barSeries) {
+    public static NegativeVolumeIndex negativeVolumeIndex(final BarSeries barSeries) {
         return CACHE.get(new CacheKey(barSeries), key -> new NegativeVolumeIndex(barSeries));
     }
 
@@ -41,7 +41,7 @@ public class NegativeVolumeIndex extends AbstractPositiveNegativeVolumeIndex {
         BarSeries barSeries;
     }
 
-    protected NegativeVolumeIndex(BarSeries barSeries) {
+    protected NegativeVolumeIndex(final BarSeries barSeries) {
         super(barSeries, false);
     }
 }

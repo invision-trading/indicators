@@ -27,7 +27,7 @@ abstract class AbstractLocalBullishBearishPercentage extends Indicator<Num> {
      * @param length    the number of values to look back at
      * @param bullish   <code>true</code> for {@link Bar#isBullish()}, <code>false</code> for {@link Bar#isBearish()}
      */
-    protected AbstractLocalBullishBearishPercentage(BarSeries barSeries, int length, boolean bullish) {
+    protected AbstractLocalBullishBearishPercentage(final BarSeries barSeries, final int length, final boolean bullish) {
         super(barSeries, 0);
         checkArgument(length > 0, "`length` must be greater than zero!");
         this.barSeries = barSeries;
@@ -36,12 +36,12 @@ abstract class AbstractLocalBullishBearishPercentage extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         // TODO this can be optimized similar to `CumulativeSum`.
-        final long startIndex = max(0, index - length + 1);
-        final long observations = index - startIndex + 1;
-        int count = 0;
-        for (long seriesIndex = startIndex; seriesIndex <= index; seriesIndex++) {
+        final var startIndex = max(0, index - length + 1);
+        final var observations = index - startIndex + 1;
+        var count = 0;
+        for (var seriesIndex = startIndex; seriesIndex <= index; seriesIndex++) {
             if (predicate.test(barSeries.get(seriesIndex))) {
                 count++;
             }

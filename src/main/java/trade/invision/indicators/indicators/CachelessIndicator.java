@@ -16,7 +16,7 @@ public abstract class CachelessIndicator<T> extends Indicator<T> {
     /**
      * @see Indicator#Indicator(Series, int)
      */
-    public CachelessIndicator(Series<?> series, int minimumStableIndex) {
+    public CachelessIndicator(final Series<?> series, final int minimumStableIndex) {
         super(series, minimumStableIndex);
     }
 

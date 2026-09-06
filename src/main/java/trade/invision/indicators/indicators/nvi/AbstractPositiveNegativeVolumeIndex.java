@@ -29,7 +29,7 @@ abstract class AbstractPositiveNegativeVolumeIndex extends RecursiveIndicator<Nu
      * @param barSeries the {@link BarSeries}
      * @param positive  <code>true</code> for positive, <code>false</code> for negative
      */
-    protected AbstractPositiveNegativeVolumeIndex(BarSeries barSeries, boolean positive) {
+    protected AbstractPositiveNegativeVolumeIndex(final BarSeries barSeries, final boolean positive) {
         super(barSeries, 1);
         volume = volume(barSeries);
         previousVolume = previousValue(volume);
@@ -38,11 +38,11 @@ abstract class AbstractPositiveNegativeVolumeIndex extends RecursiveIndicator<Nu
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         if (index == 0) {
             return numOfHundred();
         }
-        Num previousValue = getValue(index - 1);
+        var previousValue = getValue(index - 1);
         if (predicate.test(volume.getValue(index), previousVolume.getValue(index))) {
             previousValue = previousValue.add(closePricePercentChange.getValue(index).multiply(previousValue));
         }

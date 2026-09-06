@@ -21,19 +21,19 @@ abstract class AbstractGlobalExtrema extends RecursiveIndicator<Num> {
      * @param indicator the {@link Indicator}
      * @param maximum   <code>true</code> for {@link Num#maximum(Num)}, <code>false</code> for {@link Num#minimum(Num)}
      */
-    protected AbstractGlobalExtrema(Indicator<Num> indicator, boolean maximum) {
+    protected AbstractGlobalExtrema(final Indicator<Num> indicator, final boolean maximum) {
         super(indicator.getSeries(), 0);
         this.indicator = indicator;
         predicate = maximum ? Num::isGreaterThan : Num::isLessThan;
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         if (index == 0) {
             return indicator.getValue(index);
         }
-        final Num currentValue = indicator.getValue(index);
-        final Num previousValue = getValue(index - 1);
+        final var currentValue = indicator.getValue(index);
+        final var previousValue = getValue(index - 1);
         return predicate.test(currentValue, previousValue) ? currentValue : previousValue;
     }
 }

@@ -7,7 +7,6 @@ import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.bar.Volume;
 import trade.invision.indicators.indicators.barprice.Hlc3;
-import trade.invision.indicators.indicators.mf.directional.DirectionalMoneyFlowResult.DirectionalMoneyFlowResultBuilder;
 import trade.invision.indicators.series.bar.Bar;
 import trade.invision.indicators.series.bar.BarSeries;
 import trade.invision.num.Num;
@@ -28,35 +27,35 @@ public class DirectionalMoneyFlow extends Indicator<DirectionalMoneyFlowResult> 
     /**
      * @see #positiveDirectionalMoneyFlow(BarSeries)
      */
-    public static Indicator<Num> positiveDmf(BarSeries barSeries) {
+    public static Indicator<Num> positiveDmf(final BarSeries barSeries) {
         return positiveDirectionalMoneyFlow(barSeries);
     }
 
     /**
      * Gets {@link DirectionalMoneyFlowResult#getPositive()} from {@link #directionalMoneyFlow(BarSeries)}.
      */
-    public static Indicator<Num> positiveDirectionalMoneyFlow(BarSeries barSeries) {
+    public static Indicator<Num> positiveDirectionalMoneyFlow(final BarSeries barSeries) {
         return unaryOperation(DirectionalMoneyFlowResult::getPositive, directionalMoneyFlow(barSeries));
     }
 
     /**
      * @see #negativeDirectionalMoneyFlow(BarSeries)
      */
-    public static Indicator<Num> negativeDmf(BarSeries barSeries) {
+    public static Indicator<Num> negativeDmf(final BarSeries barSeries) {
         return negativeDirectionalMoneyFlow(barSeries);
     }
 
     /**
      * Gets {@link DirectionalMoneyFlowResult#getNegative()} from {@link #directionalMoneyFlow(BarSeries)}.
      */
-    public static Indicator<Num> negativeDirectionalMoneyFlow(BarSeries barSeries) {
+    public static Indicator<Num> negativeDirectionalMoneyFlow(final BarSeries barSeries) {
         return unaryOperation(DirectionalMoneyFlowResult::getNegative, directionalMoneyFlow(barSeries));
     }
 
     /**
      * @see #directionalMoneyFlow(BarSeries)
      */
-    public static DirectionalMoneyFlow dmf(BarSeries barSeries) {
+    public static DirectionalMoneyFlow dmf(final BarSeries barSeries) {
         return directionalMoneyFlow(barSeries);
     }
 
@@ -65,7 +64,7 @@ public class DirectionalMoneyFlow extends Indicator<DirectionalMoneyFlowResult> 
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static DirectionalMoneyFlow directionalMoneyFlow(BarSeries barSeries) {
+    public static DirectionalMoneyFlow directionalMoneyFlow(final BarSeries barSeries) {
         return CACHE.get(new CacheKey(barSeries), key -> new DirectionalMoneyFlow(barSeries));
     }
 
@@ -80,23 +79,23 @@ public class DirectionalMoneyFlow extends Indicator<DirectionalMoneyFlowResult> 
     private final Hlc3 hlc3;
     private final Volume volume;
 
-    protected DirectionalMoneyFlow(BarSeries barSeries) {
+    protected DirectionalMoneyFlow(final BarSeries barSeries) {
         super(barSeries, 1);
         hlc3 = hlc3(barSeries).caching();
         volume = volume(barSeries);
     }
 
     @Override
-    protected DirectionalMoneyFlowResult calculate(long index) {
-        final DirectionalMoneyFlowResultBuilder result = DirectionalMoneyFlowResult.builder()
+    protected DirectionalMoneyFlowResult calculate(final long index) {
+        final var result = DirectionalMoneyFlowResult.builder()
                 .positive(numOfZero())
                 .negative(numOfZero());
         if (index == 0) {
             return result.build();
         }
-        final Num previousHlc3Value = hlc3.getValue(index - 1);
-        final Num hlc3Value = hlc3.getValue(index);
-        final Num moneyFlow = hlc3Value.multiply(volume.getValue(index));
+        final var previousHlc3Value = hlc3.getValue(index - 1);
+        final var hlc3Value = hlc3.getValue(index);
+        final var moneyFlow = hlc3Value.multiply(volume.getValue(index));
         if (hlc3Value.isGreaterThan(previousHlc3Value)) {
             result.positive(moneyFlow);
         } else if (hlc3Value.isLessThan(previousHlc3Value)) {

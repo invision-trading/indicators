@@ -21,19 +21,19 @@ public class BarEnd extends CachelessIndicator<Instant> {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static BarEnd barEnd(BarSeries barSeries) {
+    public static BarEnd barEnd(final BarSeries barSeries) {
         return new BarEnd(barSeries);
     }
 
     private final BarSeries barSeries;
 
-    protected BarEnd(BarSeries barSeries) {
+    protected BarEnd(final BarSeries barSeries) {
         super(barSeries, 0);
         this.barSeries = barSeries;
     }
 
     @Override
-    protected Instant calculate(long index) {
+    protected Instant calculate(final long index) {
         return barSeries.get(index).getEnd();
     }
 }

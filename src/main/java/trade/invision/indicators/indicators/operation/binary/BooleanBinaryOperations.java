@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.operation.binary;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 
 import static trade.invision.indicators.indicators.operation.binary.BinaryOperation.binaryOperation;
@@ -8,6 +9,7 @@ import static trade.invision.indicators.indicators.operation.binary.BinaryOperat
  * {@link BooleanBinaryOperations} provides convenience static methods for creating {@link Boolean}
  * {@link BinaryOperation} {@link Indicator}s.
  */
+@NullMarked
 public final class BooleanBinaryOperations {
 
     /**
@@ -21,7 +23,7 @@ public final class BooleanBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> and(Indicator<Boolean> left, Indicator<Boolean> right) {
+    public static Indicator<Boolean> and(final Indicator<Boolean> left, final Indicator<Boolean> right) {
         return binaryOperation((l, r) -> l & r, left, right);
     }
 
@@ -36,7 +38,7 @@ public final class BooleanBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> or(Indicator<Boolean> left, Indicator<Boolean> right) {
+    public static Indicator<Boolean> or(final Indicator<Boolean> left, final Indicator<Boolean> right) {
         return binaryOperation((l, r) -> l | r, left, right);
     }
 
@@ -51,7 +53,7 @@ public final class BooleanBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> xor(Indicator<Boolean> left, Indicator<Boolean> right) {
+    public static Indicator<Boolean> xor(final Indicator<Boolean> left, final Indicator<Boolean> right) {
         return binaryOperation((l, r) -> l ^ r, left, right);
     }
 
@@ -66,7 +68,7 @@ public final class BooleanBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isEqual(Indicator<Boolean> left, Indicator<Boolean> right) {
+    public static Indicator<Boolean> isEqual(final Indicator<Boolean> left, final Indicator<Boolean> right) {
         return binaryOperation((l, r) -> l == r, left, right);
     }
 
@@ -81,7 +83,7 @@ public final class BooleanBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isNotEqual(Indicator<Boolean> left, Indicator<Boolean> right) {
+    public static Indicator<Boolean> isNotEqual(final Indicator<Boolean> left, final Indicator<Boolean> right) {
         return binaryOperation((l, r) -> l != r, left, right);
     }
 }

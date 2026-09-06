@@ -18,7 +18,7 @@ public class Loss extends PreviousDifference {
     /**
      * Calls {@link #loss(Indicator, int)} with <code>n</code> set to <code>1</code>.
      */
-    public static Loss loss(Indicator<Num> indicator) {
+    public static Loss loss(final Indicator<Num> indicator) {
         return loss(indicator, 1);
     }
 
@@ -28,7 +28,7 @@ public class Loss extends PreviousDifference {
      * @param indicator the {@link Num} {@link Indicator}
      * @param n         the previous <i>n</i>-th value to look back at
      */
-    public static Loss loss(Indicator<Num> indicator, int n) {
+    public static Loss loss(final Indicator<Num> indicator, final int n) {
         return CACHE.get(new CacheKey(indicator, n), key -> new Loss(indicator, n));
     }
 
@@ -41,12 +41,12 @@ public class Loss extends PreviousDifference {
         int n;
     }
 
-    protected Loss(Indicator<Num> indicator, int n) {
+    protected Loss(final Indicator<Num> indicator, final int n) {
         super(indicator, n);
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return numOfZero().minimum(super.calculate(index)).negate();
     }
 }

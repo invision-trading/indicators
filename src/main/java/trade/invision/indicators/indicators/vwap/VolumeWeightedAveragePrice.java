@@ -27,7 +27,7 @@ public class VolumeWeightedAveragePrice extends Indicator<Num> {
     /**
      * @see #volumeWeightedAveragePrice(BarSeries, int)
      */
-    public static VolumeWeightedAveragePrice vwap(BarSeries barSeries, int length) {
+    public static VolumeWeightedAveragePrice vwap(final BarSeries barSeries, final int length) {
         return volumeWeightedAveragePrice(barSeries, length);
     }
 
@@ -37,7 +37,7 @@ public class VolumeWeightedAveragePrice extends Indicator<Num> {
      * @param barSeries the {@link BarSeries}
      * @param length    the number of values to look back at
      */
-    public static VolumeWeightedAveragePrice volumeWeightedAveragePrice(BarSeries barSeries, int length) {
+    public static VolumeWeightedAveragePrice volumeWeightedAveragePrice(final BarSeries barSeries, final int length) {
         return CACHE.get(new CacheKey(barSeries, length), key -> new VolumeWeightedAveragePrice(barSeries, length));
     }
 
@@ -53,7 +53,7 @@ public class VolumeWeightedAveragePrice extends Indicator<Num> {
     private final CumulativeSum cumulativeMoneyFlow;
     private final CumulativeSum cumulativeVolume;
 
-    protected VolumeWeightedAveragePrice(BarSeries barSeries, int length) {
+    protected VolumeWeightedAveragePrice(final BarSeries barSeries, final int length) {
         super(barSeries, length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         cumulativeMoneyFlow = cumulativeSum(moneyFlow(barSeries), length);
@@ -61,7 +61,7 @@ public class VolumeWeightedAveragePrice extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return cumulativeMoneyFlow.getValue(index).divide(cumulativeVolume.getValue(index));
     }
 }

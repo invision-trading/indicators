@@ -21,7 +21,7 @@ public class GlobalDrawdownPercentage extends AbstractDrawupDrawdown {
     /**
      * @see #globalDrawdownPercentage(Indicator)
      */
-    public static GlobalDrawdownPercentage mdd(Indicator<Num> indicator) {
+    public static GlobalDrawdownPercentage mdd(final Indicator<Num> indicator) {
         return globalDrawdownPercentage(indicator);
     }
 
@@ -30,7 +30,7 @@ public class GlobalDrawdownPercentage extends AbstractDrawupDrawdown {
      *
      * @param indicator the {@link Indicator}
      */
-    public static GlobalDrawdownPercentage globalDrawdownPercentage(Indicator<Num> indicator) {
+    public static GlobalDrawdownPercentage globalDrawdownPercentage(final Indicator<Num> indicator) {
         return CACHE.get(new CacheKey(indicator), key -> new GlobalDrawdownPercentage(indicator));
     }
 
@@ -42,7 +42,7 @@ public class GlobalDrawdownPercentage extends AbstractDrawupDrawdown {
         Indicator<Num> indicator;
     }
 
-    protected GlobalDrawdownPercentage(Indicator<Num> indicator) {
+    protected GlobalDrawdownPercentage(final Indicator<Num> indicator) {
         super(indicator, null, false, true);
     }
 }

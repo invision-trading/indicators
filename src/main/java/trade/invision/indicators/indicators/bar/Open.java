@@ -18,7 +18,7 @@ public class Open extends CachelessIndicator<Num> {
     /**
      * @see #open(BarSeries)
      */
-    public static Open o(BarSeries barSeries) {
+    public static Open o(final BarSeries barSeries) {
         return open(barSeries);
     }
 
@@ -27,19 +27,19 @@ public class Open extends CachelessIndicator<Num> {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static Open open(BarSeries barSeries) {
+    public static Open open(final BarSeries barSeries) {
         return new Open(barSeries);
     }
 
     private final BarSeries barSeries;
 
-    protected Open(BarSeries barSeries) {
+    protected Open(final BarSeries barSeries) {
         super(barSeries, 0);
         this.barSeries = barSeries;
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return barSeries.get(index).getOpen();
     }
 }

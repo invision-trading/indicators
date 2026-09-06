@@ -25,8 +25,8 @@ public class AwesomeOscillator extends MovingAverageConvergenceDivergence {
     /**
      * @see #awesomeOscillator(BarSeries, int, int, MovingAverageSupplier)
      */
-    public static AwesomeOscillator ao(BarSeries barSeries, int shortLength, int longLength,
-            MovingAverageSupplier movingAverageSupplier) {
+    public static AwesomeOscillator ao(final BarSeries barSeries, final int shortLength, final int longLength,
+            final MovingAverageSupplier movingAverageSupplier) {
         return awesomeOscillator(barSeries, shortLength, longLength, movingAverageSupplier);
     }
 
@@ -38,8 +38,8 @@ public class AwesomeOscillator extends MovingAverageConvergenceDivergence {
      * @param longLength            the long averaging length (typically 34)
      * @param movingAverageSupplier the {@link MovingAverageSupplier}
      */
-    public static AwesomeOscillator awesomeOscillator(BarSeries barSeries, int shortLength, int longLength,
-            MovingAverageSupplier movingAverageSupplier) {
+    public static AwesomeOscillator awesomeOscillator(final BarSeries barSeries, final int shortLength, final int longLength,
+            final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(barSeries, shortLength, longLength, movingAverageSupplier),
                 key -> new AwesomeOscillator(barSeries, shortLength, longLength, movingAverageSupplier));
     }
@@ -55,8 +55,8 @@ public class AwesomeOscillator extends MovingAverageConvergenceDivergence {
         MovingAverageSupplier movingAverageSupplier;
     }
 
-    protected AwesomeOscillator(BarSeries barSeries, int shortLength, int longLength,
-            MovingAverageSupplier movingAverageSupplier) {
+    protected AwesomeOscillator(final BarSeries barSeries, final int shortLength, final int longLength,
+            final MovingAverageSupplier movingAverageSupplier) {
         super(hl2(barSeries), shortLength, longLength, movingAverageSupplier);
     }
 }

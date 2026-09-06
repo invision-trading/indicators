@@ -18,7 +18,7 @@ public class High extends CachelessIndicator<Num> {
     /**
      * @see #high(BarSeries)
      */
-    public static High h(BarSeries barSeries) {
+    public static High h(final BarSeries barSeries) {
         return high(barSeries);
     }
 
@@ -27,19 +27,19 @@ public class High extends CachelessIndicator<Num> {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static High high(BarSeries barSeries) {
+    public static High high(final BarSeries barSeries) {
         return new High(barSeries);
     }
 
     private final BarSeries barSeries;
 
-    protected High(BarSeries barSeries) {
+    protected High(final BarSeries barSeries) {
         super(barSeries, 0);
         this.barSeries = barSeries;
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return barSeries.get(index).getHigh();
     }
 }

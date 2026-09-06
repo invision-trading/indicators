@@ -20,7 +20,7 @@ public class TrueRange extends Indicator<Num> {
     /**
      * @see #trueRange(BarSeries)
      */
-    public static TrueRange tr(BarSeries barSeries) {
+    public static TrueRange tr(final BarSeries barSeries) {
         return trueRange(barSeries);
     }
 
@@ -29,7 +29,7 @@ public class TrueRange extends Indicator<Num> {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static TrueRange trueRange(BarSeries barSeries) {
+    public static TrueRange trueRange(final BarSeries barSeries) {
         return CACHE.get(new CacheKey(barSeries), key -> new TrueRange(barSeries));
     }
 
@@ -43,21 +43,21 @@ public class TrueRange extends Indicator<Num> {
 
     private final BarSeries barSeries;
 
-    protected TrueRange(BarSeries barSeries) {
+    protected TrueRange(final BarSeries barSeries) {
         super(barSeries, 1);
         this.barSeries = barSeries;
     }
 
     @Override
-    protected Num calculate(long index) {
-        final Bar currentBar = barSeries.get(index);
-        final Num hl = currentBar.getHigh().subtract(currentBar.getLow()).absoluteValue();
+    protected Num calculate(final long index) {
+        final var currentBar = barSeries.get(index);
+        final var hl = currentBar.getHigh().subtract(currentBar.getLow()).absoluteValue();
         if (index == 0) {
             return hl;
         }
-        final Bar previousBar = barSeries.get(index - 1);
-        final Num hc = currentBar.getHigh().subtract(previousBar.getClose()).absoluteValue();
-        final Num lc = currentBar.getLow().subtract(previousBar.getClose()).absoluteValue();
+        final var previousBar = barSeries.get(index - 1);
+        final var hc = currentBar.getHigh().subtract(previousBar.getClose()).absoluteValue();
+        final var lc = currentBar.getLow().subtract(previousBar.getClose()).absoluteValue();
         return hl.maximum(hc.maximum(lc));
     }
 }

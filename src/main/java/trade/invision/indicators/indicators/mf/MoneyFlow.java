@@ -25,7 +25,7 @@ public class MoneyFlow extends Indicator<Num> {
     /**
      * @see #moneyFlow(BarSeries)
      */
-    public static MoneyFlow mf(BarSeries barSeries) {
+    public static MoneyFlow mf(final BarSeries barSeries) {
         return moneyFlow(barSeries);
     }
 
@@ -34,7 +34,7 @@ public class MoneyFlow extends Indicator<Num> {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static MoneyFlow moneyFlow(BarSeries barSeries) {
+    public static MoneyFlow moneyFlow(final BarSeries barSeries) {
         return CACHE.get(new CacheKey(barSeries), key -> new MoneyFlow(barSeries));
     }
 
@@ -49,14 +49,14 @@ public class MoneyFlow extends Indicator<Num> {
     private final Hlc3 hlc3;
     private final Volume volume;
 
-    protected MoneyFlow(BarSeries barSeries) {
+    protected MoneyFlow(final BarSeries barSeries) {
         super(barSeries, 0);
         hlc3 = hlc3(barSeries);
         volume = volume(barSeries);
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return hlc3.getValue(index).multiply(volume.getValue(index));
     }
 }

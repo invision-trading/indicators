@@ -21,7 +21,7 @@ public class WellesWilderMovingAverage extends AbstractExponentialMovingAverage 
     /**
      * @see #wellesWilderMovingAverage(Indicator, int)
      */
-    public static WellesWilderMovingAverage wwma(Indicator<Num> indicator, int length) {
+    public static WellesWilderMovingAverage wwma(final Indicator<Num> indicator, final int length) {
         return wellesWilderMovingAverage(indicator, length);
     }
 
@@ -31,7 +31,7 @@ public class WellesWilderMovingAverage extends AbstractExponentialMovingAverage 
      * @param indicator the {@link Indicator}
      * @param length    the number of values to look back at
      */
-    public static WellesWilderMovingAverage wellesWilderMovingAverage(Indicator<Num> indicator, int length) {
+    public static WellesWilderMovingAverage wellesWilderMovingAverage(final Indicator<Num> indicator, final int length) {
         return CACHE.get(new CacheKey(indicator, length), key -> new WellesWilderMovingAverage(indicator, length));
     }
 
@@ -44,7 +44,7 @@ public class WellesWilderMovingAverage extends AbstractExponentialMovingAverage 
         int length;
     }
 
-    protected WellesWilderMovingAverage(Indicator<Num> indicator, int length) {
+    protected WellesWilderMovingAverage(final Indicator<Num> indicator, final int length) {
         super(indicator, length, indicator.getSeries().getNumFactory().of(length).reciprocal());
     }
 }

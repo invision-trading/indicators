@@ -17,11 +17,11 @@ public class GetMinimumStableIndex extends ConstantValue<Num> {
      *
      * @param indicator the {@link Indicator}
      */
-    public static GetMinimumStableIndex getMinimumStableIndex(Indicator<?> indicator) {
+    public static GetMinimumStableIndex getMinimumStableIndex(final Indicator<?> indicator) {
         return new GetMinimumStableIndex(indicator);
     }
 
-    protected GetMinimumStableIndex(Indicator<?> indicator) {
+    protected GetMinimumStableIndex(final Indicator<?> indicator) {
         super(indicator.getSeries(), indicator.getSeries().getNumFactory().of(indicator.getMinimumStableIndex()));
     }
 }

@@ -28,7 +28,7 @@ public class HullMovingAverage extends Indicator<Num> {
     /**
      * @see #hullMovingAverage(Indicator, int)
      */
-    public static HullMovingAverage hma(Indicator<Num> indicator, int length) {
+    public static HullMovingAverage hma(final Indicator<Num> indicator, final int length) {
         return hullMovingAverage(indicator, length);
     }
 
@@ -38,7 +38,7 @@ public class HullMovingAverage extends Indicator<Num> {
      * @param indicator the {@link Indicator}
      * @param length    the number of values to look back at
      */
-    public static HullMovingAverage hullMovingAverage(Indicator<Num> indicator, int length) {
+    public static HullMovingAverage hullMovingAverage(final Indicator<Num> indicator, final int length) {
         return CACHE.get(new CacheKey(indicator, length), key -> new HullMovingAverage(indicator, length));
     }
 
@@ -53,17 +53,17 @@ public class HullMovingAverage extends Indicator<Num> {
 
     private final WeightedMovingAverage hma;
 
-    protected HullMovingAverage(Indicator<Num> indicator, int length) {
+    protected HullMovingAverage(final Indicator<Num> indicator, final int length) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
-        final WeightedMovingAverage halfWma = weightedMovingAverage(indicator, (int) rint(length / 2.0));
-        final WeightedMovingAverage wma = weightedMovingAverage(indicator, length);
-        final Indicator<Num> inner = subtract(multiply(constantValue(series, numOfTwo()), halfWma), wma);
+        final var halfWma = weightedMovingAverage(indicator, (int) rint(length / 2.0));
+        final var wma = weightedMovingAverage(indicator, length);
+        final var inner = subtract(multiply(constantValue(series, numOfTwo()), halfWma), wma);
         hma = weightedMovingAverage(inner, (int) rint(sqrt(length)));
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return hma.getValue(index);
     }
 }

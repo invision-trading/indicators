@@ -22,7 +22,7 @@ public class RandomNum extends CachingIndicator<Num> { // Cache so same `index` 
      *
      * @param series the {@link #getSeries()}
      */
-    public static RandomNum randomNum(Series<?> series) {
+    public static RandomNum randomNum(final Series<?> series) {
         return CACHE.get(new CacheKey(series), key -> new RandomNum(series));
     }
 
@@ -34,12 +34,12 @@ public class RandomNum extends CachingIndicator<Num> { // Cache so same `index` 
         Series<?> series;
     }
 
-    protected RandomNum(Series<?> series) {
+    protected RandomNum(final Series<?> series) {
         super(series, 0);
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return series.getNumFactory().random();
     }
 }

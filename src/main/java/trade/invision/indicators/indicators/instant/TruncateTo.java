@@ -24,7 +24,7 @@ public class TruncateTo extends Indicator<Instant> {
     /**
      * Calls {@link #truncateTo(Indicator, ChronoUnit, ZoneId)} with <code>zoneId</code> set to {@link ZoneOffset#UTC}.
      */
-    public static TruncateTo truncateTo(Indicator<Instant> indicator, ChronoUnit unit) {
+    public static TruncateTo truncateTo(final Indicator<Instant> indicator, final ChronoUnit unit) {
         return truncateTo(indicator, unit, UTC);
     }
 
@@ -35,7 +35,7 @@ public class TruncateTo extends Indicator<Instant> {
      * @param unit      the {@link ChronoUnit}
      * @param zoneId    the {@link ZoneId} to perform the operation in
      */
-    public static TruncateTo truncateTo(Indicator<Instant> indicator, ChronoUnit unit, ZoneId zoneId) {
+    public static TruncateTo truncateTo(final Indicator<Instant> indicator, final ChronoUnit unit, final ZoneId zoneId) {
         return CACHE.get(new CacheKey(indicator, unit, zoneId), key -> new TruncateTo(indicator, unit, zoneId));
     }
 
@@ -53,7 +53,7 @@ public class TruncateTo extends Indicator<Instant> {
     private final ChronoUnit unit;
     private final ZoneId zoneId;
 
-    protected TruncateTo(Indicator<Instant> indicator, ChronoUnit unit, ZoneId zoneId) {
+    protected TruncateTo(final Indicator<Instant> indicator, final ChronoUnit unit, final ZoneId zoneId) {
         super(indicator.getSeries(), 0);
         this.indicator = indicator;
         this.unit = unit;
@@ -61,7 +61,7 @@ public class TruncateTo extends Indicator<Instant> {
     }
 
     @Override
-    protected Instant calculate(long index) {
+    protected Instant calculate(final long index) {
         return indicator.getValue(index).atZone(zoneId).truncatedTo(unit).toInstant();
     }
 }

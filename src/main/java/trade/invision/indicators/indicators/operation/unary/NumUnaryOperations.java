@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.operation.unary;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.num.Num;
 
@@ -12,6 +13,7 @@ import static trade.invision.indicators.indicators.operation.unary.UnaryOperatio
  * {@link NumUnaryOperations} provides convenience static methods for creating {@link Num} {@link UnaryOperation}
  * {@link Indicator}s.
  */
+@NullMarked
 public final class NumUnaryOperations {
 
     /**
@@ -24,7 +26,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> square(Indicator<Num> operand) {
+    public static Indicator<Num> square(final Indicator<Num> operand) {
         return unaryOperation(Num::square, operand);
     }
 
@@ -38,7 +40,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> cube(Indicator<Num> operand) {
+    public static Indicator<Num> cube(final Indicator<Num> operand) {
         return unaryOperation(Num::cube, operand);
     }
 
@@ -52,7 +54,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> exp(Indicator<Num> operand) {
+    public static Indicator<Num> exp(final Indicator<Num> operand) {
         return unaryOperation(Num::exp, operand);
     }
 
@@ -66,7 +68,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> exponential(Indicator<Num> operand) {
+    public static Indicator<Num> exponential(final Indicator<Num> operand) {
         return unaryOperation(Num::exponential, operand);
     }
 
@@ -80,7 +82,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> sqrt(Indicator<Num> operand) {
+    public static Indicator<Num> sqrt(final Indicator<Num> operand) {
         return unaryOperation(Num::sqrt, operand);
     }
 
@@ -94,7 +96,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> squareRoot(Indicator<Num> operand) {
+    public static Indicator<Num> squareRoot(final Indicator<Num> operand) {
         return unaryOperation(Num::squareRoot, operand);
     }
 
@@ -108,7 +110,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> cbrt(Indicator<Num> operand) {
+    public static Indicator<Num> cbrt(final Indicator<Num> operand) {
         return unaryOperation(Num::cbrt, operand);
     }
 
@@ -122,7 +124,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> cubeRoot(Indicator<Num> operand) {
+    public static Indicator<Num> cubeRoot(final Indicator<Num> operand) {
         return unaryOperation(Num::cubeRoot, operand);
     }
 
@@ -136,7 +138,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> ln(Indicator<Num> operand) {
+    public static Indicator<Num> ln(final Indicator<Num> operand) {
         return unaryOperation(Num::ln, operand);
     }
 
@@ -150,7 +152,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> naturalLogarithm(Indicator<Num> operand) {
+    public static Indicator<Num> naturalLogarithm(final Indicator<Num> operand) {
         return unaryOperation(Num::naturalLogarithm, operand);
     }
 
@@ -164,7 +166,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> log10(Indicator<Num> operand) {
+    public static Indicator<Num> log10(final Indicator<Num> operand) {
         return unaryOperation(Num::log10, operand);
     }
 
@@ -178,7 +180,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> commonLogarithm(Indicator<Num> operand) {
+    public static Indicator<Num> commonLogarithm(final Indicator<Num> operand) {
         return unaryOperation(Num::commonLogarithm, operand);
     }
 
@@ -192,7 +194,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> log2(Indicator<Num> operand) {
+    public static Indicator<Num> log2(final Indicator<Num> operand) {
         return unaryOperation(Num::log2, operand);
     }
 
@@ -206,7 +208,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> binaryLogarithm(Indicator<Num> operand) {
+    public static Indicator<Num> binaryLogarithm(final Indicator<Num> operand) {
         return unaryOperation(Num::binaryLogarithm, operand);
     }
 
@@ -220,7 +222,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> abs(Indicator<Num> operand) {
+    public static Indicator<Num> abs(final Indicator<Num> operand) {
         return unaryOperation(Num::abs, operand);
     }
 
@@ -234,7 +236,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> absoluteValue(Indicator<Num> operand) {
+    public static Indicator<Num> absoluteValue(final Indicator<Num> operand) {
         return unaryOperation(Num::absoluteValue, operand);
     }
 
@@ -248,7 +250,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> negate(Indicator<Num> operand) {
+    public static Indicator<Num> negate(final Indicator<Num> operand) {
         return unaryOperation(Num::negate, operand);
     }
 
@@ -262,7 +264,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> reciprocal(Indicator<Num> operand) {
+    public static Indicator<Num> reciprocal(final Indicator<Num> operand) {
         return unaryOperation(Num::reciprocal, operand);
     }
 
@@ -276,7 +278,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> increment(Indicator<Num> operand) {
+    public static Indicator<Num> increment(final Indicator<Num> operand) {
         return unaryOperation(Num::increment, operand);
     }
 
@@ -290,7 +292,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> decrement(Indicator<Num> operand) {
+    public static Indicator<Num> decrement(final Indicator<Num> operand) {
         return unaryOperation(Num::decrement, operand);
     }
 
@@ -304,7 +306,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> floor(Indicator<Num> operand) {
+    public static Indicator<Num> floor(final Indicator<Num> operand) {
         return unaryOperation(Num::floor, operand);
     }
 
@@ -318,7 +320,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> ceil(Indicator<Num> operand) {
+    public static Indicator<Num> ceil(final Indicator<Num> operand) {
         return unaryOperation(Num::ceil, operand);
     }
 
@@ -332,7 +334,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> deg(Indicator<Num> operand) {
+    public static Indicator<Num> deg(final Indicator<Num> operand) {
         return unaryOperation(Num::deg, operand);
     }
 
@@ -346,7 +348,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> degrees(Indicator<Num> operand) {
+    public static Indicator<Num> degrees(final Indicator<Num> operand) {
         return unaryOperation(Num::degrees, operand);
     }
 
@@ -360,7 +362,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> rad(Indicator<Num> operand) {
+    public static Indicator<Num> rad(final Indicator<Num> operand) {
         return unaryOperation(Num::rad, operand);
     }
 
@@ -374,7 +376,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> radians(Indicator<Num> operand) {
+    public static Indicator<Num> radians(final Indicator<Num> operand) {
         return unaryOperation(Num::radians, operand);
     }
 
@@ -388,7 +390,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> pi(Indicator<Num> operand) {
+    public static Indicator<Num> pi(final Indicator<Num> operand) {
         return unaryOperation(Num::pi, operand);
     }
 
@@ -402,7 +404,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> e(Indicator<Num> operand) {
+    public static Indicator<Num> e(final Indicator<Num> operand) {
         return unaryOperation(Num::e, operand);
     }
 
@@ -416,7 +418,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> sin(Indicator<Num> operand) {
+    public static Indicator<Num> sin(final Indicator<Num> operand) {
         return unaryOperation(Num::sin, operand);
     }
 
@@ -430,7 +432,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> sine(Indicator<Num> operand) {
+    public static Indicator<Num> sine(final Indicator<Num> operand) {
         return unaryOperation(Num::sine, operand);
     }
 
@@ -444,7 +446,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> cos(Indicator<Num> operand) {
+    public static Indicator<Num> cos(final Indicator<Num> operand) {
         return unaryOperation(Num::cos, operand);
     }
 
@@ -458,7 +460,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> cosine(Indicator<Num> operand) {
+    public static Indicator<Num> cosine(final Indicator<Num> operand) {
         return unaryOperation(Num::cosine, operand);
     }
 
@@ -472,7 +474,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> tan(Indicator<Num> operand) {
+    public static Indicator<Num> tan(final Indicator<Num> operand) {
         return unaryOperation(Num::tan, operand);
     }
 
@@ -486,7 +488,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> tangent(Indicator<Num> operand) {
+    public static Indicator<Num> tangent(final Indicator<Num> operand) {
         return unaryOperation(Num::tangent, operand);
     }
 
@@ -500,7 +502,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> asin(Indicator<Num> operand) {
+    public static Indicator<Num> asin(final Indicator<Num> operand) {
         return unaryOperation(Num::asin, operand);
     }
 
@@ -514,7 +516,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> inverseSine(Indicator<Num> operand) {
+    public static Indicator<Num> inverseSine(final Indicator<Num> operand) {
         return unaryOperation(Num::inverseSine, operand);
     }
 
@@ -528,7 +530,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> acos(Indicator<Num> operand) {
+    public static Indicator<Num> acos(final Indicator<Num> operand) {
         return unaryOperation(Num::acos, operand);
     }
 
@@ -542,7 +544,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> inverseCosine(Indicator<Num> operand) {
+    public static Indicator<Num> inverseCosine(final Indicator<Num> operand) {
         return unaryOperation(Num::inverseCosine, operand);
     }
 
@@ -556,7 +558,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> atan(Indicator<Num> operand) {
+    public static Indicator<Num> atan(final Indicator<Num> operand) {
         return unaryOperation(Num::atan, operand);
     }
 
@@ -570,7 +572,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> inverseTangent(Indicator<Num> operand) {
+    public static Indicator<Num> inverseTangent(final Indicator<Num> operand) {
         return unaryOperation(Num::inverseTangent, operand);
     }
 
@@ -584,7 +586,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> sinh(Indicator<Num> operand) {
+    public static Indicator<Num> sinh(final Indicator<Num> operand) {
         return unaryOperation(Num::sinh, operand);
     }
 
@@ -598,7 +600,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> hyperbolicSine(Indicator<Num> operand) {
+    public static Indicator<Num> hyperbolicSine(final Indicator<Num> operand) {
         return unaryOperation(Num::hyperbolicSine, operand);
     }
 
@@ -612,7 +614,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> cosh(Indicator<Num> operand) {
+    public static Indicator<Num> cosh(final Indicator<Num> operand) {
         return unaryOperation(Num::cosh, operand);
     }
 
@@ -626,7 +628,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> hyperbolicCosine(Indicator<Num> operand) {
+    public static Indicator<Num> hyperbolicCosine(final Indicator<Num> operand) {
         return unaryOperation(Num::hyperbolicCosine, operand);
     }
 
@@ -640,7 +642,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> tanh(Indicator<Num> operand) {
+    public static Indicator<Num> tanh(final Indicator<Num> operand) {
         return unaryOperation(Num::tanh, operand);
     }
 
@@ -654,7 +656,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> hyperbolicTangent(Indicator<Num> operand) {
+    public static Indicator<Num> hyperbolicTangent(final Indicator<Num> operand) {
         return unaryOperation(Num::hyperbolicTangent, operand);
     }
 
@@ -668,7 +670,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> asinh(Indicator<Num> operand) {
+    public static Indicator<Num> asinh(final Indicator<Num> operand) {
         return unaryOperation(Num::asinh, operand);
     }
 
@@ -682,7 +684,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> inverseHyperbolicSine(Indicator<Num> operand) {
+    public static Indicator<Num> inverseHyperbolicSine(final Indicator<Num> operand) {
         return unaryOperation(Num::inverseHyperbolicSine, operand);
     }
 
@@ -696,7 +698,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> acosh(Indicator<Num> operand) {
+    public static Indicator<Num> acosh(final Indicator<Num> operand) {
         return unaryOperation(Num::acosh, operand);
     }
 
@@ -710,7 +712,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> inverseHyperbolicCosine(Indicator<Num> operand) {
+    public static Indicator<Num> inverseHyperbolicCosine(final Indicator<Num> operand) {
         return unaryOperation(Num::inverseHyperbolicCosine, operand);
     }
 
@@ -724,7 +726,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> atanh(Indicator<Num> operand) {
+    public static Indicator<Num> atanh(final Indicator<Num> operand) {
         return unaryOperation(Num::atanh, operand);
     }
 
@@ -738,7 +740,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> inverseHyperbolicTangent(Indicator<Num> operand) {
+    public static Indicator<Num> inverseHyperbolicTangent(final Indicator<Num> operand) {
         return unaryOperation(Num::inverseHyperbolicTangent, operand);
     }
 
@@ -752,7 +754,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> integerPart(Indicator<Num> operand) {
+    public static Indicator<Num> integerPart(final Indicator<Num> operand) {
         return unaryOperation(Num::integerPart, operand);
     }
 
@@ -766,7 +768,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> fractionalPart(Indicator<Num> operand) {
+    public static Indicator<Num> fractionalPart(final Indicator<Num> operand) {
         return unaryOperation(Num::fractionalPart, operand);
     }
 
@@ -780,7 +782,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> round(Indicator<Num> operand) {
+    public static Indicator<Num> round(final Indicator<Num> operand) {
         return unaryOperation(Num::round, operand);
     }
 
@@ -795,7 +797,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> round(Indicator<Num> operand, int scale) {
+    public static Indicator<Num> round(final Indicator<Num> operand, final int scale) {
         return unaryOperation(o -> o.round(scale), operand);
     }
 
@@ -810,7 +812,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> round(Indicator<Num> operand, RoundingMode roundingMode) {
+    public static Indicator<Num> round(final Indicator<Num> operand, final RoundingMode roundingMode) {
         return unaryOperation(o -> o.round(roundingMode), operand);
     }
 
@@ -826,7 +828,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> round(Indicator<Num> operand, int scale, RoundingMode roundingMode) {
+    public static Indicator<Num> round(final Indicator<Num> operand, final int scale, final RoundingMode roundingMode) {
         return unaryOperation(o -> o.round(scale, roundingMode), operand);
     }
 
@@ -841,7 +843,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> precision(Indicator<Num> operand, int significantFigures) {
+    public static Indicator<Num> precision(final Indicator<Num> operand, final int significantFigures) {
         return unaryOperation(o -> o.precision(significantFigures), operand);
     }
 
@@ -857,7 +859,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> precision(Indicator<Num> operand, int significantFigures, RoundingMode roundingMode) {
+    public static Indicator<Num> precision(final Indicator<Num> operand, final int significantFigures, final RoundingMode roundingMode) {
         return unaryOperation(o -> o.precision(significantFigures, roundingMode), operand);
     }
 
@@ -872,7 +874,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> precision(Indicator<Num> operand, MathContext mathContext) {
+    public static Indicator<Num> precision(final Indicator<Num> operand, final MathContext mathContext) {
         return unaryOperation(o -> o.precision(mathContext), operand);
     }
 
@@ -886,7 +888,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> signum(Indicator<Num> operand) {
+    public static Indicator<Num> signum(final Indicator<Num> operand) {
         return unaryOperation(o -> operand.getSeries().getNumFactory().of(o.signum()), operand);
     }
 
@@ -900,7 +902,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Boolean> isNegative(Indicator<Num> input) {
+    public static Indicator<Boolean> isNegative(final Indicator<Num> input) {
         return unaryOperation(Num::isNegative, input);
     }
 
@@ -914,7 +916,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Boolean> isNegativeOrZero(Indicator<Num> input) {
+    public static Indicator<Boolean> isNegativeOrZero(final Indicator<Num> input) {
         return unaryOperation(o -> o.isNegativeOrZero(input.getSeries().getEpsilon()), input);
     }
 
@@ -928,7 +930,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Boolean> isPositive(Indicator<Num> input) {
+    public static Indicator<Boolean> isPositive(final Indicator<Num> input) {
         return unaryOperation(Num::isPositive, input);
     }
 
@@ -942,7 +944,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Boolean> isPositiveOrZero(Indicator<Num> input) {
+    public static Indicator<Boolean> isPositiveOrZero(final Indicator<Num> input) {
         return unaryOperation(o -> o.isPositiveOrZero(input.getSeries().getEpsilon()), input);
     }
 
@@ -956,7 +958,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Boolean> isZero(Indicator<Num> input) {
+    public static Indicator<Boolean> isZero(final Indicator<Num> input) {
         return unaryOperation(o -> o.isZero(input.getSeries().getEpsilon()), input);
     }
 
@@ -970,7 +972,7 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Boolean> isNaN(Indicator<Num> input) {
+    public static Indicator<Boolean> isNaN(final Indicator<Num> input) {
         return unaryOperation(Num::isNaN, input);
     }
 }

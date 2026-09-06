@@ -16,21 +16,21 @@ public class ExponentialMovingAverage extends AbstractExponentialMovingAverage {
     /**
      * @see #exponentialMovingAverage(Indicator, int)
      */
-    public static ExponentialMovingAverage ema(Indicator<Num> indicator, int length) {
+    public static ExponentialMovingAverage ema(final Indicator<Num> indicator, final int length) {
         return exponentialMovingAverage(indicator, length);
     }
 
     /**
      * Calls {@link #exponentialMovingAverage(Indicator, int, Num)} with <code>smoothing</code> set to <code>2</code>.
      */
-    public static ExponentialMovingAverage exponentialMovingAverage(Indicator<Num> indicator, int length) {
+    public static ExponentialMovingAverage exponentialMovingAverage(final Indicator<Num> indicator, final int length) {
         return exponentialMovingAverage(indicator, length, indicator.getSeries().getNumFactory().two());
     }
 
     /**
      * @see #exponentialMovingAverage(Indicator, int, Num)
      */
-    public static ExponentialMovingAverage ema(Indicator<Num> indicator, int length, Num smoothing) {
+    public static ExponentialMovingAverage ema(final Indicator<Num> indicator, final int length, final Num smoothing) {
         return exponentialMovingAverage(indicator, length, smoothing);
     }
 
@@ -41,12 +41,12 @@ public class ExponentialMovingAverage extends AbstractExponentialMovingAverage {
      * @param length    the number of values to look back at
      * @param smoothing the smoothing factor (typically 2)
      */
-    public static ExponentialMovingAverage exponentialMovingAverage(Indicator<Num> indicator, int length,
-            Num smoothing) {
+    public static ExponentialMovingAverage exponentialMovingAverage(final Indicator<Num> indicator, final int length,
+            final Num smoothing) {
         return new ExponentialMovingAverage(indicator, length, smoothing);
     }
 
-    protected ExponentialMovingAverage(Indicator<Num> indicator, int length, Num smoothing) {
+    protected ExponentialMovingAverage(final Indicator<Num> indicator, final int length, final Num smoothing) {
         super(indicator, length, smoothing.divide(length + 1));
     }
 }

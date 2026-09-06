@@ -35,8 +35,8 @@ public class SupertrendLowerBand extends RecursiveIndicator<Num> {
      * @param multiplier            the multiplier (typically 3)
      * @param movingAverageSupplier the {@link MovingAverageSupplier}
      */
-    public static SupertrendLowerBand supertrendLowerBand(BarSeries barSeries, int length, Num multiplier,
-            MovingAverageSupplier movingAverageSupplier) {
+    public static SupertrendLowerBand supertrendLowerBand(final BarSeries barSeries, final int length, final Num multiplier,
+            final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(barSeries, length, multiplier, movingAverageSupplier),
                 key -> new SupertrendLowerBand(barSeries, length, multiplier, movingAverageSupplier));
     }
@@ -57,8 +57,8 @@ public class SupertrendLowerBand extends RecursiveIndicator<Num> {
     private final Hl2 hl2;
     private final PreviousValue<Num> previousClose;
 
-    protected SupertrendLowerBand(BarSeries barSeries, int length, Num multiplier,
-            MovingAverageSupplier movingAverageSupplier) {
+    protected SupertrendLowerBand(final BarSeries barSeries, final int length, final Num multiplier,
+            final MovingAverageSupplier movingAverageSupplier) {
         super(barSeries, length - 1);
         this.multiplier = multiplier;
         this.atr = averageTrueRange(barSeries, length, movingAverageSupplier);
@@ -67,13 +67,13 @@ public class SupertrendLowerBand extends RecursiveIndicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         if (index == 0) {
             return numOfZero();
         }
-        final Num currentBasic = hl2.getValue(index).subtract(multiplier.multiply(atr.getValue(index)));
-        final Num previousValue = getValue(index - 1);
-        final Num previousClosePrice = previousClose.getValue(index);
+        final var currentBasic = hl2.getValue(index).subtract(multiplier.multiply(atr.getValue(index)));
+        final var previousValue = getValue(index - 1);
+        final var previousClosePrice = previousClose.getValue(index);
         return currentBasic.isGreaterThan(previousValue) || previousClosePrice.isLessThan(previousValue) ?
                 currentBasic : previousValue;
     }

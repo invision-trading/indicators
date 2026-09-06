@@ -34,8 +34,8 @@ public class Supertrend extends RecursiveIndicator<Num> {
      * @param multiplier            the multiplier (typically 3)
      * @param movingAverageSupplier the {@link MovingAverageSupplier}
      */
-    public static Supertrend supertrend(BarSeries barSeries, int length, Num multiplier,
-            MovingAverageSupplier movingAverageSupplier) {
+    public static Supertrend supertrend(final BarSeries barSeries, final int length, final Num multiplier,
+            final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(barSeries, length, multiplier, movingAverageSupplier),
                 key -> new Supertrend(barSeries, length, multiplier, movingAverageSupplier));
     }
@@ -55,7 +55,7 @@ public class Supertrend extends RecursiveIndicator<Num> {
     private final SupertrendLowerBand lowerBand;
     private final SupertrendUpperBand upperBand;
 
-    protected Supertrend(BarSeries barSeries, int length, Num multiplier, MovingAverageSupplier movingAverageSupplier) {
+    protected Supertrend(final BarSeries barSeries, final int length, final Num multiplier, final MovingAverageSupplier movingAverageSupplier) {
         super(barSeries, length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         close = close(barSeries);
@@ -64,14 +64,14 @@ public class Supertrend extends RecursiveIndicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         if (index == 0) {
             return numOfZero();
         }
-        final Num closePrice = close.getValue(index);
-        final Num previousValue = getValue(index - 1);
-        final Num lower = lowerBand.getValue(index);
-        final Num upper = upperBand.getValue(index);
+        final var closePrice = close.getValue(index);
+        final var previousValue = getValue(index - 1);
+        final var lower = lowerBand.getValue(index);
+        final var upper = upperBand.getValue(index);
         if (previousValue.equals(upperBand.getValue(index - 1))) {
             return closePrice.isGreaterThan(upper) ? lower : upper;
         } else if (previousValue.equals(lowerBand.getValue(index - 1))) {

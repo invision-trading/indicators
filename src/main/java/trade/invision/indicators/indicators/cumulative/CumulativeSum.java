@@ -23,7 +23,7 @@ public class CumulativeSum extends Indicator<Num> {
     /**
      * @see #cumulativeSum(Indicator, int)
      */
-    public static CumulativeSum summation(Indicator<Num> indicator, int length) {
+    public static CumulativeSum summation(final Indicator<Num> indicator, final int length) {
         return cumulativeSum(indicator, length);
     }
 
@@ -33,7 +33,7 @@ public class CumulativeSum extends Indicator<Num> {
      * @param indicator the {@link Num} {@link Indicator}
      * @param length    the number of values to sum over
      */
-    public static CumulativeSum cumulativeSum(Indicator<Num> indicator, int length) {
+    public static CumulativeSum cumulativeSum(final Indicator<Num> indicator, final int length) {
         return CACHE.get(new CacheKey(indicator, length), key -> new CumulativeSum(indicator, length));
     }
 
@@ -52,7 +52,7 @@ public class CumulativeSum extends Indicator<Num> {
     private Num previousValue;
     private Num previousSum;
 
-    protected CumulativeSum(Indicator<Num> indicator, int length) {
+    protected CumulativeSum(final Indicator<Num> indicator, final int length) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         this.indicator = indicator.caching();
@@ -63,8 +63,8 @@ public class CumulativeSum extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
-        final Num currentValue = indicator.getValue(index);
+    protected Num calculate(final long index) {
+        final var currentValue = indicator.getValue(index);
         Num sum;
         // Use optimized calculation for identical `index` or consecutive `index`.
         if (index == previousIndex) {
@@ -76,7 +76,7 @@ public class CumulativeSum extends Indicator<Num> {
             }
         } else {
             sum = numOfZero();
-            for (long sumIndex = max(0, index - length + 1); sumIndex < index; sumIndex++) {
+            for (var sumIndex = max(0, index - length + 1); sumIndex < index; sumIndex++) {
                 sum = sum.add(indicator.getValue(sumIndex));
             }
             sum = sum.add(currentValue);

@@ -27,7 +27,7 @@ public class TradeAmount extends Indicator<Num> {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static TradeAmount tradeAmount(BarSeries barSeries) {
+    public static TradeAmount tradeAmount(final BarSeries barSeries) {
         return CACHE.get(new CacheKey(barSeries), key -> new TradeAmount(barSeries));
     }
 
@@ -42,14 +42,14 @@ public class TradeAmount extends Indicator<Num> {
     private final Ohlc4 ohlc4;
     private final Volume volume;
 
-    protected TradeAmount(BarSeries barSeries) {
+    protected TradeAmount(final BarSeries barSeries) {
         super(barSeries, 0);
         ohlc4 = ohlc4(barSeries);
         volume = volume(barSeries);
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return ohlc4.getValue(index).multiply(volume.getValue(index));
     }
 }

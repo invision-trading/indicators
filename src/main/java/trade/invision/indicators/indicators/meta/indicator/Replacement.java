@@ -21,8 +21,8 @@ public class Replacement<T> extends CachelessIndicator<T> {
      * @param replacement      the replacement {@link Indicator}
      * @param replacementIndex the replacement index
      */
-    public static <T> Replacement<T> replacement(Indicator<T> replacee, Indicator<T> replacement,
-            int replacementIndex) {
+    public static <T> Replacement<T> replacement(final Indicator<T> replacee, final Indicator<T> replacement,
+            final int replacementIndex) {
         return new Replacement<>(replacee, replacement, replacementIndex);
     }
 
@@ -30,7 +30,7 @@ public class Replacement<T> extends CachelessIndicator<T> {
     private final Indicator<T> replacement;
     private final int replacementIndex;
 
-    protected Replacement(Indicator<T> replacee, Indicator<T> replacement, int replacementIndex) {
+    protected Replacement(final Indicator<T> replacee, final Indicator<T> replacement, final int replacementIndex) {
         super(replacee.getSeries(), replacement.getMinimumStableIndex());
         this.replacee = replacee;
         this.replacement = replacement;
@@ -38,7 +38,7 @@ public class Replacement<T> extends CachelessIndicator<T> {
     }
 
     @Override
-    protected T calculate(long index) {
+    protected T calculate(final long index) {
         return index < replacementIndex ? replacement.getValue(index) : replacee.getValue(index);
     }
 }

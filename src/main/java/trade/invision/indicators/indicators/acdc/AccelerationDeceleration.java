@@ -26,8 +26,8 @@ public class AccelerationDeceleration extends Indicator<Num> {
     /**
      * @see #accelerationDeceleration(Indicator, int, int, MovingAverageSupplier)
      */
-    public static AccelerationDeceleration acdc(Indicator<Num> indicator,
-            int firstLength, int secondLength, MovingAverageSupplier movingAverageSupplier) {
+    public static AccelerationDeceleration acdc(final Indicator<Num> indicator,
+            final int firstLength, final int secondLength, final MovingAverageSupplier movingAverageSupplier) {
         return accelerationDeceleration(indicator, firstLength, secondLength, movingAverageSupplier);
     }
 
@@ -39,8 +39,8 @@ public class AccelerationDeceleration extends Indicator<Num> {
      * @param secondLength          the second averaging length (typically 34)
      * @param movingAverageSupplier the {@link MovingAverageSupplier}
      */
-    public static AccelerationDeceleration accelerationDeceleration(Indicator<Num> indicator,
-            int firstLength, int secondLength, MovingAverageSupplier movingAverageSupplier) {
+    public static AccelerationDeceleration accelerationDeceleration(final Indicator<Num> indicator,
+            final int firstLength, final int secondLength, final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(indicator, firstLength, secondLength, movingAverageSupplier),
                 key -> new AccelerationDeceleration(indicator, firstLength, secondLength, movingAverageSupplier));
     }
@@ -59,8 +59,8 @@ public class AccelerationDeceleration extends Indicator<Num> {
     private final MovingAverageConvergenceDivergence macd;
     private final Indicator<Num> averagingIndicator;
 
-    protected AccelerationDeceleration(Indicator<Num> indicator, int firstLength, int secondLength,
-            MovingAverageSupplier movingAverageSupplier) {
+    protected AccelerationDeceleration(final Indicator<Num> indicator, final int firstLength, final int secondLength,
+            final MovingAverageSupplier movingAverageSupplier) {
         super(indicator.getSeries(), max(firstLength, secondLength));
         checkArgument(firstLength > 0, "`firstLength` must be greater than zero!");
         checkArgument(secondLength > 0, "`secondLength` must be greater than zero!");
@@ -69,7 +69,7 @@ public class AccelerationDeceleration extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return macd.getValue(index).subtract(averagingIndicator.getValue(index));
     }
 }

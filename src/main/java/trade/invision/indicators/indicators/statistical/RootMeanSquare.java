@@ -25,7 +25,7 @@ public class RootMeanSquare extends Indicator<Num> {
     /**
      * @see #rootMeanSquare(Indicator, int)
      */
-    public static RootMeanSquare rms(Indicator<Num> indicator, int length) {
+    public static RootMeanSquare rms(final Indicator<Num> indicator, final int length) {
         return rootMeanSquare(indicator, length);
     }
 
@@ -35,7 +35,7 @@ public class RootMeanSquare extends Indicator<Num> {
      * @param indicator the {@link Indicator}
      * @param length    the number of values to look back at
      */
-    public static RootMeanSquare rootMeanSquare(Indicator<Num> indicator, int length) {
+    public static RootMeanSquare rootMeanSquare(final Indicator<Num> indicator, final int length) {
         return CACHE.get(new CacheKey(indicator, length), key -> new RootMeanSquare(indicator, length));
     }
 
@@ -51,7 +51,7 @@ public class RootMeanSquare extends Indicator<Num> {
     private final int length;
     private final CumulativeSum squaredSum;
 
-    protected RootMeanSquare(Indicator<Num> indicator, int length) {
+    protected RootMeanSquare(final Indicator<Num> indicator, final int length) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         this.length = length;
@@ -59,7 +59,7 @@ public class RootMeanSquare extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return squaredSum.getValue(index).divide(min(index + 1, length)).squareRoot();
     }
 }

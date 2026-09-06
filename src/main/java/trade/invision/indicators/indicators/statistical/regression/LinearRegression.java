@@ -6,7 +6,6 @@ import lombok.Value;
 import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.cumulative.CumulativeSum;
-import trade.invision.indicators.indicators.statistical.regression.LinearRegressionResult.LinearRegressionResultBuilder;
 import trade.invision.num.Num;
 
 import java.util.HashSet;
@@ -37,14 +36,14 @@ public class LinearRegression extends Indicator<LinearRegressionResult> {
     /**
      * Gets {@link LinearRegressionResult#getSlope} from {@link #linearRegression(Indicator, Set, int)}.
      */
-    public static Indicator<Num> linearRegressionSlope(Indicator<Num> indicator, int length) {
+    public static Indicator<Num> linearRegressionSlope(final Indicator<Num> indicator, final int length) {
         return unaryOperation(LinearRegressionResult::getSlope, linearRegression(indicator, Set.of(SLOPE), length));
     }
 
     /**
      * Gets {@link LinearRegressionResult#getIntercept} from {@link #linearRegression(Indicator, Set, int)}.
      */
-    public static Indicator<Num> linearRegressionIntercept(Indicator<Num> indicator, int length) {
+    public static Indicator<Num> linearRegressionIntercept(final Indicator<Num> indicator, final int length) {
         return unaryOperation(LinearRegressionResult::getIntercept,
                 linearRegression(indicator, Set.of(INTERCEPT), length));
     }
@@ -52,35 +51,35 @@ public class LinearRegression extends Indicator<LinearRegressionResult> {
     /**
      * Gets {@link LinearRegressionResult#getY} from {@link #linearRegression(Indicator, Set, int)}.
      */
-    public static Indicator<Num> linearRegressionY(Indicator<Num> indicator, int length) {
+    public static Indicator<Num> linearRegressionY(final Indicator<Num> indicator, final int length) {
         return unaryOperation(LinearRegressionResult::getY, linearRegression(indicator, Set.of(Y), length));
     }
 
     /**
      * Gets {@link LinearRegressionResult#getNextY} from {@link #linearRegression(Indicator, Set, int)}.
      */
-    public static Indicator<Num> linearRegressionNextY(Indicator<Num> indicator, int length) {
+    public static Indicator<Num> linearRegressionNextY(final Indicator<Num> indicator, final int length) {
         return unaryOperation(LinearRegressionResult::getNextY, linearRegression(indicator, Set.of(NEXT_Y), length));
     }
 
     /**
      * Gets {@link LinearRegressionResult#getRss} from {@link #linearRegression(Indicator, Set, int)}.
      */
-    public static Indicator<Num> linearRegressionRss(Indicator<Num> indicator, int length) {
+    public static Indicator<Num> linearRegressionRss(final Indicator<Num> indicator, final int length) {
         return unaryOperation(LinearRegressionResult::getRss, linearRegression(indicator, Set.of(RSS), length));
     }
 
     /**
      * Gets {@link LinearRegressionResult#getTss} from {@link #linearRegression(Indicator, Set, int)}.
      */
-    public static Indicator<Num> linearRegressionTss(Indicator<Num> indicator, int length) {
+    public static Indicator<Num> linearRegressionTss(final Indicator<Num> indicator, final int length) {
         return unaryOperation(LinearRegressionResult::getTss, linearRegression(indicator, Set.of(TSS), length));
     }
 
     /**
      * Gets {@link LinearRegressionResult#getR2} from {@link #linearRegression(Indicator, Set, int)}.
      */
-    public static Indicator<Num> linearRegressionR2(Indicator<Num> indicator, int length) {
+    public static Indicator<Num> linearRegressionR2(final Indicator<Num> indicator, final int length) {
         return unaryOperation(LinearRegressionResult::getR2, linearRegression(indicator, Set.of(R2), length));
     }
 
@@ -91,10 +90,10 @@ public class LinearRegression extends Indicator<LinearRegressionResult> {
      * @param resultTypes the {@link LinearRegressionResultType} {@link Set}
      * @param length      the number of values to look back at
      */
-    public static synchronized LinearRegression linearRegression(Indicator<Num> indicator,
-            Set<LinearRegressionResultType> resultTypes, int length) {
-        final CacheKey cacheKey = new CacheKey(indicator, length);
-        LinearRegression linearRegression = CACHE.getIfPresent(cacheKey);
+    public static synchronized LinearRegression linearRegression(final Indicator<Num> indicator,
+            final Set<LinearRegressionResultType> resultTypes, final int length) {
+        final var cacheKey = new CacheKey(indicator, length);
+        var linearRegression = CACHE.getIfPresent(cacheKey);
         if (linearRegression == null) {
             linearRegression = new LinearRegression(indicator, resultTypes, length);
             CACHE.put(cacheKey, linearRegression);
@@ -120,7 +119,8 @@ public class LinearRegression extends Indicator<LinearRegressionResult> {
     private final CumulativeSum sumX;
     private final CumulativeSum sumY;
 
-    protected LinearRegression(Indicator<Num> indicator, Set<LinearRegressionResultType> resultTypes, int length) {
+    protected LinearRegression(final Indicator<Num> indicator, final Set<LinearRegressionResultType> resultTypes,
+            final int length) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         checkArgument(!resultTypes.isEmpty(), "`resultTypes` must not be empty!");
@@ -132,23 +132,23 @@ public class LinearRegression extends Indicator<LinearRegressionResult> {
     }
 
     @Override
-    protected LinearRegressionResult calculate(long index) {
+    protected LinearRegressionResult calculate(final long index) {
         // Calculation reference: https://introcs.cs.princeton.edu/java/97data/LinearRegression.java.html
-        final long startIndex = max(0, index - length + 1);
-        final long observations = index - startIndex + 1;
-        final Num xBar = sumX.getValue(index).divide(observations);
-        final Num yBar = sumY.getValue(index).divide(observations);
-        Num xxBar = numOfZero();
-        Num xyBar = numOfZero();
-        for (long indicatorIndex = startIndex; indicatorIndex <= index; indicatorIndex++) {
-            final Num xDelta = numOf(indicatorIndex).subtract(xBar);
+        final var startIndex = max(0, index - length + 1);
+        final var observations = index - startIndex + 1;
+        final var xBar = sumX.getValue(index).divide(observations);
+        final var yBar = sumY.getValue(index).divide(observations);
+        var xxBar = numOfZero();
+        var xyBar = numOfZero();
+        for (var indicatorIndex = startIndex; indicatorIndex <= index; indicatorIndex++) {
+            final var xDelta = numOf(indicatorIndex).subtract(xBar);
             xxBar = xxBar.add(xDelta.square());
             xyBar = xyBar.add(xDelta.multiply(indicator.getValue(indicatorIndex).subtract(yBar)));
         }
-        final LinearRegressionResultBuilder result = LinearRegressionResult.builder();
-        final Num slope = xyBar.divide(xxBar).ifNaN(numOfZero());
+        final var result = LinearRegressionResult.builder();
+        final var slope = xyBar.divide(xxBar).ifNaN(numOfZero());
         result.slope(slope);
-        final Num intercept = yBar.subtract(slope.multiply(xBar));
+        final var intercept = yBar.subtract(slope.multiply(xBar));
         result.intercept(intercept);
         if (resultTypes.contains(Y)) {
             result.y(slope.multiply(index).add(intercept));
@@ -157,11 +157,11 @@ public class LinearRegression extends Indicator<LinearRegressionResult> {
             result.nextY(slope.multiply(index + 1).add(intercept));
         }
         if (resultTypes.contains(RSS) || resultTypes.contains(TSS) || resultTypes.contains(R2)) {
-            Num rss = numOfZero();
-            Num tss = numOfZero();
-            for (long indicatorIndex = startIndex; indicatorIndex <= index; indicatorIndex++) {
-                final Num y = indicator.getValue(indicatorIndex);
-                final Num fit = slope.multiply(indicatorIndex).add(intercept);
+            var rss = numOfZero();
+            var tss = numOfZero();
+            for (var indicatorIndex = startIndex; indicatorIndex <= index; indicatorIndex++) {
+                final var y = indicator.getValue(indicatorIndex);
+                final var fit = slope.multiply(indicatorIndex).add(intercept);
                 rss = rss.add(fit.subtract(y).square());
                 tss = tss.add(y.subtract(yBar).square());
             }

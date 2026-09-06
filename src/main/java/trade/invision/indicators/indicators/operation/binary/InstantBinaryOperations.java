@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.operation.binary;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 
 import java.time.Instant;
@@ -16,6 +17,7 @@ import static trade.invision.indicators.indicators.operation.binary.BinaryOperat
  * {@link InstantBinaryOperations} provides convenience static methods for creating {@link Instant}
  * {@link BinaryOperation} {@link Indicator}s.
  */
+@NullMarked
 public final class InstantBinaryOperations {
 
     /**
@@ -29,7 +31,7 @@ public final class InstantBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Instant> earliest(Indicator<Instant> left, Indicator<Instant> right) {
+    public static Indicator<Instant> earliest(final Indicator<Instant> left, final Indicator<Instant> right) {
         return binaryOperation((l, r) -> l.isBefore(r) ? l : r, left, right);
     }
 
@@ -44,14 +46,14 @@ public final class InstantBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Instant> latest(Indicator<Instant> left, Indicator<Instant> right) {
+    public static Indicator<Instant> latest(final Indicator<Instant> left, final Indicator<Instant> right) {
         return binaryOperation((l, r) -> l.isAfter(r) ? l : r, left, right);
     }
 
     /**
      * Calls {@link #withTime(Indicator, Indicator, ZoneId)} with <code>zoneId</code> set to {@link ZoneOffset#UTC}.
      */
-    public static Indicator<Instant> withTime(Indicator<Instant> left, Indicator<Instant> right) {
+    public static Indicator<Instant> withTime(final Indicator<Instant> left, final Indicator<Instant> right) {
         return withTime(left, right, UTC);
     }
 
@@ -67,7 +69,7 @@ public final class InstantBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Instant> withTime(Indicator<Instant> left, Indicator<Instant> right, ZoneId zoneId) {
+    public static Indicator<Instant> withTime(final Indicator<Instant> left, final Indicator<Instant> right, final ZoneId zoneId) {
         return binaryOperation((l, r) ->
                 l.atZone(zoneId).with(r.atZone(zoneId).toLocalTime()).toInstant(), left, right);
     }
@@ -75,7 +77,7 @@ public final class InstantBinaryOperations {
     /**
      * Calls {@link #withDate(Indicator, Indicator, ZoneId)} with <code>zoneId</code> set to {@link ZoneOffset#UTC}.
      */
-    public static Indicator<Instant> withDate(Indicator<Instant> left, Indicator<Instant> right) {
+    public static Indicator<Instant> withDate(final Indicator<Instant> left, final Indicator<Instant> right) {
         return withDate(left, right, UTC);
     }
 
@@ -91,7 +93,7 @@ public final class InstantBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Instant> withDate(Indicator<Instant> left, Indicator<Instant> right, ZoneId zoneId) {
+    public static Indicator<Instant> withDate(final Indicator<Instant> left, final Indicator<Instant> right, final ZoneId zoneId) {
         return binaryOperation((l, r) ->
                 l.atZone(zoneId).with(r.atZone(zoneId).toLocalDate()).toInstant(), left, right);
     }
@@ -107,7 +109,7 @@ public final class InstantBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isEqual(Indicator<Instant> left, Indicator<Instant> right) {
+    public static Indicator<Boolean> isEqual(final Indicator<Instant> left, final Indicator<Instant> right) {
         return binaryOperation(Instant::equals, left, right);
     }
 
@@ -122,7 +124,7 @@ public final class InstantBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isBefore(Indicator<Instant> left, Indicator<Instant> right) {
+    public static Indicator<Boolean> isBefore(final Indicator<Instant> left, final Indicator<Instant> right) {
         return binaryOperation(Instant::isBefore, left, right);
     }
 
@@ -137,7 +139,7 @@ public final class InstantBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isBeforeOrEqual(Indicator<Instant> left, Indicator<Instant> right) {
+    public static Indicator<Boolean> isBeforeOrEqual(final Indicator<Instant> left, final Indicator<Instant> right) {
         return binaryOperation((l, r) -> !l.isAfter(r), left, right);
     }
 
@@ -152,7 +154,7 @@ public final class InstantBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isAfter(Indicator<Instant> left, Indicator<Instant> right) {
+    public static Indicator<Boolean> isAfter(final Indicator<Instant> left, final Indicator<Instant> right) {
         return binaryOperation(Instant::isAfter, left, right);
     }
 
@@ -167,14 +169,14 @@ public final class InstantBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isAfterOrEqual(Indicator<Instant> left, Indicator<Instant> right) {
+    public static Indicator<Boolean> isAfterOrEqual(final Indicator<Instant> left, final Indicator<Instant> right) {
         return binaryOperation((l, r) -> !l.isBefore(r), left, right);
     }
 
     /**
      * Calls {@link #isTimeEqual(Indicator, Indicator, ZoneId)} with <code>zoneId</code> set to {@link ZoneOffset#UTC}.
      */
-    public static Indicator<Boolean> isTimeEqual(Indicator<Instant> left, Indicator<Instant> right) {
+    public static Indicator<Boolean> isTimeEqual(final Indicator<Instant> left, final Indicator<Instant> right) {
         return isTimeEqual(left, right, UTC);
     }
 
@@ -190,7 +192,7 @@ public final class InstantBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isTimeEqual(Indicator<Instant> left, Indicator<Instant> right, ZoneId zoneId) {
+    public static Indicator<Boolean> isTimeEqual(final Indicator<Instant> left, final Indicator<Instant> right, final ZoneId zoneId) {
         return binaryOperation((l, r) ->
                 l.atZone(zoneId).toLocalTime().equals(r.atZone(zoneId).toLocalTime()), left, right);
     }
@@ -199,7 +201,7 @@ public final class InstantBinaryOperations {
      * Calls {@link #isTimeBefore(Indicator, Indicator, ZoneId)} with <code>zoneId</code> set to
      * {@link ZoneOffset#UTC}.
      */
-    public static Indicator<Boolean> isTimeBefore(Indicator<Instant> left, Indicator<Instant> right) {
+    public static Indicator<Boolean> isTimeBefore(final Indicator<Instant> left, final Indicator<Instant> right) {
         return isTimeBefore(left, right, UTC);
     }
 
@@ -215,7 +217,7 @@ public final class InstantBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isTimeBefore(Indicator<Instant> left, Indicator<Instant> right, ZoneId zoneId) {
+    public static Indicator<Boolean> isTimeBefore(final Indicator<Instant> left, final Indicator<Instant> right, final ZoneId zoneId) {
         return binaryOperation((l, r) ->
                 l.atZone(zoneId).toLocalTime().isBefore(r.atZone(zoneId).toLocalTime()), left, right);
     }
@@ -224,7 +226,7 @@ public final class InstantBinaryOperations {
      * Calls {@link #isTimeBeforeOrEqual(Indicator, Indicator, ZoneId)} with <code>zoneId</code> set to
      * {@link ZoneOffset#UTC}.
      */
-    public static Indicator<Boolean> isTimeBeforeOrEqual(Indicator<Instant> left, Indicator<Instant> right) {
+    public static Indicator<Boolean> isTimeBeforeOrEqual(final Indicator<Instant> left, final Indicator<Instant> right) {
         return isTimeBeforeOrEqual(left, right, UTC);
     }
 
@@ -240,8 +242,8 @@ public final class InstantBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isTimeBeforeOrEqual(Indicator<Instant> left, Indicator<Instant> right,
-            ZoneId zoneId) {
+    public static Indicator<Boolean> isTimeBeforeOrEqual(final Indicator<Instant> left, final Indicator<Instant> right,
+            final ZoneId zoneId) {
         return binaryOperation((l, r) ->
                 !l.atZone(zoneId).toLocalTime().isAfter(r.atZone(zoneId).toLocalTime()), left, right);
     }
@@ -249,7 +251,7 @@ public final class InstantBinaryOperations {
     /**
      * Calls {@link #isTimeAfter(Indicator, Indicator, ZoneId)} with <code>zoneId</code> set to {@link ZoneOffset#UTC}.
      */
-    public static Indicator<Boolean> isTimeAfter(Indicator<Instant> left, Indicator<Instant> right) {
+    public static Indicator<Boolean> isTimeAfter(final Indicator<Instant> left, final Indicator<Instant> right) {
         return isTimeAfter(left, right, UTC);
     }
 
@@ -265,7 +267,7 @@ public final class InstantBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isTimeAfter(Indicator<Instant> left, Indicator<Instant> right, ZoneId zoneId) {
+    public static Indicator<Boolean> isTimeAfter(final Indicator<Instant> left, final Indicator<Instant> right, final ZoneId zoneId) {
         return binaryOperation((l, r) ->
                 l.atZone(zoneId).toLocalTime().isAfter(r.atZone(zoneId).toLocalTime()), left, right);
     }
@@ -274,7 +276,7 @@ public final class InstantBinaryOperations {
      * Calls {@link #isTimeAfterOrEqual(Indicator, Indicator, ZoneId)} with <code>zoneId</code> set to
      * {@link ZoneOffset#UTC}.
      */
-    public static Indicator<Boolean> isTimeAfterOrEqual(Indicator<Instant> left, Indicator<Instant> right) {
+    public static Indicator<Boolean> isTimeAfterOrEqual(final Indicator<Instant> left, final Indicator<Instant> right) {
         return isTimeAfterOrEqual(left, right, UTC);
     }
 
@@ -290,8 +292,8 @@ public final class InstantBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isTimeAfterOrEqual(Indicator<Instant> left, Indicator<Instant> right,
-            ZoneId zoneId) {
+    public static Indicator<Boolean> isTimeAfterOrEqual(final Indicator<Instant> left, final Indicator<Instant> right,
+            final ZoneId zoneId) {
         return binaryOperation((l, r) ->
                 !l.atZone(zoneId).toLocalTime().isBefore(r.atZone(zoneId).toLocalTime()), left, right);
     }
@@ -299,7 +301,7 @@ public final class InstantBinaryOperations {
     /**
      * Calls {@link #isDateEqual(Indicator, Indicator, ZoneId)} with <code>zoneId</code> set to {@link ZoneOffset#UTC}.
      */
-    public static Indicator<Boolean> isDateEqual(Indicator<Instant> left, Indicator<Instant> right) {
+    public static Indicator<Boolean> isDateEqual(final Indicator<Instant> left, final Indicator<Instant> right) {
         return isDateEqual(left, right, UTC);
     }
 
@@ -315,7 +317,7 @@ public final class InstantBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isDateEqual(Indicator<Instant> left, Indicator<Instant> right, ZoneId zoneId) {
+    public static Indicator<Boolean> isDateEqual(final Indicator<Instant> left, final Indicator<Instant> right, final ZoneId zoneId) {
         return binaryOperation((l, r) ->
                 l.atZone(zoneId).toLocalDate().equals(r.atZone(zoneId).toLocalDate()), left, right);
     }
@@ -324,7 +326,7 @@ public final class InstantBinaryOperations {
      * Calls {@link #isDateBefore(Indicator, Indicator, ZoneId)} with <code>zoneId</code> set to
      * {@link ZoneOffset#UTC}.
      */
-    public static Indicator<Boolean> isDateBefore(Indicator<Instant> left, Indicator<Instant> right) {
+    public static Indicator<Boolean> isDateBefore(final Indicator<Instant> left, final Indicator<Instant> right) {
         return isDateBefore(left, right, UTC);
     }
 
@@ -340,7 +342,7 @@ public final class InstantBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isDateBefore(Indicator<Instant> left, Indicator<Instant> right, ZoneId zoneId) {
+    public static Indicator<Boolean> isDateBefore(final Indicator<Instant> left, final Indicator<Instant> right, final ZoneId zoneId) {
         return binaryOperation((l, r) ->
                 l.atZone(zoneId).toLocalDate().isBefore(r.atZone(zoneId).toLocalDate()), left, right);
     }
@@ -349,7 +351,7 @@ public final class InstantBinaryOperations {
      * Calls {@link #isDateBeforeOrEqual(Indicator, Indicator, ZoneId)} with <code>zoneId</code> set to
      * {@link ZoneOffset#UTC}.
      */
-    public static Indicator<Boolean> isDateBeforeOrEqual(Indicator<Instant> left, Indicator<Instant> right) {
+    public static Indicator<Boolean> isDateBeforeOrEqual(final Indicator<Instant> left, final Indicator<Instant> right) {
         return isDateBeforeOrEqual(left, right, UTC);
     }
 
@@ -365,8 +367,8 @@ public final class InstantBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isDateBeforeOrEqual(Indicator<Instant> left, Indicator<Instant> right,
-            ZoneId zoneId) {
+    public static Indicator<Boolean> isDateBeforeOrEqual(final Indicator<Instant> left, final Indicator<Instant> right,
+            final ZoneId zoneId) {
         return binaryOperation((l, r) ->
                 !l.atZone(zoneId).toLocalDate().isAfter(r.atZone(zoneId).toLocalDate()), left, right);
     }
@@ -374,7 +376,7 @@ public final class InstantBinaryOperations {
     /**
      * Calls {@link #isDateAfter(Indicator, Indicator, ZoneId)} with <code>zoneId</code> set to {@link ZoneOffset#UTC}.
      */
-    public static Indicator<Boolean> isDateAfter(Indicator<Instant> left, Indicator<Instant> right) {
+    public static Indicator<Boolean> isDateAfter(final Indicator<Instant> left, final Indicator<Instant> right) {
         return isDateAfter(left, right, UTC);
     }
 
@@ -390,7 +392,7 @@ public final class InstantBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isDateAfter(Indicator<Instant> left, Indicator<Instant> right, ZoneId zoneId) {
+    public static Indicator<Boolean> isDateAfter(final Indicator<Instant> left, final Indicator<Instant> right, final ZoneId zoneId) {
         return binaryOperation((l, r) ->
                 l.atZone(zoneId).toLocalDate().isAfter(r.atZone(zoneId).toLocalDate()), left, right);
     }
@@ -399,7 +401,7 @@ public final class InstantBinaryOperations {
      * Calls {@link #isDateAfterOrEqual(Indicator, Indicator, ZoneId)} with <code>zoneId</code> set to
      * {@link ZoneOffset#UTC}.
      */
-    public static Indicator<Boolean> isDateAfterOrEqual(Indicator<Instant> left, Indicator<Instant> right) {
+    public static Indicator<Boolean> isDateAfterOrEqual(final Indicator<Instant> left, final Indicator<Instant> right) {
         return isDateAfterOrEqual(left, right, UTC);
     }
 
@@ -415,8 +417,8 @@ public final class InstantBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isDateAfterOrEqual(Indicator<Instant> left, Indicator<Instant> right,
-            ZoneId zoneId) {
+    public static Indicator<Boolean> isDateAfterOrEqual(final Indicator<Instant> left, final Indicator<Instant> right,
+            final ZoneId zoneId) {
         return binaryOperation((l, r) ->
                 !l.atZone(zoneId).toLocalDate().isBefore(r.atZone(zoneId).toLocalDate()), left, right);
     }

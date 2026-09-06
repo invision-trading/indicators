@@ -25,7 +25,7 @@ public class AverageTrueRange extends Indicator<Num> {
     /**
      * @see #averageTrueRange(BarSeries, int, MovingAverageSupplier)
      */
-    public static AverageTrueRange atr(BarSeries barSeries, int length, MovingAverageSupplier movingAverageSupplier) {
+    public static AverageTrueRange atr(final BarSeries barSeries, final int length, final MovingAverageSupplier movingAverageSupplier) {
         return averageTrueRange(barSeries, length, movingAverageSupplier);
     }
 
@@ -36,8 +36,8 @@ public class AverageTrueRange extends Indicator<Num> {
      * @param length                the number of values to look back at
      * @param movingAverageSupplier the {@link MovingAverageSupplier}
      */
-    public static AverageTrueRange averageTrueRange(BarSeries barSeries, int length,
-            MovingAverageSupplier movingAverageSupplier) {
+    public static AverageTrueRange averageTrueRange(final BarSeries barSeries, final int length,
+            final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(barSeries, length, movingAverageSupplier),
                 key -> new AverageTrueRange(barSeries, length, movingAverageSupplier));
     }
@@ -54,14 +54,14 @@ public class AverageTrueRange extends Indicator<Num> {
 
     private final Indicator<Num> movingAverage;
 
-    protected AverageTrueRange(BarSeries barSeries, int length, MovingAverageSupplier movingAverageSupplier) {
+    protected AverageTrueRange(final BarSeries barSeries, final int length, final MovingAverageSupplier movingAverageSupplier) {
         super(barSeries, length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         movingAverage = movingAverageSupplier.supply(trueRange(barSeries), length);
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return movingAverage.getValue(index);
     }
 }

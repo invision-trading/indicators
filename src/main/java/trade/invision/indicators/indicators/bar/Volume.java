@@ -18,7 +18,7 @@ public class Volume extends CachelessIndicator<Num> {
     /**
      * @see #volume(BarSeries)
      */
-    public static Volume v(BarSeries barSeries) {
+    public static Volume v(final BarSeries barSeries) {
         return volume(barSeries);
     }
 
@@ -27,19 +27,19 @@ public class Volume extends CachelessIndicator<Num> {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static Volume volume(BarSeries barSeries) {
+    public static Volume volume(final BarSeries barSeries) {
         return new Volume(barSeries);
     }
 
     private final BarSeries barSeries;
 
-    protected Volume(BarSeries barSeries) {
+    protected Volume(final BarSeries barSeries) {
         super(barSeries, 0);
         this.barSeries = barSeries;
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return barSeries.get(index).getVolume();
     }
 }

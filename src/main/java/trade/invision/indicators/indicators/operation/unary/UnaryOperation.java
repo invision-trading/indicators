@@ -22,21 +22,21 @@ public class UnaryOperation<I, R> extends Indicator<R> {
      * @param operator the {@link Function}
      * @param operand  the {@link Indicator} operand
      */
-    public static <I, R> UnaryOperation<I, R> unaryOperation(Function<I, R> operator, Indicator<I> operand) {
+    public static <I, R> UnaryOperation<I, R> unaryOperation(final Function<I, R> operator, final Indicator<I> operand) {
         return new UnaryOperation<>(operator, operand);
     }
 
     private final Function<I, R> operator;
     private final Indicator<I> operand;
 
-    protected UnaryOperation(Function<I, R> operator, Indicator<I> operand) {
+    protected UnaryOperation(final Function<I, R> operator, final Indicator<I> operand) {
         super(operand.getSeries(), operand.getMinimumStableIndex());
         this.operator = operator;
         this.operand = operand;
     }
 
     @Override
-    protected R calculate(long index) {
+    protected R calculate(final long index) {
         return operator.apply(operand.getValue(index));
     }
 }

@@ -38,8 +38,8 @@ public class SimpleConvergenceDivergence extends Indicator<Boolean> {
      *                            a provided value of <code>0.15</code> would represent <code>15%</code>. Must be
      *                            between zero and one.
      */
-    public static SimpleConvergenceDivergence simpleConvergenceDivergence(Indicator<Num> first, Indicator<Num> second,
-            ConvergenceDivergenceType type, int length, Num percentageThreshold) {
+    public static SimpleConvergenceDivergence simpleConvergenceDivergence(final Indicator<Num> first, final Indicator<Num> second,
+            final ConvergenceDivergenceType type, final int length, final Num percentageThreshold) {
         return CACHE.get(new CacheKey(first, second, type, length, percentageThreshold),
                 key -> new SimpleConvergenceDivergence(first, second, type, length, percentageThreshold));
     }
@@ -61,8 +61,8 @@ public class SimpleConvergenceDivergence extends Indicator<Boolean> {
     private final Indicator<Num> riseFallSecond;
     private final Num percentageThreshold;
 
-    protected SimpleConvergenceDivergence(Indicator<Num> first, Indicator<Num> second, ConvergenceDivergenceType type,
-            int length, Num percentageThreshold) {
+    protected SimpleConvergenceDivergence(final Indicator<Num> first, final Indicator<Num> second, final ConvergenceDivergenceType type,
+            final int length, final Num percentageThreshold) {
         super(first.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         checkArgument(percentageThreshold.isGreaterThan(numOfZero()) && percentageThreshold.isLessThan(numOfOne()),
@@ -90,7 +90,7 @@ public class SimpleConvergenceDivergence extends Indicator<Boolean> {
     }
 
     @Override
-    protected Boolean calculate(long index) {
+    protected Boolean calculate(final long index) {
         return riseFallFirst.getValue(index).isGreaterThanOrEqual(percentageThreshold, series.getEpsilon()) &&
                 riseFallSecond.getValue(index).isGreaterThanOrEqual(percentageThreshold, series.getEpsilon());
     }

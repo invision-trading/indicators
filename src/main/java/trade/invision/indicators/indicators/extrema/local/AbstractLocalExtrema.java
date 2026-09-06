@@ -24,7 +24,7 @@ abstract class AbstractLocalExtrema extends Indicator<Num> {
      * @param length    the number of values to look back at
      * @param maximum   <code>true</code> for {@link Num#maximum(Num)}, <code>false</code> for {@link Num#minimum(Num)}
      */
-    protected AbstractLocalExtrema(Indicator<Num> indicator, int length, boolean maximum) {
+    protected AbstractLocalExtrema(final Indicator<Num> indicator, final int length, final boolean maximum) {
         super(indicator.getSeries(), 0);
         checkArgument(length > 0, "`length` must be greater than zero!");
         this.indicator = indicator.caching();
@@ -33,12 +33,12 @@ abstract class AbstractLocalExtrema extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         // TODO this can be optimized similar to `CumulativeSum`.
-        Num extrema = indicator.getValue(index);
-        final long endIndex = max(0, index - length + 1);
-        for (long indicatorIndex = index - 1; indicatorIndex >= endIndex; indicatorIndex--) {
-            final Num value = indicator.getValue(indicatorIndex);
+        var extrema = indicator.getValue(index);
+        final var endIndex = max(0, index - length + 1);
+        for (var indicatorIndex = index - 1; indicatorIndex >= endIndex; indicatorIndex--) {
+            final var value = indicator.getValue(indicatorIndex);
             if (predicate.test(value, extrema)) {
                 extrema = value;
             }

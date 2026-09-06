@@ -21,7 +21,7 @@ public class AbsoluteRealBody extends RealBody {
     /**
      * @see #absoluteRealBody(BarSeries)
      */
-    public static AbsoluteRealBody arb(BarSeries barSeries) {
+    public static AbsoluteRealBody arb(final BarSeries barSeries) {
         return absoluteRealBody(barSeries);
     }
 
@@ -30,7 +30,7 @@ public class AbsoluteRealBody extends RealBody {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static AbsoluteRealBody absoluteRealBody(BarSeries barSeries) {
+    public static AbsoluteRealBody absoluteRealBody(final BarSeries barSeries) {
         return CACHE.get(new CacheKey(barSeries), key -> new AbsoluteRealBody(barSeries));
     }
 
@@ -42,12 +42,12 @@ public class AbsoluteRealBody extends RealBody {
         BarSeries barSeries;
     }
 
-    protected AbsoluteRealBody(BarSeries barSeries) {
+    protected AbsoluteRealBody(final BarSeries barSeries) {
         super(barSeries);
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return super.calculate(index).absoluteValue();
     }
 }

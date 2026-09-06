@@ -28,7 +28,7 @@ public class BarDuration extends Indicator<Num> {
      * @param barSeries the {@link BarSeries}
      * @param unit      the {@link ChronoUnit}
      */
-    public static BarDuration barDuration(BarSeries barSeries, ChronoUnit unit) {
+    public static BarDuration barDuration(final BarSeries barSeries, final ChronoUnit unit) {
         return CACHE.get(new CacheKey(barSeries, unit), key -> new BarDuration(barSeries, unit));
     }
 
@@ -44,15 +44,15 @@ public class BarDuration extends Indicator<Num> {
     private final BarSeries barSeries;
     private final ChronoUnit unit;
 
-    protected BarDuration(BarSeries barSeries, ChronoUnit unit) {
+    protected BarDuration(final BarSeries barSeries, final ChronoUnit unit) {
         super(barSeries, 0);
         this.barSeries = barSeries;
         this.unit = unit;
     }
 
     @Override
-    protected Num calculate(long index) {
-        final Bar bar = barSeries.get(index);
+    protected Num calculate(final long index) {
+        final var bar = barSeries.get(index);
         return numOf(unit.between(bar.getEnd().atZone(UTC), bar.getStart().atZone(UTC)));
     }
 }

@@ -22,7 +22,7 @@ public class TripleExponentialMovingAverage extends Indicator<Num> {
     /**
      * @see #tripleExponentialMovingAverage(Indicator, int)
      */
-    public static TripleExponentialMovingAverage tema(Indicator<Num> indicator, int length) {
+    public static TripleExponentialMovingAverage tema(final Indicator<Num> indicator, final int length) {
         return tripleExponentialMovingAverage(indicator, length);
     }
 
@@ -30,14 +30,14 @@ public class TripleExponentialMovingAverage extends Indicator<Num> {
      * Calls {@link #tripleExponentialMovingAverage(Indicator, int, Num)} with <code>smoothing</code> set to
      * <code>2</code>.
      */
-    public static TripleExponentialMovingAverage tripleExponentialMovingAverage(Indicator<Num> indicator, int length) {
+    public static TripleExponentialMovingAverage tripleExponentialMovingAverage(final Indicator<Num> indicator, final int length) {
         return tripleExponentialMovingAverage(indicator, length, indicator.getSeries().getNumFactory().two());
     }
 
     /**
      * @see #tripleExponentialMovingAverage(Indicator, int, Num)
      */
-    public static TripleExponentialMovingAverage tema(Indicator<Num> indicator, int length, Num smoothing) {
+    public static TripleExponentialMovingAverage tema(final Indicator<Num> indicator, final int length, final Num smoothing) {
         return tripleExponentialMovingAverage(indicator, length, smoothing);
     }
 
@@ -48,8 +48,8 @@ public class TripleExponentialMovingAverage extends Indicator<Num> {
      * @param length    the number of values to look back at
      * @param smoothing the smoothing factor (typically 2)
      */
-    public static TripleExponentialMovingAverage tripleExponentialMovingAverage(Indicator<Num> indicator, int length,
-            Num smoothing) {
+    public static TripleExponentialMovingAverage tripleExponentialMovingAverage(final Indicator<Num> indicator, final int length,
+            final Num smoothing) {
         return CACHE.get(new CacheKey(indicator, length, smoothing),
                 key -> new TripleExponentialMovingAverage(indicator, length, smoothing));
     }
@@ -69,7 +69,7 @@ public class TripleExponentialMovingAverage extends Indicator<Num> {
     private final ExponentialMovingAverage emaOfEma;
     private final ExponentialMovingAverage emaOfEmaOfEma;
 
-    protected TripleExponentialMovingAverage(Indicator<Num> indicator, int length, Num smoothing) {
+    protected TripleExponentialMovingAverage(final Indicator<Num> indicator, final int length, final Num smoothing) {
         super(indicator.getSeries(), length * 3);
         checkArgument(length > 0, "`length` must be greater than zero!");
         ema = exponentialMovingAverage(indicator, length, smoothing);
@@ -78,7 +78,7 @@ public class TripleExponentialMovingAverage extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return numOfThree().multiply(ema.getValue(index).subtract(emaOfEma.getValue(index)))
                 .add(emaOfEmaOfEma.getValue(index));
     }

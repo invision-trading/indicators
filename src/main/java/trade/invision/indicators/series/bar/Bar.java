@@ -48,7 +48,7 @@ public class Bar {
      * @param tradePrice  the trade price {@link Num}
      * @param tradeVolume the trade volume {@link Num}
      */
-    public Bar(Instant start, Duration duration, Num tradePrice, Num tradeVolume) {
+    public Bar(final Instant start, final Duration duration, final Num tradePrice, final Num tradeVolume) {
         this(start, duration, tradePrice, tradePrice, tradePrice, tradePrice, tradeVolume, tradePrice.factory().one());
     }
 
@@ -64,7 +64,8 @@ public class Bar {
      * @param volume     the volume {@link Num}
      * @param tradeCount the trade count {@link Num}
      */
-    public Bar(Instant start, Duration duration, Num open, Num high, Num low, Num close, Num volume, Num tradeCount) {
+    public Bar(final Instant start, final Duration duration, final Num open, final Num high, final Num low,
+            final Num close, final Num volume, final Num tradeCount) {
         this.start = start;
         end = start.plus(duration);
         this.open = open;
@@ -78,11 +79,7 @@ public class Bar {
     /**
      * Gets the {@link Duration} (period) of this {@link Bar}.
      *
-     * @return the {@link Duration}
-     *
-     * @see Duration#between(Temporal, Temporal)
-     * @see #getStart()
-     * @see #getEnd()
+     * @return {@link Duration#between(Temporal, Temporal)} {@link #getStart()} {@link #getEnd()}
      */
     public Duration getDuration() {
         return between(start, end);
@@ -91,7 +88,7 @@ public class Bar {
     /**
      * Calls {@link #addTrade(Num, Num)} with <code>volume</code> set to <code>null</code>.
      */
-    public Bar addPrice(Num price) {
+    public Bar addPrice(final Num price) {
         return addTrade(price, null);
     }
 
@@ -103,7 +100,7 @@ public class Bar {
      *
      * @return the new {@link Bar}
      */
-    public Bar addTrade(Num price, @Nullable Num volume) {
+    public Bar addTrade(final Num price, final @Nullable Num volume) {
         return new Bar(start, end,
                 open, high.max(price), low.min(price), price,
                 volume == null ? this.volume : this.volume.add(volume), tradeCount.increment());
@@ -116,9 +113,9 @@ public class Bar {
      *
      * @return the new {@link Bar}
      */
-    public Bar aggregate(Bar bar) {
-        final boolean thisStart = !start.isAfter(bar.start);
-        final boolean otherEnd = !bar.end.isBefore(end);
+    public Bar aggregate(final Bar bar) {
+        final var thisStart = !start.isAfter(bar.start);
+        final var otherEnd = !bar.end.isBefore(end);
         return new Bar(thisStart ? start : bar.start, otherEnd ? bar.end : end,
                 thisStart ? open : bar.open, high.max(bar.high), low.min(bar.low), otherEnd ? bar.close : close,
                 volume.add(bar.volume), tradeCount.add(bar.tradeCount));
@@ -132,7 +129,7 @@ public class Bar {
      *
      * @return <code>true</code> if contained, <code>false</code> otherwise
      */
-    public boolean containsInstant(Instant instant) {
+    public boolean containsInstant(final Instant instant) {
         return !instant.isBefore(start) && instant.isBefore(end);
     }
 
@@ -145,7 +142,7 @@ public class Bar {
      *
      * @return <code>true</code> if overlaps, <code>false</code> otherwise
      */
-    public boolean overlaps(Bar bar) {
+    public boolean overlaps(final Bar bar) {
         return containsInstant(bar.start) || containsInstant(bar.end);
     }
 

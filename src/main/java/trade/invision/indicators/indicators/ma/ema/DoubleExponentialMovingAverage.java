@@ -22,7 +22,7 @@ public class DoubleExponentialMovingAverage extends Indicator<Num> {
     /**
      * @see #doubleExponentialMovingAverage(Indicator, int)
      */
-    public static DoubleExponentialMovingAverage dema(Indicator<Num> indicator, int length) {
+    public static DoubleExponentialMovingAverage dema(final Indicator<Num> indicator, final int length) {
         return doubleExponentialMovingAverage(indicator, length);
     }
 
@@ -30,14 +30,14 @@ public class DoubleExponentialMovingAverage extends Indicator<Num> {
      * Calls {@link #doubleExponentialMovingAverage(Indicator, int, Num)} with <code>smoothing</code> set to
      * <code>2</code>.
      */
-    public static DoubleExponentialMovingAverage doubleExponentialMovingAverage(Indicator<Num> indicator, int length) {
+    public static DoubleExponentialMovingAverage doubleExponentialMovingAverage(final Indicator<Num> indicator, final int length) {
         return doubleExponentialMovingAverage(indicator, length, indicator.getSeries().getNumFactory().two());
     }
 
     /**
      * @see #doubleExponentialMovingAverage(Indicator, int, Num)
      */
-    public static DoubleExponentialMovingAverage dema(Indicator<Num> indicator, int length, Num smoothing) {
+    public static DoubleExponentialMovingAverage dema(final Indicator<Num> indicator, final int length, final Num smoothing) {
         return doubleExponentialMovingAverage(indicator, length, smoothing);
     }
 
@@ -48,8 +48,8 @@ public class DoubleExponentialMovingAverage extends Indicator<Num> {
      * @param length    the number of values to look back at
      * @param smoothing the smoothing factor (typically 2)
      */
-    public static DoubleExponentialMovingAverage doubleExponentialMovingAverage(Indicator<Num> indicator, int length,
-            Num smoothing) {
+    public static DoubleExponentialMovingAverage doubleExponentialMovingAverage(final Indicator<Num> indicator, final int length,
+            final Num smoothing) {
         return CACHE.get(new CacheKey(indicator, length, smoothing),
                 key -> new DoubleExponentialMovingAverage(indicator, length, smoothing));
     }
@@ -68,7 +68,7 @@ public class DoubleExponentialMovingAverage extends Indicator<Num> {
     private final ExponentialMovingAverage ema;
     private final ExponentialMovingAverage emaOfEma;
 
-    protected DoubleExponentialMovingAverage(Indicator<Num> indicator, int length, Num smoothing) {
+    protected DoubleExponentialMovingAverage(final Indicator<Num> indicator, final int length, final Num smoothing) {
         super(indicator.getSeries(), length * 2);
         checkArgument(length > 0, "`length` must be greater than zero!");
         ema = exponentialMovingAverage(indicator, length, smoothing);
@@ -76,7 +76,7 @@ public class DoubleExponentialMovingAverage extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return numOfTwo().multiply(ema.getValue(index)).subtract(emaOfEma.getValue(index));
     }
 }

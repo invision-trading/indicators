@@ -27,7 +27,7 @@ public class AccumulationDistribution extends RecursiveIndicator<Num> {
     /**
      * @see #accumulationDistribution(BarSeries)
      */
-    public static AccumulationDistribution ad(BarSeries barSeries) {
+    public static AccumulationDistribution ad(final BarSeries barSeries) {
         return accumulationDistribution(barSeries);
     }
 
@@ -36,7 +36,7 @@ public class AccumulationDistribution extends RecursiveIndicator<Num> {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static AccumulationDistribution accumulationDistribution(BarSeries barSeries) {
+    public static AccumulationDistribution accumulationDistribution(final BarSeries barSeries) {
         return CACHE.get(new CacheKey(barSeries), key -> new AccumulationDistribution(barSeries));
     }
 
@@ -51,15 +51,15 @@ public class AccumulationDistribution extends RecursiveIndicator<Num> {
     private final CloseLocationValue clv;
     private final Volume volume;
 
-    protected AccumulationDistribution(BarSeries barSeries) {
+    protected AccumulationDistribution(final BarSeries barSeries) {
         super(barSeries, 1);
         clv = closeLocationValue(barSeries);
         volume = volume(barSeries);
     }
 
     @Override
-    protected Num calculate(long index) {
-        final Num mfv = clv.getValue(index).multiply(volume.getValue(index));
+    protected Num calculate(final long index) {
+        final var mfv = clv.getValue(index).multiply(volume.getValue(index));
         if (index == 0) {
             return mfv;
         }

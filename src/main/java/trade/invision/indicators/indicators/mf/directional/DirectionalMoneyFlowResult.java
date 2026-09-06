@@ -8,7 +8,8 @@ import trade.invision.num.Num;
 /**
  * {@link DirectionalMoneyFlowResult} contains the results for {@link DirectionalMoneyFlow}.
  */
-@Value @Builder(toBuilder = true) @NullMarked
+@Value @Builder(toBuilder = true)
+@NullMarked
 public class DirectionalMoneyFlowResult {
 
     /**

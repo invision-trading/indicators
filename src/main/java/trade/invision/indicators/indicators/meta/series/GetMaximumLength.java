@@ -18,11 +18,11 @@ public class GetMaximumLength extends ConstantValue<Num> {
      *
      * @param series the {@link #getSeries()}
      */
-    public static GetMaximumLength getMaximumLength(Series<?> series) {
+    public static GetMaximumLength getMaximumLength(final Series<?> series) {
         return new GetMaximumLength(series);
     }
 
-    protected GetMaximumLength(Series<?> series) {
+    protected GetMaximumLength(final Series<?> series) {
         super(series, series.getNumFactory().of(series.getMaximumLength()));
     }
 }

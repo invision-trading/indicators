@@ -21,7 +21,7 @@ public class GetStartIndex extends CachingIndicator<Num> { // Cache so same `ind
      *
      * @param series the {@link #getSeries()}
      */
-    public static GetStartIndex getStartIndex(Series<?> series) {
+    public static GetStartIndex getStartIndex(final Series<?> series) {
         return CACHE.get(new CacheKey(series), key -> new GetStartIndex(series));
     }
 
@@ -33,12 +33,12 @@ public class GetStartIndex extends CachingIndicator<Num> { // Cache so same `ind
         Series<?> series;
     }
 
-    protected GetStartIndex(Series<?> series) {
+    protected GetStartIndex(final Series<?> series) {
         super(series, 0);
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return numOf(series.getStartIndex());
     }
 }

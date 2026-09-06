@@ -22,7 +22,7 @@ public class LocalMinimum extends AbstractLocalExtrema {
      * @param indicator the {@link Indicator}
      * @param length    the number of values to look back at
      */
-    public static LocalMinimum localMinimum(Indicator<Num> indicator, int length) {
+    public static LocalMinimum localMinimum(final Indicator<Num> indicator, final int length) {
         return CACHE.get(new CacheKey(indicator, length), key -> new LocalMinimum(indicator, length));
     }
 
@@ -35,7 +35,7 @@ public class LocalMinimum extends AbstractLocalExtrema {
         int length;
     }
 
-    protected LocalMinimum(Indicator<Num> indicator, int length) {
+    protected LocalMinimum(final Indicator<Num> indicator, final int length) {
         super(indicator, length, false);
     }
 }

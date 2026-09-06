@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.operation.ternary;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 
 import java.time.Instant;
@@ -10,6 +11,7 @@ import static trade.invision.indicators.indicators.operation.ternary.TernaryOper
  * {@link InstantTernaryOperations} provides convenience static methods for creating {@link Instant}
  * {@link TernaryOperation} {@link Indicator}s.
  */
+@NullMarked
 public final class InstantTernaryOperations {
 
     /**
@@ -24,8 +26,8 @@ public final class InstantTernaryOperations {
      *
      * @see TernaryOperation
      */
-    public static Indicator<Boolean> isBetween(Indicator<Instant> instant,
-            Indicator<Instant> minimum, Indicator<Instant> maximum) {
+    public static Indicator<Boolean> isBetween(final Indicator<Instant> instant,
+            final Indicator<Instant> minimum, final Indicator<Instant> maximum) {
         return ternaryOperation((i, min, max) -> !i.isBefore(min) && !i.isAfter(max), instant, minimum, maximum);
     }
 
@@ -40,8 +42,8 @@ public final class InstantTernaryOperations {
      *
      * @see TernaryOperation
      */
-    public static Indicator<Instant> ifElse(Indicator<Boolean> conditional,
-            Indicator<Instant> trueCondition, Indicator<Instant> falseCondition) {
+    public static Indicator<Instant> ifElse(final Indicator<Boolean> conditional,
+            final Indicator<Instant> trueCondition, final Indicator<Instant> falseCondition) {
         return ternaryOperation((c, t, f) -> c ? t : f, conditional, trueCondition, falseCondition);
     }
 }

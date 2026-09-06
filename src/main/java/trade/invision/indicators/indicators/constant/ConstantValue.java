@@ -19,19 +19,19 @@ public class ConstantValue<T> extends CachelessIndicator<T> {
      * @param series        the {@link #getSeries()}
      * @param constantValue the constant value
      */
-    public static <T> ConstantValue<T> constantValue(Series<?> series, T constantValue) {
+    public static <T> ConstantValue<T> constantValue(final Series<?> series, final T constantValue) {
         return new ConstantValue<>(series, constantValue);
     }
 
     private final T constantValue;
 
-    protected ConstantValue(Series<?> series, T constantValue) {
+    protected ConstantValue(final Series<?> series, final T constantValue) {
         super(series, 0);
         this.constantValue = constantValue;
     }
 
     @Override
-    protected T calculate(long index) {
+    protected T calculate(final long index) {
         return constantValue;
     }
 }

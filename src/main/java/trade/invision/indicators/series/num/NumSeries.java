@@ -17,29 +17,29 @@ public class NumSeries extends Series<NumDatapoint> {
     /**
      * @see Series#Series(int)
      */
-    public NumSeries(int maximumLength) {
+    public NumSeries(final int maximumLength) {
         super(maximumLength);
     }
 
     /**
      * @see Series#Series(Collection, int)
      */
-    public NumSeries(@Nullable Collection<NumDatapoint> initialValues, int maximumLength) {
+    public NumSeries(final @Nullable Collection<NumDatapoint> initialValues, final int maximumLength) {
         super(initialValues, maximumLength);
     }
 
     /**
      * @see Series#Series(int, NumFactory)
      */
-    public NumSeries(int maximumLength, @Nullable NumFactory numFactory) {
+    public NumSeries(final int maximumLength, final @Nullable NumFactory numFactory) {
         super(maximumLength, numFactory);
     }
 
     /**
      * @see Series#Series(Collection, int, NumFactory, Num)
      */
-    public NumSeries(@Nullable Collection<NumDatapoint> initialValues, int maximumLength,
-            @Nullable NumFactory numFactory, @Nullable Num epsilon) {
+    public NumSeries(final @Nullable Collection<NumDatapoint> initialValues, final int maximumLength,
+            final @Nullable NumFactory numFactory, final @Nullable Num epsilon) {
         super(initialValues, maximumLength, numFactory, epsilon);
     }
 }

@@ -24,7 +24,7 @@ public class Covariance extends Indicator<Num> {
     /**
      * @see #covariance(Indicator, Indicator, int, boolean)
      */
-    public static Covariance covar(Indicator<Num> first, Indicator<Num> second, int length, boolean unbiased) {
+    public static Covariance covar(final Indicator<Num> first, final Indicator<Num> second, final int length, final boolean unbiased) {
         return covariance(first, second, length, unbiased);
     }
 
@@ -37,7 +37,7 @@ public class Covariance extends Indicator<Num> {
      * @param unbiased <code>true</code> to use <code>n - 1</code> (unbiased) for the divisor in the covariance
      *                 calculation, <code>false</code> to use <code>n</code> (biased)
      */
-    public static Covariance covariance(Indicator<Num> first, Indicator<Num> second, int length, boolean unbiased) {
+    public static Covariance covariance(final Indicator<Num> first, final Indicator<Num> second, final int length, final boolean unbiased) {
         return CACHE.get(new CacheKey(first, second, length, unbiased),
                 key -> new Covariance(first, second, length, unbiased));
     }
@@ -60,7 +60,7 @@ public class Covariance extends Indicator<Num> {
     private final SimpleMovingAverage sma1;
     private final SimpleMovingAverage sma2;
 
-    protected Covariance(Indicator<Num> first, Indicator<Num> second, int length, boolean unbiased) {
+    protected Covariance(final Indicator<Num> first, final Indicator<Num> second, final int length, final boolean unbiased) {
         super(first.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         this.first = first.caching();
@@ -72,13 +72,13 @@ public class Covariance extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
-        final long startIndex = max(0, index - length + 1);
-        final long observations = index - startIndex + 1;
-        final Num average1 = sma1.getValue(index);
-        final Num average2 = sma2.getValue(index);
-        Num covariance = numOfZero();
-        for (long indicatorIndex = startIndex; indicatorIndex <= index; indicatorIndex++) {
+    protected Num calculate(final long index) {
+        final var startIndex = max(0, index - length + 1);
+        final var observations = index - startIndex + 1;
+        final var average1 = sma1.getValue(index);
+        final var average2 = sma2.getValue(index);
+        var covariance = numOfZero();
+        for (var indicatorIndex = startIndex; indicatorIndex <= index; indicatorIndex++) {
             covariance = covariance.add(first.getValue(indicatorIndex).subtract(average1)
                     .multiply(second.getValue(indicatorIndex).subtract(average2)));
         }

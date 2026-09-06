@@ -28,8 +28,8 @@ public class PercentageVolumeOscillator extends PercentagePriceOscillator {
     /**
      * @see #percentageVolumeOscillator(BarSeries, int, int, MovingAverageSupplier)
      */
-    public static PercentageVolumeOscillator pvo(BarSeries barSeries, int shortLength, int longLength,
-            MovingAverageSupplier movingAverageSupplier) {
+    public static PercentageVolumeOscillator pvo(final BarSeries barSeries, final int shortLength, final int longLength,
+            final MovingAverageSupplier movingAverageSupplier) {
         return percentageVolumeOscillator(barSeries, shortLength, longLength, movingAverageSupplier);
     }
 
@@ -41,8 +41,8 @@ public class PercentageVolumeOscillator extends PercentagePriceOscillator {
      * @param longLength            the long averaging length (typically 26)
      * @param movingAverageSupplier the {@link MovingAverageSupplier}
      */
-    public static PercentageVolumeOscillator percentageVolumeOscillator(BarSeries barSeries,
-            int shortLength, int longLength, MovingAverageSupplier movingAverageSupplier) {
+    public static PercentageVolumeOscillator percentageVolumeOscillator(final BarSeries barSeries,
+            final int shortLength, final int longLength, final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(barSeries, shortLength, longLength, movingAverageSupplier),
                 key -> new PercentageVolumeOscillator(barSeries, shortLength, longLength, movingAverageSupplier));
     }
@@ -58,8 +58,8 @@ public class PercentageVolumeOscillator extends PercentagePriceOscillator {
         MovingAverageSupplier movingAverageSupplier;
     }
 
-    protected PercentageVolumeOscillator(BarSeries barSeries, int shortLength, int longLength,
-            MovingAverageSupplier movingAverageSupplier) {
+    protected PercentageVolumeOscillator(final BarSeries barSeries, final int shortLength, final int longLength,
+            final MovingAverageSupplier movingAverageSupplier) {
         super(volume(barSeries), shortLength, longLength, movingAverageSupplier);
     }
 }

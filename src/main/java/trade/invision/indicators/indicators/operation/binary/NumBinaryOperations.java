@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.operation.binary;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.num.Num;
 
@@ -9,6 +10,7 @@ import static trade.invision.indicators.indicators.operation.binary.BinaryOperat
  * {@link NumBinaryOperations} provides convenience static methods for creating {@link Num} {@link BinaryOperation}
  * {@link Indicator}s.
  */
+@NullMarked
 public final class NumBinaryOperations {
 
     /**
@@ -22,7 +24,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> add(Indicator<Num> augend, Indicator<Num> addend) {
+    public static Indicator<Num> add(final Indicator<Num> augend, final Indicator<Num> addend) {
         return binaryOperation(Num::add, augend, addend);
     }
 
@@ -37,7 +39,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> subtract(Indicator<Num> minuend, Indicator<Num> subtrahend) {
+    public static Indicator<Num> subtract(final Indicator<Num> minuend, final Indicator<Num> subtrahend) {
         return binaryOperation(Num::subtract, minuend, subtrahend);
     }
 
@@ -52,7 +54,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> multiply(Indicator<Num> multiplicand, Indicator<Num> multiplier) {
+    public static Indicator<Num> multiply(final Indicator<Num> multiplicand, final Indicator<Num> multiplier) {
         return binaryOperation(Num::multiply, multiplicand, multiplier);
     }
 
@@ -67,7 +69,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> divide(Indicator<Num> dividend, Indicator<Num> divisor) {
+    public static Indicator<Num> divide(final Indicator<Num> dividend, final Indicator<Num> divisor) {
         return binaryOperation(Num::divide, dividend, divisor);
     }
 
@@ -82,7 +84,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> mod(Indicator<Num> dividend, Indicator<Num> divisor) {
+    public static Indicator<Num> mod(final Indicator<Num> dividend, final Indicator<Num> divisor) {
         return binaryOperation(Num::mod, dividend, divisor);
     }
 
@@ -97,7 +99,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> remainder(Indicator<Num> dividend, Indicator<Num> divisor) {
+    public static Indicator<Num> remainder(final Indicator<Num> dividend, final Indicator<Num> divisor) {
         return binaryOperation(Num::remainder, dividend, divisor);
     }
 
@@ -112,7 +114,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> pow(Indicator<Num> base, Indicator<Num> exponent) {
+    public static Indicator<Num> pow(final Indicator<Num> base, final Indicator<Num> exponent) {
         return binaryOperation(Num::pow, base, exponent);
     }
 
@@ -127,7 +129,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> power(Indicator<Num> base, Indicator<Num> exponent) {
+    public static Indicator<Num> power(final Indicator<Num> base, final Indicator<Num> exponent) {
         return binaryOperation(Num::power, base, exponent);
     }
 
@@ -142,7 +144,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> nthRoot(Indicator<Num> radicand, Indicator<Num> degree) {
+    public static Indicator<Num> nthRoot(final Indicator<Num> radicand, final Indicator<Num> degree) {
         return binaryOperation(Num::nthRoot, radicand, degree);
     }
 
@@ -157,7 +159,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> log(Indicator<Num> antiLogarithm, Indicator<Num> base) {
+    public static Indicator<Num> log(final Indicator<Num> antiLogarithm, final Indicator<Num> base) {
         return binaryOperation(Num::log, antiLogarithm, base);
     }
 
@@ -172,7 +174,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> logarithm(Indicator<Num> antiLogarithm, Indicator<Num> base) {
+    public static Indicator<Num> logarithm(final Indicator<Num> antiLogarithm, final Indicator<Num> base) {
         return binaryOperation(Num::logarithm, antiLogarithm, base);
     }
 
@@ -187,7 +189,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> atan2(Indicator<Num> y, Indicator<Num> x) {
+    public static Indicator<Num> atan2(final Indicator<Num> y, final Indicator<Num> x) {
         return binaryOperation(Num::atan2, y, x);
     }
 
@@ -202,7 +204,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> inverseTangent2(Indicator<Num> y, Indicator<Num> x) {
+    public static Indicator<Num> inverseTangent2(final Indicator<Num> y, final Indicator<Num> x) {
         return binaryOperation(Num::inverseTangent2, y, x);
     }
 
@@ -217,7 +219,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> hypot(Indicator<Num> x, Indicator<Num> y) {
+    public static Indicator<Num> hypot(final Indicator<Num> x, final Indicator<Num> y) {
         return binaryOperation(Num::hypot, x, y);
     }
 
@@ -232,7 +234,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> hypotenuse(Indicator<Num> x, Indicator<Num> y) {
+    public static Indicator<Num> hypotenuse(final Indicator<Num> x, final Indicator<Num> y) {
         return binaryOperation(Num::hypotenuse, x, y);
     }
 
@@ -247,7 +249,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> avg(Indicator<Num> left, Indicator<Num> right) {
+    public static Indicator<Num> avg(final Indicator<Num> left, final Indicator<Num> right) {
         return binaryOperation(Num::avg, left, right);
     }
 
@@ -262,7 +264,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> average(Indicator<Num> left, Indicator<Num> right) {
+    public static Indicator<Num> average(final Indicator<Num> left, final Indicator<Num> right) {
         return binaryOperation(Num::average, left, right);
     }
 
@@ -277,7 +279,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> min(Indicator<Num> left, Indicator<Num> right) {
+    public static Indicator<Num> min(final Indicator<Num> left, final Indicator<Num> right) {
         return binaryOperation(Num::min, left, right);
     }
 
@@ -292,7 +294,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> minimum(Indicator<Num> left, Indicator<Num> right) {
+    public static Indicator<Num> minimum(final Indicator<Num> left, final Indicator<Num> right) {
         return binaryOperation(Num::minimum, left, right);
     }
 
@@ -307,7 +309,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> max(Indicator<Num> left, Indicator<Num> right) {
+    public static Indicator<Num> max(final Indicator<Num> left, final Indicator<Num> right) {
         return binaryOperation(Num::max, left, right);
     }
 
@@ -322,7 +324,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> maximum(Indicator<Num> left, Indicator<Num> right) {
+    public static Indicator<Num> maximum(final Indicator<Num> left, final Indicator<Num> right) {
         return binaryOperation(Num::maximum, left, right);
     }
 
@@ -337,7 +339,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Num> ifNaN(Indicator<Num> num, Indicator<Num> replacement) {
+    public static Indicator<Num> ifNaN(final Indicator<Num> num, final Indicator<Num> replacement) {
         return binaryOperation(Num::ifNaN, num, replacement);
     }
 
@@ -352,7 +354,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isEqual(Indicator<Num> left, Indicator<Num> right) {
+    public static Indicator<Boolean> isEqual(final Indicator<Num> left, final Indicator<Num> right) {
         return binaryOperation((l, r) -> l.isEqual(r, left.getSeries().getEpsilon()), left, right);
     }
 
@@ -367,7 +369,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isLessThan(Indicator<Num> left, Indicator<Num> right) {
+    public static Indicator<Boolean> isLessThan(final Indicator<Num> left, final Indicator<Num> right) {
         return binaryOperation(Num::isLessThan, left, right);
     }
 
@@ -382,7 +384,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isLessThanOrEqual(Indicator<Num> left, Indicator<Num> right) {
+    public static Indicator<Boolean> isLessThanOrEqual(final Indicator<Num> left, final Indicator<Num> right) {
         return binaryOperation((l, r) -> l.isLessThanOrEqual(r, left.getSeries().getEpsilon()), left, right);
     }
 
@@ -397,7 +399,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isGreaterThan(Indicator<Num> left, Indicator<Num> right) {
+    public static Indicator<Boolean> isGreaterThan(final Indicator<Num> left, final Indicator<Num> right) {
         return binaryOperation(Num::isGreaterThan, left, right);
     }
 
@@ -412,7 +414,7 @@ public final class NumBinaryOperations {
      *
      * @see BinaryOperation
      */
-    public static Indicator<Boolean> isGreaterThanOrEqual(Indicator<Num> left, Indicator<Num> right) {
+    public static Indicator<Boolean> isGreaterThanOrEqual(final Indicator<Num> left, final Indicator<Num> right) {
         return binaryOperation((l, r) -> l.isGreaterThanOrEqual(r, left.getSeries().getEpsilon()), left, right);
     }
 }

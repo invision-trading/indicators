@@ -25,7 +25,7 @@ public class OnBalanceVolume extends RecursiveIndicator<Num> {
     /**
      * @see #onBalanceVolume(BarSeries)
      */
-    public static OnBalanceVolume obv(BarSeries barSeries) {
+    public static OnBalanceVolume obv(final BarSeries barSeries) {
         return onBalanceVolume(barSeries);
     }
 
@@ -34,7 +34,7 @@ public class OnBalanceVolume extends RecursiveIndicator<Num> {
      *
      * @param barSeries the {@link BarSeries}
      */
-    public static OnBalanceVolume onBalanceVolume(BarSeries barSeries) {
+    public static OnBalanceVolume onBalanceVolume(final BarSeries barSeries) {
         return CACHE.get(new CacheKey(barSeries), key -> new OnBalanceVolume(barSeries));
     }
 
@@ -50,7 +50,7 @@ public class OnBalanceVolume extends RecursiveIndicator<Num> {
     private final Indicator<Num> previousClose;
     private final Indicator<Num> volume;
 
-    protected OnBalanceVolume(BarSeries barSeries) {
+    protected OnBalanceVolume(final BarSeries barSeries) {
         super(barSeries, 1);
         volume = volume(barSeries);
         close = close(barSeries);
@@ -58,13 +58,13 @@ public class OnBalanceVolume extends RecursiveIndicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         if (index == 0) {
             return numOfZero();
         }
-        final Num previousCloseValue = previousClose.getValue(index);
-        final Num closeValue = close.getValue(index);
-        Num previousValue = getValue(index - 1);
+        final var previousCloseValue = previousClose.getValue(index);
+        final var closeValue = close.getValue(index);
+        var previousValue = getValue(index - 1);
         if (closeValue.isGreaterThan(previousCloseValue)) {
             previousValue = previousValue.add(volume.getValue(index));
         } else if (closeValue.isLessThan(previousCloseValue)) {

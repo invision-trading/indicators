@@ -18,17 +18,17 @@ public class SeriesReference<T> extends CachelessIndicator<T> {
      *
      * @param series the {@link #getSeries()}
      */
-    public static <T> SeriesReference<T> seriesReference(Series<T> series) {
+    public static <T> SeriesReference<T> seriesReference(final Series<T> series) {
         return new SeriesReference<>(series);
     }
 
-    protected SeriesReference(Series<T> series) {
+    protected SeriesReference(final Series<T> series) {
         super(series, 0);
     }
 
     @SuppressWarnings("unchecked")
     @Override
-    protected T calculate(long index) {
+    protected T calculate(final long index) {
         return (T) series.get(index);
     }
 }

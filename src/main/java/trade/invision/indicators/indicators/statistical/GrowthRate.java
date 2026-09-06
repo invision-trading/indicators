@@ -25,7 +25,7 @@ public class GrowthRate extends Indicator<Num> {
     /**
      * @see #growthRate(Indicator, int)
      */
-    public static GrowthRate gr(Indicator<Num> indicator, int length) {
+    public static GrowthRate gr(final Indicator<Num> indicator, final int length) {
         return growthRate(indicator, length);
     }
 
@@ -35,7 +35,7 @@ public class GrowthRate extends Indicator<Num> {
      * @param indicator the {@link Indicator}
      * @param length    the number of values to look back at
      */
-    public static GrowthRate growthRate(Indicator<Num> indicator, int length) {
+    public static GrowthRate growthRate(final Indicator<Num> indicator, final int length) {
         return CACHE.get(new CacheKey(indicator, length), key -> new GrowthRate(indicator, length));
     }
 
@@ -51,7 +51,7 @@ public class GrowthRate extends Indicator<Num> {
     private final Num exponent;
     private final PreviousRatio previousRatio;
 
-    protected GrowthRate(Indicator<Num> indicator, int length) {
+    protected GrowthRate(final Indicator<Num> indicator, final int length) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         exponent = numOf(length).reciprocal();
@@ -59,7 +59,7 @@ public class GrowthRate extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return previousRatio.getValue(index).power(exponent).decrement();
     }
 }

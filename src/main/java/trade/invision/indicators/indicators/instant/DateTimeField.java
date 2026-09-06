@@ -24,7 +24,7 @@ public class DateTimeField extends Indicator<Num> {
      * Calls {@link #dateTimeField(Indicator, ChronoField, ZoneId)} with <code>zoneId</code> set to
      * {@link ZoneOffset#UTC}.
      */
-    public static DateTimeField dateTimeField(Indicator<Instant> indicator, ChronoField field) {
+    public static DateTimeField dateTimeField(final Indicator<Instant> indicator, final ChronoField field) {
         return dateTimeField(indicator, field, UTC);
     }
 
@@ -35,7 +35,7 @@ public class DateTimeField extends Indicator<Num> {
      * @param field     the {@link ChronoField}
      * @param zoneId    the {@link ZoneId} to perform the operation in
      */
-    public static DateTimeField dateTimeField(Indicator<Instant> indicator, ChronoField field, ZoneId zoneId) {
+    public static DateTimeField dateTimeField(final Indicator<Instant> indicator, final ChronoField field, final ZoneId zoneId) {
         return CACHE.get(new CacheKey(indicator, field, zoneId), key -> new DateTimeField(indicator, field, zoneId));
     }
 
@@ -53,7 +53,7 @@ public class DateTimeField extends Indicator<Num> {
     private final ChronoField field;
     private final ZoneId zoneId;
 
-    protected DateTimeField(Indicator<Instant> indicator, ChronoField field, ZoneId zoneId) {
+    protected DateTimeField(final Indicator<Instant> indicator, final ChronoField field, final ZoneId zoneId) {
         super(indicator.getSeries(), 0);
         this.indicator = indicator;
         this.field = field;
@@ -61,7 +61,7 @@ public class DateTimeField extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return numOf(indicator.getValue(index).atZone(zoneId).get(field));
     }
 }

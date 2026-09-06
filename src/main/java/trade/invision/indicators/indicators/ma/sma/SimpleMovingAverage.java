@@ -24,7 +24,7 @@ public class SimpleMovingAverage extends Indicator<Num> {
     /**
      * @see #simpleMovingAverage(Indicator, int)
      */
-    public static SimpleMovingAverage sma(Indicator<Num> indicator, int length) {
+    public static SimpleMovingAverage sma(final Indicator<Num> indicator, final int length) {
         return simpleMovingAverage(indicator, length);
     }
 
@@ -34,7 +34,7 @@ public class SimpleMovingAverage extends Indicator<Num> {
      * @param indicator the {@link Indicator}
      * @param length    the number of values to look back at
      */
-    public static SimpleMovingAverage simpleMovingAverage(Indicator<Num> indicator, int length) {
+    public static SimpleMovingAverage simpleMovingAverage(final Indicator<Num> indicator, final int length) {
         return CACHE.get(new CacheKey(indicator, length), key -> new SimpleMovingAverage(indicator, length));
     }
 
@@ -50,7 +50,7 @@ public class SimpleMovingAverage extends Indicator<Num> {
     private final int length;
     private final CumulativeSum sum;
 
-    protected SimpleMovingAverage(Indicator<Num> indicator, int length) {
+    protected SimpleMovingAverage(final Indicator<Num> indicator, final int length) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         this.length = length;
@@ -58,7 +58,7 @@ public class SimpleMovingAverage extends Indicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
+    protected Num calculate(final long index) {
         return sum.getValue(index).divide(min(index + 1, length));
     }
 }

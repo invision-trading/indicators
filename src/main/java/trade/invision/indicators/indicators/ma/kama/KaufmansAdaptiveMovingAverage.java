@@ -25,7 +25,7 @@ public class KaufmansAdaptiveMovingAverage extends RecursiveIndicator<Num> {
     /**
      * @see #kaufmansAdaptiveMovingAverage(Indicator, int)
      */
-    public static KaufmansAdaptiveMovingAverage kama(Indicator<Num> indicator, int efficiencyRatioLength) {
+    public static KaufmansAdaptiveMovingAverage kama(final Indicator<Num> indicator, final int efficiencyRatioLength) {
         return kaufmansAdaptiveMovingAverage(indicator, efficiencyRatioLength);
     }
 
@@ -33,8 +33,8 @@ public class KaufmansAdaptiveMovingAverage extends RecursiveIndicator<Num> {
      * Calls {@link #kaufmansAdaptiveMovingAverage(Indicator, int, int, int)} with <code>fastLength</code> and
      * <code>slowLength</code> set to typical values that are proportional with <code>efficiencyRatioLength</code>.
      */
-    public static KaufmansAdaptiveMovingAverage kaufmansAdaptiveMovingAverage(Indicator<Num> indicator,
-            int efficiencyRatioLength) {
+    public static KaufmansAdaptiveMovingAverage kaufmansAdaptiveMovingAverage(final Indicator<Num> indicator,
+            final int efficiencyRatioLength) {
         return kaufmansAdaptiveMovingAverage(indicator, efficiencyRatioLength,
                 max(1, (int) rint(2.0 * (efficiencyRatioLength / 10.0))),
                 max(1, (int) rint(30.0 * (efficiencyRatioLength / 10.0))));
@@ -43,8 +43,8 @@ public class KaufmansAdaptiveMovingAverage extends RecursiveIndicator<Num> {
     /**
      * @see #kaufmansAdaptiveMovingAverage(Indicator, int, int, int)
      */
-    public static KaufmansAdaptiveMovingAverage kama(Indicator<Num> indicator,
-            int efficiencyRatioLength, int fastLength, int slowLength) {
+    public static KaufmansAdaptiveMovingAverage kama(final Indicator<Num> indicator,
+            final int efficiencyRatioLength, final int fastLength, final int slowLength) {
         return kaufmansAdaptiveMovingAverage(indicator, efficiencyRatioLength, fastLength, slowLength);
     }
 
@@ -56,8 +56,8 @@ public class KaufmansAdaptiveMovingAverage extends RecursiveIndicator<Num> {
      * @param fastLength            the length of the fast timeframe (typically 2)
      * @param slowLength            the length of the slow timeframe (typically 30)
      */
-    public static KaufmansAdaptiveMovingAverage kaufmansAdaptiveMovingAverage(Indicator<Num> indicator,
-            int efficiencyRatioLength, int fastLength, int slowLength) {
+    public static KaufmansAdaptiveMovingAverage kaufmansAdaptiveMovingAverage(final Indicator<Num> indicator,
+            final int efficiencyRatioLength, final int fastLength, final int slowLength) {
         return CACHE.get(new CacheKey(indicator, efficiencyRatioLength, fastLength, slowLength),
                 key -> new KaufmansAdaptiveMovingAverage(indicator, efficiencyRatioLength, fastLength, slowLength));
     }
@@ -79,8 +79,8 @@ public class KaufmansAdaptiveMovingAverage extends RecursiveIndicator<Num> {
     private final Num fastest;
     private final Num slowest;
 
-    protected KaufmansAdaptiveMovingAverage(Indicator<Num> indicator, int efficiencyRatioLength,
-            int fastLength, int slowLength) {
+    protected KaufmansAdaptiveMovingAverage(final Indicator<Num> indicator, final int efficiencyRatioLength,
+            final int fastLength, final int slowLength) {
         super(indicator.getSeries(), max(efficiencyRatioLength, max(fastLength, slowLength)));
         checkArgument(efficiencyRatioLength > 0, "`efficiencyRatioLength` must be greater than zero!");
         checkArgument(fastLength > 0, "`fastLength` must be greater than zero!");
@@ -92,21 +92,21 @@ public class KaufmansAdaptiveMovingAverage extends RecursiveIndicator<Num> {
     }
 
     @Override
-    protected Num calculate(long index) {
-        final Num currentValue = indicator.getValue(index);
+    protected Num calculate(final long index) {
+        final var currentValue = indicator.getValue(index);
         if (index < efficiencyRatioLength) {
             return currentValue;
         }
-        final long startChangeIndex = max(0, index - efficiencyRatioLength);
-        final Num change = currentValue.subtract(indicator.getValue(startChangeIndex)).absoluteValue();
-        Num volatility = numOfZero();
-        for (long indicatorIndex = startChangeIndex; indicatorIndex < index; indicatorIndex++) {
+        final var startChangeIndex = max(0, index - efficiencyRatioLength);
+        final var change = currentValue.subtract(indicator.getValue(startChangeIndex)).absoluteValue();
+        var volatility = numOfZero();
+        for (var indicatorIndex = startChangeIndex; indicatorIndex < index; indicatorIndex++) {
             volatility = volatility.add(indicator.getValue(indicatorIndex + 1)
                     .subtract(indicator.getValue(indicatorIndex)).absoluteValue());
         }
-        final Num er = change.divide(volatility);
-        final Num scInner = er.multiply(fastest.subtract(slowest)).add(slowest);
-        final Num previousValue = getValue(index - 1);
+        final var er = change.divide(volatility);
+        final var scInner = er.multiply(fastest.subtract(slowest)).add(slowest);
+        final var previousValue = getValue(index - 1);
         return previousValue.add(scInner.square().multiply(currentValue.subtract(previousValue)));
     }
 }

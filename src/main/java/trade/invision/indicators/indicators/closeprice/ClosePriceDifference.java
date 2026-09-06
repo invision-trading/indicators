@@ -22,7 +22,7 @@ public class ClosePriceDifference extends PreviousDifference {
     /**
      * Calls {@link #closePriceDifference(BarSeries, int)} with <code>n</code> set to <code>1</code>.
      */
-    public static ClosePriceDifference closePriceDifference(BarSeries barSeries) {
+    public static ClosePriceDifference closePriceDifference(final BarSeries barSeries) {
         return closePriceDifference(barSeries, 1);
     }
 
@@ -32,7 +32,7 @@ public class ClosePriceDifference extends PreviousDifference {
      * @param barSeries the {@link BarSeries}
      * @param n         the previous <i>n</i>-th value to look back at
      */
-    public static ClosePriceDifference closePriceDifference(BarSeries barSeries, int n) {
+    public static ClosePriceDifference closePriceDifference(final BarSeries barSeries, final int n) {
         return CACHE.get(new CacheKey(barSeries, n), key -> new ClosePriceDifference(barSeries, n));
     }
 
@@ -45,7 +45,7 @@ public class ClosePriceDifference extends PreviousDifference {
         int n;
     }
 
-    protected ClosePriceDifference(BarSeries barSeries, int n) {
+    protected ClosePriceDifference(final BarSeries barSeries, final int n) {
         super(close(barSeries), n);
     }
 }

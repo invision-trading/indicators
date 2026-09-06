@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.operation.unary;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 
 import static trade.invision.indicators.indicators.operation.unary.UnaryOperation.unaryOperation;
@@ -8,6 +9,7 @@ import static trade.invision.indicators.indicators.operation.unary.UnaryOperatio
  * {@link BooleanUnaryOperations} provides convenience static methods for creating {@link Boolean}
  * {@link UnaryOperation} {@link Indicator}s.
  */
+@NullMarked
 public final class BooleanUnaryOperations {
 
     /**
@@ -20,7 +22,7 @@ public final class BooleanUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Boolean> not(Indicator<Boolean> operand) {
+    public static Indicator<Boolean> not(final Indicator<Boolean> operand) {
         return unaryOperation(o -> !o, operand);
     }
 }

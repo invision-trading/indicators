@@ -5,7 +5,6 @@ import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
 import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
-import trade.invision.indicators.indicators.bb.BollingerBandsResult.BollingerBandsResultBuilder;
 import trade.invision.indicators.indicators.ma.MovingAverageSupplier;
 import trade.invision.indicators.indicators.statistical.StandardDeviation;
 import trade.invision.num.Num;
@@ -34,8 +33,8 @@ public class BollingerBands extends Indicator<BollingerBandsResult> {
     /**
      * @see #bollingerBandsMiddleBand(Indicator, int, Num, MovingAverageSupplier, boolean)
      */
-    public static Indicator<Num> bbMiddleBand(Indicator<Num> indicator, int length, Num multiplier,
-            MovingAverageSupplier movingAverageSupplier, boolean unbiased) {
+    public static Indicator<Num> bbMiddleBand(final Indicator<Num> indicator, final int length, final Num multiplier,
+            final MovingAverageSupplier movingAverageSupplier, final boolean unbiased) {
         return bollingerBandsMiddleBand(indicator, length, multiplier, movingAverageSupplier, unbiased);
     }
 
@@ -43,8 +42,9 @@ public class BollingerBands extends Indicator<BollingerBandsResult> {
      * Gets {@link BollingerBandsResult#getMiddleBand} from
      * {@link #bollingerBands(Indicator, Set, int, Num, MovingAverageSupplier, boolean)}.
      */
-    public static Indicator<Num> bollingerBandsMiddleBand(Indicator<Num> indicator, int length, Num multiplier,
-            MovingAverageSupplier movingAverageSupplier, boolean unbiased) {
+    public static Indicator<Num> bollingerBandsMiddleBand(final Indicator<Num> indicator, final int length,
+            final Num multiplier,
+            final MovingAverageSupplier movingAverageSupplier, final boolean unbiased) {
         return unaryOperation(BollingerBandsResult::getMiddleBand,
                 bollingerBands(indicator, Set.of(MIDDLE_BAND), length, multiplier, movingAverageSupplier, unbiased));
     }
@@ -52,8 +52,8 @@ public class BollingerBands extends Indicator<BollingerBandsResult> {
     /**
      * @see #bollingerBandsUpperBand(Indicator, int, Num, MovingAverageSupplier, boolean)
      */
-    public static Indicator<Num> bbUpperBand(Indicator<Num> indicator, int length, Num multiplier,
-            MovingAverageSupplier movingAverageSupplier, boolean unbiased) {
+    public static Indicator<Num> bbUpperBand(final Indicator<Num> indicator, final int length, final Num multiplier,
+            final MovingAverageSupplier movingAverageSupplier, final boolean unbiased) {
         return bollingerBandsUpperBand(indicator, length, multiplier, movingAverageSupplier, unbiased);
     }
 
@@ -61,8 +61,9 @@ public class BollingerBands extends Indicator<BollingerBandsResult> {
      * Gets {@link BollingerBandsResult#getUpperBand} from
      * {@link #bollingerBands(Indicator, Set, int, Num, MovingAverageSupplier, boolean)}.
      */
-    public static Indicator<Num> bollingerBandsUpperBand(Indicator<Num> indicator, int length, Num multiplier,
-            MovingAverageSupplier movingAverageSupplier, boolean unbiased) {
+    public static Indicator<Num> bollingerBandsUpperBand(final Indicator<Num> indicator, final int length,
+            final Num multiplier,
+            final MovingAverageSupplier movingAverageSupplier, final boolean unbiased) {
         return unaryOperation(BollingerBandsResult::getUpperBand,
                 bollingerBands(indicator, Set.of(UPPER_BAND), length, multiplier, movingAverageSupplier, unbiased));
     }
@@ -70,8 +71,8 @@ public class BollingerBands extends Indicator<BollingerBandsResult> {
     /**
      * @see #bollingerBandsLowerBand(Indicator, int, Num, MovingAverageSupplier, boolean)
      */
-    public static Indicator<Num> bbLowerBand(Indicator<Num> indicator, int length, Num multiplier,
-            MovingAverageSupplier movingAverageSupplier, boolean unbiased) {
+    public static Indicator<Num> bbLowerBand(final Indicator<Num> indicator, final int length, final Num multiplier,
+            final MovingAverageSupplier movingAverageSupplier, final boolean unbiased) {
         return bollingerBandsLowerBand(indicator, length, multiplier, movingAverageSupplier, unbiased);
     }
 
@@ -79,8 +80,9 @@ public class BollingerBands extends Indicator<BollingerBandsResult> {
      * Gets {@link BollingerBandsResult#getLowerBand} from
      * {@link #bollingerBands(Indicator, Set, int, Num, MovingAverageSupplier, boolean)}.
      */
-    public static Indicator<Num> bollingerBandsLowerBand(Indicator<Num> indicator, int length, Num multiplier,
-            MovingAverageSupplier movingAverageSupplier, boolean unbiased) {
+    public static Indicator<Num> bollingerBandsLowerBand(final Indicator<Num> indicator, final int length,
+            final Num multiplier,
+            final MovingAverageSupplier movingAverageSupplier, final boolean unbiased) {
         return unaryOperation(BollingerBandsResult::getLowerBand,
                 bollingerBands(indicator, Set.of(LOWER_BAND), length, multiplier, movingAverageSupplier, unbiased));
     }
@@ -88,8 +90,8 @@ public class BollingerBands extends Indicator<BollingerBandsResult> {
     /**
      * @see #bollingerBandsBandwidth(Indicator, int, Num, MovingAverageSupplier, boolean)
      */
-    public static Indicator<Num> bbBandwidth(Indicator<Num> indicator, int length, Num multiplier,
-            MovingAverageSupplier movingAverageSupplier, boolean unbiased) {
+    public static Indicator<Num> bbBandwidth(final Indicator<Num> indicator, final int length, final Num multiplier,
+            final MovingAverageSupplier movingAverageSupplier, final boolean unbiased) {
         return bollingerBandsBandwidth(indicator, length, multiplier, movingAverageSupplier, unbiased);
     }
 
@@ -97,8 +99,9 @@ public class BollingerBands extends Indicator<BollingerBandsResult> {
      * Gets {@link BollingerBandsResult#getBandwidth} from
      * {@link #bollingerBands(Indicator, Set, int, Num, MovingAverageSupplier, boolean)}.
      */
-    public static Indicator<Num> bollingerBandsBandwidth(Indicator<Num> indicator, int length, Num multiplier,
-            MovingAverageSupplier movingAverageSupplier, boolean unbiased) {
+    public static Indicator<Num> bollingerBandsBandwidth(final Indicator<Num> indicator, final int length,
+            final Num multiplier,
+            final MovingAverageSupplier movingAverageSupplier, final boolean unbiased) {
         return unaryOperation(BollingerBandsResult::getBandwidth,
                 bollingerBands(indicator, Set.of(BANDWIDTH), length, multiplier, movingAverageSupplier, unbiased));
     }
@@ -106,8 +109,8 @@ public class BollingerBands extends Indicator<BollingerBandsResult> {
     /**
      * @see #bollingerBandsPercentB(Indicator, int, Num, MovingAverageSupplier, boolean)
      */
-    public static Indicator<Num> bbPercentB(Indicator<Num> indicator, int length, Num multiplier,
-            MovingAverageSupplier movingAverageSupplier, boolean unbiased) {
+    public static Indicator<Num> bbPercentB(final Indicator<Num> indicator, final int length, final Num multiplier,
+            final MovingAverageSupplier movingAverageSupplier, final boolean unbiased) {
         return bollingerBandsPercentB(indicator, length, multiplier, movingAverageSupplier, unbiased);
     }
 
@@ -115,8 +118,9 @@ public class BollingerBands extends Indicator<BollingerBandsResult> {
      * Gets {@link BollingerBandsResult#getPercentB} from
      * {@link #bollingerBands(Indicator, Set, int, Num, MovingAverageSupplier, boolean)}.
      */
-    public static Indicator<Num> bollingerBandsPercentB(Indicator<Num> indicator, int length, Num multiplier,
-            MovingAverageSupplier movingAverageSupplier, boolean unbiased) {
+    public static Indicator<Num> bollingerBandsPercentB(final Indicator<Num> indicator, final int length,
+            final Num multiplier,
+            final MovingAverageSupplier movingAverageSupplier, final boolean unbiased) {
         return unaryOperation(BollingerBandsResult::getPercentB,
                 bollingerBands(indicator, Set.of(PERCENT_B), length, multiplier, movingAverageSupplier, unbiased));
     }
@@ -124,9 +128,9 @@ public class BollingerBands extends Indicator<BollingerBandsResult> {
     /**
      * @see #bollingerBands(Indicator, Set, int, Num, MovingAverageSupplier, boolean)
      */
-    public static BollingerBands bb(Indicator<Num> indicator,
-            Set<BollingerBandsResultType> resultTypes, int length, Num multiplier,
-            MovingAverageSupplier movingAverageSupplier, boolean unbiased) {
+    public static BollingerBands bb(final Indicator<Num> indicator,
+            final Set<BollingerBandsResultType> resultTypes, final int length, final Num multiplier,
+            final MovingAverageSupplier movingAverageSupplier, final boolean unbiased) {
         return bollingerBands(indicator, resultTypes, length, multiplier, movingAverageSupplier, unbiased);
     }
 
@@ -141,11 +145,11 @@ public class BollingerBands extends Indicator<BollingerBandsResult> {
      * @param unbiased              <code>true</code> to use <code>n - 1</code> (unbiased) for the divisor in the
      *                              standard deviation calculation, <code>false</code> to use <code>n</code> (biased)
      */
-    public static synchronized BollingerBands bollingerBands(Indicator<Num> indicator,
-            Set<BollingerBandsResultType> resultTypes, int length, Num multiplier,
-            MovingAverageSupplier movingAverageSupplier, boolean unbiased) {
-        final CacheKey cacheKey = new CacheKey(indicator, length, multiplier, movingAverageSupplier, unbiased);
-        BollingerBands bollingerBands = CACHE.getIfPresent(cacheKey);
+    public static synchronized BollingerBands bollingerBands(final Indicator<Num> indicator,
+            final Set<BollingerBandsResultType> resultTypes, final int length, final Num multiplier,
+            final MovingAverageSupplier movingAverageSupplier, final boolean unbiased) {
+        final var cacheKey = new CacheKey(indicator, length, multiplier, movingAverageSupplier, unbiased);
+        var bollingerBands = CACHE.getIfPresent(cacheKey);
         if (bollingerBands == null) {
             bollingerBands = new BollingerBands(indicator, resultTypes, length, multiplier,
                     movingAverageSupplier, unbiased);
@@ -175,8 +179,9 @@ public class BollingerBands extends Indicator<BollingerBandsResult> {
     private final StandardDeviation standardDeviation;
     private final Indicator<Num> averagingIndicator;
 
-    protected BollingerBands(Indicator<Num> indicator, Set<BollingerBandsResultType> resultTypes, int length,
-            Num multiplier, MovingAverageSupplier movingAverageSupplier, boolean unbiased) {
+    protected BollingerBands(final Indicator<Num> indicator, final Set<BollingerBandsResultType> resultTypes,
+            final int length,
+            final Num multiplier, final MovingAverageSupplier movingAverageSupplier, final boolean unbiased) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero!");
         checkArgument(resultTypes != null && !resultTypes.isEmpty(), "`resultTypes` must not be null or empty!");
@@ -188,17 +193,17 @@ public class BollingerBands extends Indicator<BollingerBandsResult> {
     }
 
     @Override
-    protected BollingerBandsResult calculate(long index) {
-        final BollingerBandsResultBuilder result = BollingerBandsResult.builder();
-        final Num middleBand = averagingIndicator.getValue(index);
+    protected BollingerBandsResult calculate(final long index) {
+        final var result = BollingerBandsResult.builder();
+        final var middleBand = averagingIndicator.getValue(index);
         result.middleBand(middleBand);
         if (resultTypes.contains(UPPER_BAND) || resultTypes.contains(LOWER_BAND) ||
                 resultTypes.contains(BANDWIDTH) || resultTypes.contains(PERCENT_B)) {
-            final Num stdDev = standardDeviation.getValue(index);
-            final Num stdDevMultiplied = stdDev.multiply(multiplier);
-            final Num upperBand = middleBand.add(stdDevMultiplied);
+            final var stdDev = standardDeviation.getValue(index);
+            final var stdDevMultiplied = stdDev.multiply(multiplier);
+            final var upperBand = middleBand.add(stdDevMultiplied);
             result.upperBand(upperBand);
-            final Num lowerBand = middleBand.subtract(stdDevMultiplied);
+            final var lowerBand = middleBand.subtract(stdDevMultiplied);
             result.lowerBand(lowerBand);
             if (resultTypes.contains(BANDWIDTH)) {
                 result.bandwidth(upperBand.subtract(lowerBand).divide(middleBand));

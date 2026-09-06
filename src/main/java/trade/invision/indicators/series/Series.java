@@ -104,7 +104,7 @@ public class Series<@ImmutableTypeParameter T> {
         this.maximumLength = maximumLength;
         this.numFactory = numFactory != null ? numFactory : decimalNum64Factory();
         this.epsilon = epsilon != null ? epsilon : this.numFactory.zero();
-        // `ArrayList` has the fastest sequential access time.
+        // `ArrayList` has the fastest sequential access time
         values = initialValues != null ? new ArrayList<>(initialValues) : new ArrayList<>(0);
         if (values.isEmpty()) {
             startIndex = -1;

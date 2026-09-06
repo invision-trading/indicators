@@ -90,7 +90,7 @@ public abstract class Indicator<@ImmutableTypeParameter T> {
         } else {
             T value;
             if (cacheSeries != null) {
-                // Ensure the `cacheSeries` indices follow the `series` indices.
+                // Ensure the `cacheSeries` indices follow the `series` indices
                 for (var count = cacheSeries.getEndIndex(); count < series.getEndIndex(); count++) {
                     cacheSeries.add(null);
                 }

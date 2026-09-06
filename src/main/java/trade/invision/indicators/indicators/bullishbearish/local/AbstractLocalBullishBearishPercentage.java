@@ -39,7 +39,7 @@ abstract class AbstractLocalBullishBearishPercentage extends Indicator<Num> {
 
     @Override
     protected Num calculate(final long index) {
-        // TODO this can be optimized similar to `CumulativeSum`.
+        // TODO this can be optimized similar to `CumulativeSum`
         final var startIndex = max(0, index - length + 1);
         final var observations = index - startIndex + 1;
         var count = 0;

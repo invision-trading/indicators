@@ -66,7 +66,7 @@ public class CumulativeSum extends Indicator<Num> {
     protected Num calculate(final long index) {
         final var currentValue = indicator.getValue(index);
         Num sum;
-        // Use optimized calculation for identical `index` or consecutive `index`.
+        // Use optimized calculation for identical `index` or consecutive `index`
         if (index == previousIndex) {
             sum = previousSum.subtract(previousValue).add(currentValue);
         } else if (index == previousIndex + 1) {

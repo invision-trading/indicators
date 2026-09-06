@@ -36,7 +36,7 @@ abstract class AbstractLocalExtrema extends Indicator<Num> {
 
     @Override
     protected Num calculate(final long index) {
-        // TODO this can be optimized similar to `CumulativeSum`.
+        // TODO this can be optimized similar to `CumulativeSum`
         var extrema = indicator.getValue(index);
         final var endIndex = max(0, index - length + 1);
         for (var indicatorIndex = index - 1; indicatorIndex >= endIndex; indicatorIndex--) {

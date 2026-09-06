@@ -24,7 +24,7 @@ public class GlobalDrawdownDifference extends AbstractDrawupDrawdown {
      * @param indicator the {@link Indicator}
      */
     public static GlobalDrawdownDifference globalDrawdownDifference(final Indicator<Num> indicator) {
-        return CACHE.get(new CacheKey(indicator), key -> new GlobalDrawdownDifference(indicator));
+        return CACHE.get(new CacheKey(indicator), key -> new GlobalDrawdownDifference(key.indicator));
     }
 
     private static final Cache<CacheKey, GlobalDrawdownDifference> CACHE = Caffeine.newBuilder().weakValues().build();

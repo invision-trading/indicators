@@ -35,7 +35,7 @@ public class SimpleMovingAverage extends Indicator<Num> {
      * @param length    the number of values to look back at
      */
     public static SimpleMovingAverage simpleMovingAverage(final Indicator<Num> indicator, final int length) {
-        return CACHE.get(new CacheKey(indicator, length), key -> new SimpleMovingAverage(indicator, length));
+        return CACHE.get(new CacheKey(indicator, length), key -> new SimpleMovingAverage(key.indicator, key.length));
     }
 
     private static final Cache<CacheKey, SimpleMovingAverage> CACHE = Caffeine.newBuilder().weakValues().build();

@@ -34,7 +34,7 @@ public class CumulativeSum extends Indicator<Num> {
      * @param length    the number of values to sum over
      */
     public static CumulativeSum cumulativeSum(final Indicator<Num> indicator, final int length) {
-        return CACHE.get(new CacheKey(indicator, length), key -> new CumulativeSum(indicator, length));
+        return CACHE.get(new CacheKey(indicator, length), key -> new CumulativeSum(key.indicator, key.length));
     }
 
     private static final Cache<CacheKey, CumulativeSum> CACHE = Caffeine.newBuilder().weakValues().build();

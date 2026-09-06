@@ -30,7 +30,7 @@ public class TrueRange extends Indicator<Num> {
      * @param barSeries the {@link BarSeries}
      */
     public static TrueRange trueRange(final BarSeries barSeries) {
-        return CACHE.get(new CacheKey(barSeries), key -> new TrueRange(barSeries));
+        return CACHE.get(new CacheKey(barSeries), key -> new TrueRange(key.barSeries));
     }
 
     private static final Cache<CacheKey, TrueRange> CACHE = Caffeine.newBuilder().weakValues().build();

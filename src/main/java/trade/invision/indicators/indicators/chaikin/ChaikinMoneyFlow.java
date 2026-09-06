@@ -40,7 +40,7 @@ public class ChaikinMoneyFlow extends Indicator<Num> {
      * @param length    the number of values to look back at
      */
     public static ChaikinMoneyFlow chaikinMoneyFlow(final BarSeries barSeries, final int length) {
-        return CACHE.get(new CacheKey(barSeries, length), key -> new ChaikinMoneyFlow(barSeries, length));
+        return CACHE.get(new CacheKey(barSeries, length), key -> new ChaikinMoneyFlow(key.barSeries, key.length));
     }
 
     private static final Cache<CacheKey, ChaikinMoneyFlow> CACHE = Caffeine.newBuilder().weakValues().build();

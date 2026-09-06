@@ -36,7 +36,7 @@ public class DateTimeField extends Indicator<Num> {
      * @param zoneId    the {@link ZoneId} to perform the operation in
      */
     public static DateTimeField dateTimeField(final Indicator<Instant> indicator, final ChronoField field, final ZoneId zoneId) {
-        return CACHE.get(new CacheKey(indicator, field, zoneId), key -> new DateTimeField(indicator, field, zoneId));
+        return CACHE.get(new CacheKey(indicator, field, zoneId), key -> new DateTimeField(key.indicator, key.field, key.zoneId));
     }
 
     private static final Cache<CacheKey, DateTimeField> CACHE = Caffeine.newBuilder().weakValues().build();

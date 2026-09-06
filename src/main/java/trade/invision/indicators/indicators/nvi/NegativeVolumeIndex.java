@@ -30,7 +30,7 @@ public class NegativeVolumeIndex extends AbstractPositiveNegativeVolumeIndex {
      * @param barSeries the {@link BarSeries}
      */
     public static NegativeVolumeIndex negativeVolumeIndex(final BarSeries barSeries) {
-        return CACHE.get(new CacheKey(barSeries), key -> new NegativeVolumeIndex(barSeries));
+        return CACHE.get(new CacheKey(barSeries), key -> new NegativeVolumeIndex(key.barSeries));
     }
 
     private static final Cache<CacheKey, NegativeVolumeIndex> CACHE = Caffeine.newBuilder().weakValues().build();

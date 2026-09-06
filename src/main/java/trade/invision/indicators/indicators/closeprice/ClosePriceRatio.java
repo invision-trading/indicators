@@ -32,7 +32,7 @@ public class ClosePriceRatio extends PreviousRatio {
      * @param n         the previous <i>n</i>-th value to look back at
      */
     public static ClosePriceRatio closePriceRatio(final BarSeries barSeries, final int n) {
-        return CACHE.get(new CacheKey(barSeries, n), key -> new ClosePriceRatio(barSeries, n));
+        return CACHE.get(new CacheKey(barSeries, n), key -> new ClosePriceRatio(key.barSeries, key.n));
     }
 
     private static final Cache<CacheKey, ClosePriceRatio> CACHE = Caffeine.newBuilder().weakValues().build();

@@ -23,7 +23,7 @@ public class OffsetBy extends Indicator<Instant> {
      * @param offset    the {@link Duration} offset
      */
     public static OffsetBy offsetBy(final Indicator<Instant> indicator, final Duration offset) {
-        return CACHE.get(new CacheKey(indicator, offset), key -> new OffsetBy(indicator, offset));
+        return CACHE.get(new CacheKey(indicator, offset), key -> new OffsetBy(key.indicator, key.offset));
     }
 
     private static final Cache<CacheKey, OffsetBy> CACHE = Caffeine.newBuilder().weakValues().build();

@@ -23,7 +23,7 @@ public class LocalMinimum extends AbstractLocalExtrema {
      * @param length    the number of values to look back at
      */
     public static LocalMinimum localMinimum(final Indicator<Num> indicator, final int length) {
-        return CACHE.get(new CacheKey(indicator, length), key -> new LocalMinimum(indicator, length));
+        return CACHE.get(new CacheKey(indicator, length), key -> new LocalMinimum(key.indicator, key.length));
     }
 
     private static final Cache<CacheKey, LocalMinimum> CACHE = Caffeine.newBuilder().weakValues().build();

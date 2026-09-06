@@ -30,7 +30,7 @@ public class PreviousRatio extends Indicator<Num> {
      * @param n         the previous <i>n</i>-th value to look back at
      */
     public static PreviousRatio previousRatio(final Indicator<Num> indicator, final int n) {
-        return CACHE.get(new CacheKey(indicator, n), key -> new PreviousRatio(indicator, n));
+        return CACHE.get(new CacheKey(indicator, n), key -> new PreviousRatio(key.indicator, key.n));
     }
 
     private static final Cache<CacheKey, PreviousRatio> CACHE = Caffeine.newBuilder().weakValues().build();

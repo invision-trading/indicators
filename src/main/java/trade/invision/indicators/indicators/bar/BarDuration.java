@@ -29,7 +29,7 @@ public class BarDuration extends Indicator<Num> {
      * @param unit      the {@link ChronoUnit}
      */
     public static BarDuration barDuration(final BarSeries barSeries, final ChronoUnit unit) {
-        return CACHE.get(new CacheKey(barSeries, unit), key -> new BarDuration(barSeries, unit));
+        return CACHE.get(new CacheKey(barSeries, unit), key -> new BarDuration(key.barSeries, key.unit));
     }
 
     private static final Cache<CacheKey, BarDuration> CACHE = Caffeine.newBuilder().weakValues().build();

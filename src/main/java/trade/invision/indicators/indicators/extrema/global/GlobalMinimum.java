@@ -22,7 +22,7 @@ public class GlobalMinimum extends AbstractGlobalExtrema {
      * @param indicator the {@link Indicator}
      */
     public static GlobalMinimum globalMinimum(final Indicator<Num> indicator) {
-        return CACHE.get(new CacheKey(indicator), key -> new GlobalMinimum(indicator));
+        return CACHE.get(new CacheKey(indicator), key -> new GlobalMinimum(key.indicator));
     }
 
     private static final Cache<CacheKey, GlobalMinimum> CACHE = Caffeine.newBuilder().weakValues().build();

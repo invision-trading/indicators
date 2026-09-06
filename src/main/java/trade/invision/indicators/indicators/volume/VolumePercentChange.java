@@ -34,7 +34,7 @@ public class VolumePercentChange extends PreviousPercentChange {
      * @param n         the previous <i>n</i>-th value to look back at
      */
     public static VolumePercentChange volumePricePercentChange(final BarSeries barSeries, final int n) {
-        return CACHE.get(new CacheKey(barSeries, n), key -> new VolumePercentChange(barSeries, n));
+        return CACHE.get(new CacheKey(barSeries, n), key -> new VolumePercentChange(key.barSeries, key.n));
     }
 
     private static final Cache<CacheKey, VolumePercentChange> CACHE = Caffeine.newBuilder().weakValues().build();

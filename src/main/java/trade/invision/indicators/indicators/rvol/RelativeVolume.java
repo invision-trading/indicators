@@ -41,7 +41,7 @@ public class RelativeVolume extends Indicator<Num> {
     public static RelativeVolume relativeVolume(final BarSeries barSeries, final int length,
             final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(barSeries, length, movingAverageSupplier),
-                key -> new RelativeVolume(barSeries, length, movingAverageSupplier));
+                key -> new RelativeVolume(key.barSeries, key.length, key.movingAverageSupplier));
     }
 
     private static final Cache<CacheKey, RelativeVolume> CACHE = Caffeine.newBuilder().weakValues().build();

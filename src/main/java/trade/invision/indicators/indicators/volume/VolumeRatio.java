@@ -32,7 +32,7 @@ public class VolumeRatio extends PreviousRatio {
      * @param n         the previous <i>n</i>-th value to look back at
      */
     public static VolumeRatio volumePriceRatio(final BarSeries barSeries, final int n) {
-        return CACHE.get(new CacheKey(barSeries, n), key -> new VolumeRatio(barSeries, n));
+        return CACHE.get(new CacheKey(barSeries, n), key -> new VolumeRatio(key.barSeries, key.n));
     }
 
     private static final Cache<CacheKey, VolumeRatio> CACHE = Caffeine.newBuilder().weakValues().build();

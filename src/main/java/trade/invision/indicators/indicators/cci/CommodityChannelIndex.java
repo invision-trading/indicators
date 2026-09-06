@@ -39,7 +39,7 @@ public class CommodityChannelIndex extends Indicator<Num> {
     public static CommodityChannelIndex commodityChannelIndex(final Indicator<Num> indicator, final int length,
             final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(indicator, length, movingAverageSupplier),
-                key -> new CommodityChannelIndex(indicator, length, movingAverageSupplier));
+                key -> new CommodityChannelIndex(key.indicator, key.length, key.movingAverageSupplier));
     }
 
     private static final Cache<CacheKey, CommodityChannelIndex> CACHE = Caffeine.newBuilder().weakValues().build();

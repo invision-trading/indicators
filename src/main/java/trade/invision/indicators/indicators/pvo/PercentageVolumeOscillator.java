@@ -44,7 +44,7 @@ public class PercentageVolumeOscillator extends PercentagePriceOscillator {
     public static PercentageVolumeOscillator percentageVolumeOscillator(final BarSeries barSeries,
             final int shortLength, final int longLength, final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(barSeries, shortLength, longLength, movingAverageSupplier),
-                key -> new PercentageVolumeOscillator(barSeries, shortLength, longLength, movingAverageSupplier));
+                key -> new PercentageVolumeOscillator(key.barSeries, key.shortLength, key.longLength, key.movingAverageSupplier));
     }
 
     private static final Cache<CacheKey, PercentageVolumeOscillator> CACHE = Caffeine.newBuilder().weakValues().build();

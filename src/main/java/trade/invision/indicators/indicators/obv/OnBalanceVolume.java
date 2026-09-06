@@ -35,7 +35,7 @@ public class OnBalanceVolume extends RecursiveIndicator<Num> {
      * @param barSeries the {@link BarSeries}
      */
     public static OnBalanceVolume onBalanceVolume(final BarSeries barSeries) {
-        return CACHE.get(new CacheKey(barSeries), key -> new OnBalanceVolume(barSeries));
+        return CACHE.get(new CacheKey(barSeries), key -> new OnBalanceVolume(key.barSeries));
     }
 
     private static final Cache<CacheKey, OnBalanceVolume> CACHE = Caffeine.newBuilder().weakValues().build();

@@ -38,7 +38,7 @@ public class StandardScore extends Indicator<Num> {
      */
     public static StandardScore standardScore(final Indicator<Num> indicator, final int length, final boolean unbiased) {
         return CACHE.get(new CacheKey(indicator, length, unbiased),
-                key -> new StandardScore(indicator, length, unbiased));
+                key -> new StandardScore(key.indicator, key.length, key.unbiased));
     }
 
     private static final Cache<CacheKey, StandardScore> CACHE = Caffeine.newBuilder().weakValues().build();

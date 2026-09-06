@@ -31,7 +31,7 @@ public class Hlc3 extends Indicator<Num> {
      * @param barSeries the {@link BarSeries}
      */
     public static Hlc3 hlc3(final BarSeries barSeries) {
-        return CACHE.get(new CacheKey(barSeries), key -> new Hlc3(barSeries));
+        return CACHE.get(new CacheKey(barSeries), key -> new Hlc3(key.barSeries));
     }
 
     private static final Cache<CacheKey, Hlc3> CACHE = Caffeine.newBuilder().weakValues().build();

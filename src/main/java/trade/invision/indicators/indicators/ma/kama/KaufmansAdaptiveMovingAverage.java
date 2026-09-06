@@ -59,7 +59,7 @@ public class KaufmansAdaptiveMovingAverage extends RecursiveIndicator<Num> {
     public static KaufmansAdaptiveMovingAverage kaufmansAdaptiveMovingAverage(final Indicator<Num> indicator,
             final int efficiencyRatioLength, final int fastLength, final int slowLength) {
         return CACHE.get(new CacheKey(indicator, efficiencyRatioLength, fastLength, slowLength),
-                key -> new KaufmansAdaptiveMovingAverage(indicator, efficiencyRatioLength, fastLength, slowLength));
+                key -> new KaufmansAdaptiveMovingAverage(key.indicator, key.efficiencyRatioLength, key.fastLength, key.slowLength));
     }
 
     private static final Cache<CacheKey, KaufmansAdaptiveMovingAverage> CACHE =

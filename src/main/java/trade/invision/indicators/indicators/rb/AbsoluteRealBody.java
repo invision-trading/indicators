@@ -31,7 +31,7 @@ public class AbsoluteRealBody extends RealBody {
      * @param barSeries the {@link BarSeries}
      */
     public static AbsoluteRealBody absoluteRealBody(final BarSeries barSeries) {
-        return CACHE.get(new CacheKey(barSeries), key -> new AbsoluteRealBody(barSeries));
+        return CACHE.get(new CacheKey(barSeries), key -> new AbsoluteRealBody(key.barSeries));
     }
 
     private static final Cache<CacheKey, AbsoluteRealBody> CACHE = Caffeine.newBuilder().weakValues().build();

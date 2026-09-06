@@ -41,7 +41,7 @@ public class AwesomeOscillator extends MovingAverageConvergenceDivergence {
     public static AwesomeOscillator awesomeOscillator(final BarSeries barSeries, final int shortLength, final int longLength,
             final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(barSeries, shortLength, longLength, movingAverageSupplier),
-                key -> new AwesomeOscillator(barSeries, shortLength, longLength, movingAverageSupplier));
+                key -> new AwesomeOscillator(key.barSeries, key.shortLength, key.longLength, key.movingAverageSupplier));
     }
 
     private static final Cache<CacheKey, AwesomeOscillator> CACHE = Caffeine.newBuilder().weakValues().build();

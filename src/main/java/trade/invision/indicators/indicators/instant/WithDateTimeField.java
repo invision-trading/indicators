@@ -40,7 +40,7 @@ public class WithDateTimeField extends Indicator<Instant> {
     public static WithDateTimeField withDateTimeField(final Indicator<Instant> base, final Indicator<Instant> reference,
             final ChronoField field, final ZoneId zoneId) {
         return CACHE.get(new CacheKey(base, reference, field, zoneId),
-                key -> new WithDateTimeField(base, reference, field, zoneId));
+                key -> new WithDateTimeField(key.base, key.reference, key.field, key.zoneId));
     }
 
     private static final Cache<CacheKey, WithDateTimeField> CACHE = Caffeine.newBuilder().weakValues().build();

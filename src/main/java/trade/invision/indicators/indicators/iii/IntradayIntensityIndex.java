@@ -31,7 +31,7 @@ public class IntradayIntensityIndex extends Indicator<Num> {
      * @param barSeries the {@link BarSeries}
      */
     public static IntradayIntensityIndex intradayIntensityIndex(final BarSeries barSeries) {
-        return CACHE.get(new CacheKey(barSeries), key -> new IntradayIntensityIndex(barSeries));
+        return CACHE.get(new CacheKey(barSeries), key -> new IntradayIntensityIndex(key.barSeries));
     }
 
     private static final Cache<CacheKey, IntradayIntensityIndex> CACHE = Caffeine.newBuilder().weakValues().build();

@@ -39,7 +39,7 @@ public class Covariance extends Indicator<Num> {
      */
     public static Covariance covariance(final Indicator<Num> first, final Indicator<Num> second, final int length, final boolean unbiased) {
         return CACHE.get(new CacheKey(first, second, length, unbiased),
-                key -> new Covariance(first, second, length, unbiased));
+                key -> new Covariance(key.first, key.second, key.length, key.unbiased));
     }
 
     private static final Cache<CacheKey, Covariance> CACHE = Caffeine.newBuilder().weakValues().build();

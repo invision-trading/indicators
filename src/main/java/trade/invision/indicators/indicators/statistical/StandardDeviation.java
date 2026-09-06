@@ -36,7 +36,7 @@ public class StandardDeviation extends Indicator<Num> {
      */
     public static StandardDeviation standardDeviation(final Indicator<Num> indicator, final int length, final boolean unbiased) {
         return CACHE.get(new CacheKey(indicator, length, unbiased),
-                key -> new StandardDeviation(indicator, length, unbiased));
+                key -> new StandardDeviation(key.indicator, key.length, key.unbiased));
     }
 
     private static final Cache<CacheKey, StandardDeviation> CACHE = Caffeine.newBuilder().weakValues().build();

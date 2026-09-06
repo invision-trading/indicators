@@ -21,7 +21,7 @@ public class GlobalFallingPercentage extends AbstractGlobalRisingFallingPercenta
      * @param indicator the {@link Indicator}
      */
     public static GlobalFallingPercentage globalFallingPercentage(final Indicator<Num> indicator) {
-        return CACHE.get(new CacheKey(indicator), key -> new GlobalFallingPercentage(indicator));
+        return CACHE.get(new CacheKey(indicator), key -> new GlobalFallingPercentage(key.indicator));
     }
 
     private static final Cache<CacheKey, GlobalFallingPercentage> CACHE = Caffeine.newBuilder().weakValues().build();

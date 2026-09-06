@@ -35,7 +35,7 @@ public class MoneyFlow extends Indicator<Num> {
      * @param barSeries the {@link BarSeries}
      */
     public static MoneyFlow moneyFlow(final BarSeries barSeries) {
-        return CACHE.get(new CacheKey(barSeries), key -> new MoneyFlow(barSeries));
+        return CACHE.get(new CacheKey(barSeries), key -> new MoneyFlow(key.barSeries));
     }
 
     private static final Cache<CacheKey, MoneyFlow> CACHE = Caffeine.newBuilder().weakValues().build();

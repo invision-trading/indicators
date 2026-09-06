@@ -22,7 +22,7 @@ public class GetStartIndex extends CachingIndicator<Num> { // Cache so same `ind
      * @param series the {@link #getSeries()}
      */
     public static GetStartIndex getStartIndex(final Series<?> series) {
-        return CACHE.get(new CacheKey(series), key -> new GetStartIndex(series));
+        return CACHE.get(new CacheKey(series), key -> new GetStartIndex(key.series));
     }
 
     private static final Cache<CacheKey, GetStartIndex> CACHE = Caffeine.newBuilder().weakValues().build();

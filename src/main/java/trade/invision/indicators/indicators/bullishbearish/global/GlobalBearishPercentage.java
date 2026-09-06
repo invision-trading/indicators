@@ -25,7 +25,7 @@ public class GlobalBearishPercentage extends AbstractGlobalBullishBearishPercent
      * @param barSeries the {@link BarSeries}
      */
     public static GlobalBearishPercentage globalBearishPercentage(final BarSeries barSeries) {
-        return CACHE.get(new CacheKey(barSeries), key -> new GlobalBearishPercentage(barSeries));
+        return CACHE.get(new CacheKey(barSeries), key -> new GlobalBearishPercentage(key.barSeries));
     }
 
     private static final Cache<CacheKey, GlobalBearishPercentage> CACHE = Caffeine.newBuilder().weakValues().build();

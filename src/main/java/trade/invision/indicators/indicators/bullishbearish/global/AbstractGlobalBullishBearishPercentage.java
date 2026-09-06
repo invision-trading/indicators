@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.bullishbearish.global;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.RecursiveIndicator;
 import trade.invision.indicators.series.bar.Bar;
@@ -12,6 +13,7 @@ import java.util.function.Predicate;
  * {@link AbstractGlobalBullishBearishPercentage} is an abstract {@link Num} {@link Indicator} for global
  * bullish/bearish percentage {@link Indicator}s.
  */
+@NullMarked
 abstract class AbstractGlobalBullishBearishPercentage extends RecursiveIndicator<Num> {
 
     private final BarSeries barSeries;

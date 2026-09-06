@@ -37,7 +37,7 @@ public class StandardError extends Indicator<Num> {
      */
     public static StandardError standardError(final Indicator<Num> indicator, final int length, final boolean unbiased) {
         return CACHE.get(new CacheKey(indicator, length, unbiased),
-                key -> new StandardError(indicator, length, unbiased));
+                key -> new StandardError(key.indicator, key.length, key.unbiased));
     }
 
     private static final Cache<CacheKey, StandardError> CACHE = Caffeine.newBuilder().weakValues().build();

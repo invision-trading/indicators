@@ -51,7 +51,7 @@ public class TripleExponentialMovingAverage extends Indicator<Num> {
     public static TripleExponentialMovingAverage tripleExponentialMovingAverage(final Indicator<Num> indicator, final int length,
             final Num smoothing) {
         return CACHE.get(new CacheKey(indicator, length, smoothing),
-                key -> new TripleExponentialMovingAverage(indicator, length, smoothing));
+                key -> new TripleExponentialMovingAverage(key.indicator, key.length, key.smoothing));
     }
 
     private static final Cache<CacheKey, TripleExponentialMovingAverage> CACHE =

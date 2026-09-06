@@ -39,7 +39,7 @@ public class CorrelationCoefficient extends Indicator<Num> {
     public static CorrelationCoefficient correlationCoefficient(final Indicator<Num> first, final Indicator<Num> second,
             final int length, final boolean unbiased) {
         return CACHE.get(new CacheKey(first, second, length, unbiased),
-                key -> new CorrelationCoefficient(first, second, length, unbiased));
+                key -> new CorrelationCoefficient(key.first, key.second, key.length, key.unbiased));
     }
 
     private static final Cache<CacheKey, CorrelationCoefficient> CACHE = Caffeine.newBuilder().weakValues().build();

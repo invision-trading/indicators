@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.bullishbearish.local;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.series.bar.Bar;
 import trade.invision.indicators.series.bar.BarSeries;
@@ -14,6 +15,7 @@ import static java.lang.Math.max;
  * {@link AbstractLocalBullishBearishPercentage} is an abstract {@link Num} {@link Indicator} for local bullish/bearish
  * percentage {@link Indicator}s.
  */
+@NullMarked
 abstract class AbstractLocalBullishBearishPercentage extends Indicator<Num> {
 
     private final BarSeries barSeries;

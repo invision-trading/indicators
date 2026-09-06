@@ -44,8 +44,7 @@ public class ComplexConvergenceDivergence extends Indicator<Boolean> {
             final ConvergenceDivergenceType type, final int length, final Num correlationThreshold, final Num slopeThreshold,
             final boolean unbiased) {
         return CACHE.get(new CacheKey(first, second, type, length, correlationThreshold, slopeThreshold, unbiased),
-                key -> new ComplexConvergenceDivergence(first, second,
-                        type, length, correlationThreshold, slopeThreshold, unbiased));
+                key -> new ComplexConvergenceDivergence(key.first, key.second, key.type, key.length, key.correlationThreshold, slopeThreshold, unbiased));
     }
 
     private static final Cache<CacheKey, ComplexConvergenceDivergence> CACHE =

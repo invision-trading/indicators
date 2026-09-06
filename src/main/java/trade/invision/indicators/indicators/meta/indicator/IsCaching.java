@@ -20,7 +20,7 @@ public class IsCaching extends CachingIndicator<Boolean> { // Cache so same `ind
      * @param indicator the {@link Indicator}
      */
     public static IsCaching isCaching(final Indicator<?> indicator) {
-        return CACHE.get(new CacheKey(indicator), key -> new IsCaching(indicator));
+        return CACHE.get(new CacheKey(indicator), key -> new IsCaching(key.indicator));
     }
 
     private static final Cache<CacheKey, IsCaching> CACHE = Caffeine.newBuilder().weakValues().build();

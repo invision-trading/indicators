@@ -37,7 +37,7 @@ public class PredictiveLeastSquaresMovingAverage extends Indicator<Num> {
     public static PredictiveLeastSquaresMovingAverage predictiveLeastSquaresMovingAverage(final Indicator<Num> indicator,
             final int length) {
         return CACHE.get(new CacheKey(indicator, length),
-                key -> new PredictiveLeastSquaresMovingAverage(indicator, length));
+                key -> new PredictiveLeastSquaresMovingAverage(key.indicator, key.length));
     }
 
     private static final Cache<CacheKey, PredictiveLeastSquaresMovingAverage>

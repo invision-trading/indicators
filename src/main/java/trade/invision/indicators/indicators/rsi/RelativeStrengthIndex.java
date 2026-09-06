@@ -39,7 +39,7 @@ public class RelativeStrengthIndex extends Indicator<Num> {
     public static RelativeStrengthIndex relativeStrengthIndex(final Indicator<Num> indicator, final int length,
             final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(indicator, length, movingAverageSupplier),
-                key -> new RelativeStrengthIndex(indicator, length, movingAverageSupplier));
+                key -> new RelativeStrengthIndex(key.indicator, key.length, key.movingAverageSupplier));
     }
 
     private static final Cache<CacheKey, RelativeStrengthIndex> CACHE = Caffeine.newBuilder().weakValues().build();

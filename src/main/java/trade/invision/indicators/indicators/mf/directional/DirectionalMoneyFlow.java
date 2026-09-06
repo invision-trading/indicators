@@ -65,7 +65,7 @@ public class DirectionalMoneyFlow extends Indicator<DirectionalMoneyFlowResult> 
      * @param barSeries the {@link BarSeries}
      */
     public static DirectionalMoneyFlow directionalMoneyFlow(final BarSeries barSeries) {
-        return CACHE.get(new CacheKey(barSeries), key -> new DirectionalMoneyFlow(barSeries));
+        return CACHE.get(new CacheKey(barSeries), key -> new DirectionalMoneyFlow(key.barSeries));
     }
 
     private static final Cache<CacheKey, DirectionalMoneyFlow> CACHE = Caffeine.newBuilder().weakValues().build();

@@ -30,7 +30,7 @@ public class RealBody extends Indicator<Num> {
      * @param barSeries the {@link BarSeries}
      */
     public static RealBody realBody(final BarSeries barSeries) {
-        return CACHE.get(new CacheKey(barSeries), key -> new RealBody(barSeries));
+        return CACHE.get(new CacheKey(barSeries), key -> new RealBody(key.barSeries));
     }
 
     private static final Cache<CacheKey, RealBody> CACHE = Caffeine.newBuilder().weakValues().build();

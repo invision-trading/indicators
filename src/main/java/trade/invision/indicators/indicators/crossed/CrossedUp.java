@@ -23,7 +23,7 @@ public class CrossedUp extends Indicator<Boolean> {
      * @param second the second {@link Indicator}
      */
     public static CrossedUp crossedUp(final Indicator<Num> first, final Indicator<Num> second) {
-        return CACHE.get(new CacheKey(first, second), key -> new CrossedUp(first, second));
+        return CACHE.get(new CacheKey(first, second), key -> new CrossedUp(key.first, key.second));
     }
 
     private static final Cache<CacheKey, CrossedUp> CACHE = Caffeine.newBuilder().weakValues().build();

@@ -31,7 +31,7 @@ public class Ohlc4 extends Indicator<Num> {
      * @param barSeries the {@link BarSeries}
      */
     public static Ohlc4 ohlc4(final BarSeries barSeries) {
-        return CACHE.get(new CacheKey(barSeries), key -> new Ohlc4(barSeries));
+        return CACHE.get(new CacheKey(barSeries), key -> new Ohlc4(key.barSeries));
     }
 
     private static final Cache<CacheKey, Ohlc4> CACHE = Caffeine.newBuilder().weakValues().build();

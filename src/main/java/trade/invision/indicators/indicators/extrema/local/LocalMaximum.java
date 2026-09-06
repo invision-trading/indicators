@@ -23,7 +23,7 @@ public class LocalMaximum extends AbstractLocalExtrema {
      * @param length    the number of values to look back at
      */
     public static LocalMaximum localMaximum(final Indicator<Num> indicator, final int length) {
-        return CACHE.get(new CacheKey(indicator, length), key -> new LocalMaximum(indicator, length));
+        return CACHE.get(new CacheKey(indicator, length), key -> new LocalMaximum(key.indicator, key.length));
     }
 
     private static final Cache<CacheKey, LocalMaximum> CACHE = Caffeine.newBuilder().weakValues().build();

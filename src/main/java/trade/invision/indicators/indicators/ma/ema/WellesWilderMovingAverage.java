@@ -32,7 +32,7 @@ public class WellesWilderMovingAverage extends AbstractExponentialMovingAverage 
      * @param length    the number of values to look back at
      */
     public static WellesWilderMovingAverage wellesWilderMovingAverage(final Indicator<Num> indicator, final int length) {
-        return CACHE.get(new CacheKey(indicator, length), key -> new WellesWilderMovingAverage(indicator, length));
+        return CACHE.get(new CacheKey(indicator, length), key -> new WellesWilderMovingAverage(key.indicator, key.length));
     }
 
     private static final Cache<CacheKey, WellesWilderMovingAverage> CACHE = Caffeine.newBuilder().weakValues().build();

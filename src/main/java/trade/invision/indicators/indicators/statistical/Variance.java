@@ -37,7 +37,7 @@ public class Variance extends Indicator<Num> {
      *                  calculation, <code>false</code> to use <code>n</code> (biased)
      */
     public static Variance variance(final Indicator<Num> indicator, final int length, final boolean unbiased) {
-        return CACHE.get(new CacheKey(indicator, length, unbiased), key -> new Variance(indicator, length, unbiased));
+        return CACHE.get(new CacheKey(indicator, length, unbiased), key -> new Variance(key.indicator, key.length, key.unbiased));
     }
 
     private static final Cache<CacheKey, Variance> CACHE = Caffeine.newBuilder().weakValues().build();

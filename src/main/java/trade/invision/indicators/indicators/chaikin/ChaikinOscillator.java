@@ -43,7 +43,7 @@ public class ChaikinOscillator extends Indicator<Num> {
     public static ChaikinOscillator chaikinOscillator(final BarSeries barSeries, final int shortEmaLength, final int longEmaLength,
             final Num smoothing) {
         return CACHE.get(new CacheKey(barSeries, shortEmaLength, longEmaLength, smoothing),
-                key -> new ChaikinOscillator(barSeries, shortEmaLength, longEmaLength, smoothing));
+                key -> new ChaikinOscillator(key.barSeries, key.shortEmaLength, key.longEmaLength, key.smoothing));
     }
 
     private static final Cache<CacheKey, ChaikinOscillator> CACHE = Caffeine.newBuilder().weakValues().build();

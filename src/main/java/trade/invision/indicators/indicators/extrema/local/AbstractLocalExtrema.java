@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.extrema.local;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.num.Num;
 
@@ -11,6 +12,7 @@ import static java.lang.Math.max;
 /**
  * {@link AbstractLocalExtrema} is an abstract {@link Num} {@link Indicator} for the local extrema {@link Indicator}s.
  */
+@NullMarked
 abstract class AbstractLocalExtrema extends Indicator<Num> {
 
     private final Indicator<Num> indicator;

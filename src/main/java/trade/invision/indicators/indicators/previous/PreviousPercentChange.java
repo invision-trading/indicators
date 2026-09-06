@@ -29,7 +29,7 @@ public class PreviousPercentChange extends PreviousRatio {
      * @param n         the previous <i>n</i>-th value to look back at
      */
     public static PreviousPercentChange previousPercentChange(final Indicator<Num> indicator, final int n) {
-        return CACHE.get(new CacheKey(indicator, n), key -> new PreviousPercentChange(indicator, n));
+        return CACHE.get(new CacheKey(indicator, n), key -> new PreviousPercentChange(key.indicator, key.n));
     }
 
     private static final Cache<CacheKey, PreviousPercentChange> CACHE = Caffeine.newBuilder().weakValues().build();

@@ -38,7 +38,7 @@ public class ZeroLagExponentialMovingAverage extends RecursiveIndicator<Num> {
     public static ZeroLagExponentialMovingAverage zeroLagExponentialMovingAverage(final Indicator<Num> indicator,
             final int length) {
         return CACHE.get(new CacheKey(indicator, length),
-                key -> new ZeroLagExponentialMovingAverage(indicator, length));
+                key -> new ZeroLagExponentialMovingAverage(key.indicator, key.length));
     }
 
     private static final Cache<CacheKey, ZeroLagExponentialMovingAverage> CACHE =

@@ -24,7 +24,7 @@ public class CurrentRealTime extends CachingIndicator<Instant> { // Cache so sam
      * @param series the {@link #getSeries()}
      */
     public static CurrentRealTime currentRealTime(final Series<?> series) {
-        return CACHE.get(new CacheKey(series), key -> new CurrentRealTime(series));
+        return CACHE.get(new CacheKey(series), key -> new CurrentRealTime(key.series));
     }
 
     private static final Cache<CacheKey, CurrentRealTime> CACHE = Caffeine.newBuilder().weakValues().build();

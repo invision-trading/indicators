@@ -33,7 +33,7 @@ public class UlcerIndex extends Indicator<Num> {
      * @param length    the number of values to look back at
      */
     public static UlcerIndex ulcerIndex(final Indicator<Num> indicator, final int length) {
-        return CACHE.get(new CacheKey(indicator, length), key -> new UlcerIndex(indicator, length));
+        return CACHE.get(new CacheKey(indicator, length), key -> new UlcerIndex(key.indicator, key.length));
     }
 
     private static final Cache<CacheKey, UlcerIndex> CACHE = Caffeine.newBuilder().weakValues().build();

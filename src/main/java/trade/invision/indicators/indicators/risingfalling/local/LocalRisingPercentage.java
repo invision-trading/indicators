@@ -23,7 +23,7 @@ public class LocalRisingPercentage extends AbstractLocalRisingFallingPercentage 
      * @param length    the number of values to look back at
      */
     public static LocalRisingPercentage localRisingPercentage(final Indicator<Num> indicator, final int length) {
-        return CACHE.get(new CacheKey(indicator, length), key -> new LocalRisingPercentage(indicator, length));
+        return CACHE.get(new CacheKey(indicator, length), key -> new LocalRisingPercentage(key.indicator, key.length));
     }
 
     private static final Cache<CacheKey, LocalRisingPercentage> CACHE = Caffeine.newBuilder().weakValues().build();

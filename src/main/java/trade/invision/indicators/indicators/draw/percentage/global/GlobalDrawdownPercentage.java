@@ -31,7 +31,7 @@ public class GlobalDrawdownPercentage extends AbstractDrawupDrawdown {
      * @param indicator the {@link Indicator}
      */
     public static GlobalDrawdownPercentage globalDrawdownPercentage(final Indicator<Num> indicator) {
-        return CACHE.get(new CacheKey(indicator), key -> new GlobalDrawdownPercentage(indicator));
+        return CACHE.get(new CacheKey(indicator), key -> new GlobalDrawdownPercentage(key.indicator));
     }
 
     private static final Cache<CacheKey, GlobalDrawdownPercentage> CACHE = Caffeine.newBuilder().weakValues().build();

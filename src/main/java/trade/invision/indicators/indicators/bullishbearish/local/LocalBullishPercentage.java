@@ -26,7 +26,7 @@ public class LocalBullishPercentage extends AbstractLocalBullishBearishPercentag
      * @param length    the number of values to look back at
      */
     public static LocalBullishPercentage localBullishPercentage(final BarSeries barSeries, final int length) {
-        return CACHE.get(new CacheKey(barSeries, length), key -> new LocalBullishPercentage(barSeries, length));
+        return CACHE.get(new CacheKey(barSeries, length), key -> new LocalBullishPercentage(key.barSeries, key.length));
     }
 
     private static final Cache<CacheKey, LocalBullishPercentage> CACHE = Caffeine.newBuilder().weakValues().build();

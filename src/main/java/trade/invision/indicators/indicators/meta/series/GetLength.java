@@ -22,7 +22,7 @@ public class GetLength extends CachingIndicator<Num> { // Cache so same `index` 
      * @param series the {@link #getSeries()}
      */
     public static GetLength getLength(final Series<?> series) {
-        return CACHE.get(new CacheKey(series), key -> new GetLength(series));
+        return CACHE.get(new CacheKey(series), key -> new GetLength(key.series));
     }
 
     private static final Cache<CacheKey, GetLength> CACHE = Caffeine.newBuilder().weakValues().build();

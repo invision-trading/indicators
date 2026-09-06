@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.risingfalling.global;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.RecursiveIndicator;
 import trade.invision.num.Num;
@@ -10,6 +11,7 @@ import java.util.function.BiPredicate;
  * {@link AbstractGlobalRisingFallingPercentage} is an abstract {@link Num} {@link Indicator} for global rising/falling
  * percentage {@link Indicator}s.
  */
+@NullMarked
 abstract class AbstractGlobalRisingFallingPercentage extends RecursiveIndicator<Num> {
 
     private final Indicator<Num> indicator;

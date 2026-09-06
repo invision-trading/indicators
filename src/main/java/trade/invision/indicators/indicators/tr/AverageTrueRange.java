@@ -39,7 +39,7 @@ public class AverageTrueRange extends Indicator<Num> {
     public static AverageTrueRange averageTrueRange(final BarSeries barSeries, final int length,
             final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(barSeries, length, movingAverageSupplier),
-                key -> new AverageTrueRange(barSeries, length, movingAverageSupplier));
+                key -> new AverageTrueRange(key.barSeries, key.length, key.movingAverageSupplier));
     }
 
     private static final Cache<CacheKey, AverageTrueRange> CACHE = Caffeine.newBuilder().weakValues().build();

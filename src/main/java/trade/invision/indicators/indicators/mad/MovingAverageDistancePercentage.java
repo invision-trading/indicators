@@ -39,7 +39,7 @@ public class MovingAverageDistancePercentage extends Indicator<Num> {
     public static MovingAverageDistancePercentage movingAverageDistancePercentage(final Indicator<Num> indicator, final int length,
             final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(indicator, length, movingAverageSupplier),
-                key -> new MovingAverageDistancePercentage(indicator, length, movingAverageSupplier));
+                key -> new MovingAverageDistancePercentage(key.indicator, key.length, key.movingAverageSupplier));
     }
 
     private static final Cache<CacheKey, MovingAverageDistancePercentage> CACHE =

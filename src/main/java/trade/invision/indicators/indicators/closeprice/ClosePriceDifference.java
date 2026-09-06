@@ -33,7 +33,7 @@ public class ClosePriceDifference extends PreviousDifference {
      * @param n         the previous <i>n</i>-th value to look back at
      */
     public static ClosePriceDifference closePriceDifference(final BarSeries barSeries, final int n) {
-        return CACHE.get(new CacheKey(barSeries, n), key -> new ClosePriceDifference(barSeries, n));
+        return CACHE.get(new CacheKey(barSeries, n), key -> new ClosePriceDifference(key.barSeries, key.n));
     }
 
     private static final Cache<CacheKey, ClosePriceDifference> CACHE = Caffeine.newBuilder().weakValues().build();

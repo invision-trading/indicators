@@ -36,7 +36,7 @@ public class GrowthRate extends Indicator<Num> {
      * @param length    the number of values to look back at
      */
     public static GrowthRate growthRate(final Indicator<Num> indicator, final int length) {
-        return CACHE.get(new CacheKey(indicator, length), key -> new GrowthRate(indicator, length));
+        return CACHE.get(new CacheKey(indicator, length), key -> new GrowthRate(key.indicator, key.length));
     }
 
     private static final Cache<CacheKey, GrowthRate> CACHE = Caffeine.newBuilder().weakValues().build();

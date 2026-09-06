@@ -33,7 +33,7 @@ public class LinearlyWeightedMovingAverage extends Indicator<Num> {
      * @param length    the number of values to look back at
      */
     public static LinearlyWeightedMovingAverage linearlyWeightedMovingAverage(final Indicator<Num> indicator, final int length) {
-        return CACHE.get(new CacheKey(indicator, length), key -> new LinearlyWeightedMovingAverage(indicator, length));
+        return CACHE.get(new CacheKey(indicator, length), key -> new LinearlyWeightedMovingAverage(key.indicator, key.length));
     }
 
     private static final Cache<CacheKey, LinearlyWeightedMovingAverage> CACHE =

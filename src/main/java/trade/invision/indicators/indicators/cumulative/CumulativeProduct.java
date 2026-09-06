@@ -34,7 +34,7 @@ public class CumulativeProduct extends Indicator<Num> {
      * @param length    the number of values to multiply over
      */
     public static CumulativeProduct cumulativeProduct(final Indicator<Num> indicator, final int length) {
-        return CACHE.get(new CacheKey(indicator, length), key -> new CumulativeProduct(indicator, length));
+        return CACHE.get(new CacheKey(indicator, length), key -> new CumulativeProduct(key.indicator, key.length));
     }
 
     private static final Cache<CacheKey, CumulativeProduct> CACHE = Caffeine.newBuilder().weakValues().build();

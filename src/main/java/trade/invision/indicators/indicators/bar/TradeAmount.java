@@ -28,7 +28,7 @@ public class TradeAmount extends Indicator<Num> {
      * @param barSeries the {@link BarSeries}
      */
     public static TradeAmount tradeAmount(final BarSeries barSeries) {
-        return CACHE.get(new CacheKey(barSeries), key -> new TradeAmount(barSeries));
+        return CACHE.get(new CacheKey(barSeries), key -> new TradeAmount(key.barSeries));
     }
 
     private static final Cache<CacheKey, TradeAmount> CACHE = Caffeine.newBuilder().weakValues().build();

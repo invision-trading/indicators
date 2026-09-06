@@ -32,7 +32,7 @@ public class LocalDrawupPercentage extends AbstractDrawupDrawdown {
      * @param length    the number of values to look back at
      */
     public static LocalDrawupPercentage localDrawupPercentage(final Indicator<Num> indicator, final int length) {
-        return CACHE.get(new CacheKey(indicator, length), key -> new LocalDrawupPercentage(indicator, length));
+        return CACHE.get(new CacheKey(indicator, length), key -> new LocalDrawupPercentage(key.indicator, key.length));
     }
 
     private static final Cache<CacheKey, LocalDrawupPercentage> CACHE = Caffeine.newBuilder().weakValues().build();

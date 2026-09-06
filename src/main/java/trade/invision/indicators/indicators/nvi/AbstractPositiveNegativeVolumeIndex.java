@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.nvi;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.RecursiveIndicator;
 import trade.invision.indicators.indicators.closeprice.ClosePricePercentChange;
@@ -16,6 +17,7 @@ import static trade.invision.indicators.indicators.previous.PreviousValue.previo
  * {@link AbstractPositiveNegativeVolumeIndex} is an abstract {@link Num} {@link Indicator} for Positive/Negative Volume
  * Index {@link Indicator}s.
  */
+@NullMarked
 abstract class AbstractPositiveNegativeVolumeIndex extends RecursiveIndicator<Num> {
 
     private final Indicator<Num> volume;

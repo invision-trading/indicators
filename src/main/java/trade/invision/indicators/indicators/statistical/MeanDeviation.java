@@ -35,7 +35,7 @@ public class MeanDeviation extends Indicator<Num> {
      * @param length    the number of values to look back at
      */
     public static MeanDeviation meanDeviation(final Indicator<Num> indicator, final int length) {
-        return CACHE.get(new CacheKey(indicator, length), key -> new MeanDeviation(indicator, length));
+        return CACHE.get(new CacheKey(indicator, length), key -> new MeanDeviation(key.indicator, key.length));
     }
 
     private static final Cache<CacheKey, MeanDeviation> CACHE = Caffeine.newBuilder().weakValues().build();

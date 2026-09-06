@@ -41,7 +41,7 @@ public class SimpleConvergenceDivergence extends Indicator<Boolean> {
     public static SimpleConvergenceDivergence simpleConvergenceDivergence(final Indicator<Num> first, final Indicator<Num> second,
             final ConvergenceDivergenceType type, final int length, final Num percentageThreshold) {
         return CACHE.get(new CacheKey(first, second, type, length, percentageThreshold),
-                key -> new SimpleConvergenceDivergence(first, second, type, length, percentageThreshold));
+                key -> new SimpleConvergenceDivergence(key.first, key.second, key.type, key.length, key.percentageThreshold));
     }
 
     private static final Cache<CacheKey, SimpleConvergenceDivergence> CACHE =

@@ -38,7 +38,7 @@ public class VolumeWeightedAveragePrice extends Indicator<Num> {
      * @param length    the number of values to look back at
      */
     public static VolumeWeightedAveragePrice volumeWeightedAveragePrice(final BarSeries barSeries, final int length) {
-        return CACHE.get(new CacheKey(barSeries, length), key -> new VolumeWeightedAveragePrice(barSeries, length));
+        return CACHE.get(new CacheKey(barSeries, length), key -> new VolumeWeightedAveragePrice(key.barSeries, key.length));
     }
 
     private static final Cache<CacheKey, VolumeWeightedAveragePrice> CACHE = Caffeine.newBuilder().weakValues().build();

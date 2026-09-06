@@ -37,7 +37,7 @@ public class WilliamsPercentRange extends Indicator<Num> {
      * @param length    the number of values to look back at (typically 14)
      */
     public static WilliamsPercentRange williamsPercentRange(final Indicator<Num> indicator, final int length) {
-        return CACHE.get(new CacheKey(indicator, length), key -> new WilliamsPercentRange(indicator, length));
+        return CACHE.get(new CacheKey(indicator, length), key -> new WilliamsPercentRange(key.indicator, key.length));
     }
 
     private static final Cache<CacheKey, WilliamsPercentRange> CACHE = Caffeine.newBuilder().weakValues().build();

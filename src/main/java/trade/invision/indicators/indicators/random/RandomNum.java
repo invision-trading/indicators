@@ -23,7 +23,7 @@ public class RandomNum extends CachingIndicator<Num> { // Cache so same `index` 
      * @param series the {@link #getSeries()}
      */
     public static RandomNum randomNum(final Series<?> series) {
-        return CACHE.get(new CacheKey(series), key -> new RandomNum(series));
+        return CACHE.get(new CacheKey(series), key -> new RandomNum(key.series));
     }
 
     private static final Cache<CacheKey, RandomNum> CACHE = Caffeine.newBuilder().weakValues().build();

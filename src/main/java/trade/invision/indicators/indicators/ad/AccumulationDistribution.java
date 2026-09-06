@@ -37,7 +37,7 @@ public class AccumulationDistribution extends RecursiveIndicator<Num> {
      * @param barSeries the {@link BarSeries}
      */
     public static AccumulationDistribution accumulationDistribution(final BarSeries barSeries) {
-        return CACHE.get(new CacheKey(barSeries), key -> new AccumulationDistribution(barSeries));
+        return CACHE.get(new CacheKey(barSeries), key -> new AccumulationDistribution(key.barSeries));
     }
 
     private static final Cache<CacheKey, AccumulationDistribution> CACHE = Caffeine.newBuilder().weakValues().build();

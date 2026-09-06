@@ -29,7 +29,7 @@ public class Gain extends PreviousDifference {
      * @param n         the previous <i>n</i>-th value to look back at
      */
     public static Gain gain(final Indicator<Num> indicator, final int n) {
-        return CACHE.get(new CacheKey(indicator, n), key -> new Gain(indicator, n));
+        return CACHE.get(new CacheKey(indicator, n), key -> new Gain(key.indicator, key.n));
     }
 
     private static final Cache<CacheKey, Gain> CACHE = Caffeine.newBuilder().weakValues().build();

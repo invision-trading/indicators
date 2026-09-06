@@ -24,7 +24,7 @@ public class ContainsInstant extends Indicator<Boolean> {
      * @param check     the check {@link Indicator}
      */
     public static ContainsInstant containsInstant(final BarSeries barSeries, final Indicator<Instant> check) {
-        return CACHE.get(new CacheKey(barSeries, check), key -> new ContainsInstant(barSeries, check));
+        return CACHE.get(new CacheKey(barSeries, check), key -> new ContainsInstant(key.barSeries, key.check));
     }
 
     private static final Cache<CacheKey, ContainsInstant> CACHE = Caffeine.newBuilder().weakValues().build();

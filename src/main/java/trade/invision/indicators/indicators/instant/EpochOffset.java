@@ -32,7 +32,7 @@ public class EpochOffset extends Indicator<Num> {
      * @param unit      the {@link ChronoUnit}
      */
     public static EpochOffset epochOffset(final Indicator<Instant> indicator, final ChronoUnit unit) {
-        return CACHE.get(new CacheKey(indicator, unit), key -> new EpochOffset(indicator, unit));
+        return CACHE.get(new CacheKey(indicator, unit), key -> new EpochOffset(key.indicator, key.unit));
     }
 
     private static final Cache<CacheKey, EpochOffset> CACHE = Caffeine.newBuilder().weakValues().build();

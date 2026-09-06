@@ -26,7 +26,7 @@ public class LocalBearishPercentage extends AbstractLocalBullishBearishPercentag
      * @param length    the number of values to look back at
      */
     public static LocalBearishPercentage localBearishPercentage(final BarSeries barSeries, final int length) {
-        return CACHE.get(new CacheKey(barSeries, length), key -> new LocalBearishPercentage(barSeries, length));
+        return CACHE.get(new CacheKey(barSeries, length), key -> new LocalBearishPercentage(key.barSeries, key.length));
     }
 
     private static final Cache<CacheKey, LocalBearishPercentage> CACHE = Caffeine.newBuilder().weakValues().build();

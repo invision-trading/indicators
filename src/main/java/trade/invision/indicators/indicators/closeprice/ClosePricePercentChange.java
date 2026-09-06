@@ -34,7 +34,7 @@ public class ClosePricePercentChange extends PreviousPercentChange {
      * @param n         the previous <i>n</i>-th value to look back at
      */
     public static ClosePricePercentChange closePricePercentChange(final BarSeries barSeries, final int n) {
-        return CACHE.get(new CacheKey(barSeries, n), key -> new ClosePricePercentChange(barSeries, n));
+        return CACHE.get(new CacheKey(barSeries, n), key -> new ClosePricePercentChange(key.barSeries, key.n));
     }
 
     private static final Cache<CacheKey, ClosePricePercentChange> CACHE = Caffeine.newBuilder().weakValues().build();

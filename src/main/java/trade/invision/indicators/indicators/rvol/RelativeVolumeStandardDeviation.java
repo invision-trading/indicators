@@ -46,7 +46,7 @@ public class RelativeVolumeStandardDeviation extends Indicator<Num> {
     public static RelativeVolumeStandardDeviation relativeVolume(final BarSeries barSeries, final int length,
             final MovingAverageSupplier movingAverageSupplier, final boolean unbiased) {
         return CACHE.get(new CacheKey(barSeries, length, movingAverageSupplier, unbiased),
-                key -> new RelativeVolumeStandardDeviation(barSeries, length, movingAverageSupplier, unbiased));
+                key -> new RelativeVolumeStandardDeviation(key.barSeries, key.length, key.movingAverageSupplier, key.unbiased));
     }
 
     private static final Cache<CacheKey, RelativeVolumeStandardDeviation> CACHE =

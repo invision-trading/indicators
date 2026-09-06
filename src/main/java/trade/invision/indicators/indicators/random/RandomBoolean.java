@@ -23,7 +23,7 @@ public class RandomBoolean extends CachingIndicator<Boolean> { // Cache so same 
      * @param series the {@link #getSeries()}
      */
     public static RandomBoolean randomBoolean(final Series<?> series) {
-        return CACHE.get(new CacheKey(series), key -> new RandomBoolean(series));
+        return CACHE.get(new CacheKey(series), key -> new RandomBoolean(key.series));
     }
 
     private static final Cache<CacheKey, RandomBoolean> CACHE = Caffeine.newBuilder().weakValues().build();

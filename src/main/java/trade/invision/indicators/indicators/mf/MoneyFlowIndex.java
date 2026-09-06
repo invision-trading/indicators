@@ -38,7 +38,7 @@ public class MoneyFlowIndex extends Indicator<Num> {
      * @param length    the number of values to look back at
      */
     public static MoneyFlowIndex moneyFlowIndex(final BarSeries barSeries, final int length) {
-        return CACHE.get(new CacheKey(barSeries, length), key -> new MoneyFlowIndex(barSeries, length));
+        return CACHE.get(new CacheKey(barSeries, length), key -> new MoneyFlowIndex(key.barSeries, key.length));
     }
 
     private static final Cache<CacheKey, MoneyFlowIndex> CACHE = Caffeine.newBuilder().weakValues().build();

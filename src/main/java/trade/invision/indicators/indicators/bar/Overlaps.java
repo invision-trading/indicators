@@ -21,7 +21,7 @@ public class Overlaps extends Indicator<Boolean> {
      * @param check     the check {@link BarSeries}
      */
     public static Overlaps overlaps(final BarSeries barSeries, final BarSeries check) {
-        return CACHE.get(new CacheKey(barSeries, check), key -> new Overlaps(barSeries, check));
+        return CACHE.get(new CacheKey(barSeries, check), key -> new Overlaps(key.barSeries, key.check));
     }
 
     private static final Cache<CacheKey, Overlaps> CACHE = Caffeine.newBuilder().weakValues().build();

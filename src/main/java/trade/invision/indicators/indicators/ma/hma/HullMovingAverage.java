@@ -39,7 +39,7 @@ public class HullMovingAverage extends Indicator<Num> {
      * @param length    the number of values to look back at
      */
     public static HullMovingAverage hullMovingAverage(final Indicator<Num> indicator, final int length) {
-        return CACHE.get(new CacheKey(indicator, length), key -> new HullMovingAverage(indicator, length));
+        return CACHE.get(new CacheKey(indicator, length), key -> new HullMovingAverage(key.indicator, key.length));
     }
 
     private static final Cache<CacheKey, HullMovingAverage> CACHE = Caffeine.newBuilder().weakValues().build();

@@ -40,7 +40,7 @@ public class MovingVolumeWeightedAveragePrice extends Indicator<Num> {
     public static MovingVolumeWeightedAveragePrice movingVolumeWeightedAveragePrice(final BarSeries barSeries, final int length,
             final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(barSeries, length, movingAverageSupplier),
-                key -> new MovingVolumeWeightedAveragePrice(barSeries, length, movingAverageSupplier));
+                key -> new MovingVolumeWeightedAveragePrice(key.barSeries, key.length, key.movingAverageSupplier));
     }
 
     private static final Cache<CacheKey, MovingVolumeWeightedAveragePrice> CACHE =

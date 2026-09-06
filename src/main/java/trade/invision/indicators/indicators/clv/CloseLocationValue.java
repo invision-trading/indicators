@@ -31,7 +31,7 @@ public class CloseLocationValue extends Indicator<Num> {
      * @param barSeries the {@link BarSeries}
      */
     public static CloseLocationValue closeLocationValue(final BarSeries barSeries) {
-        return CACHE.get(new CacheKey(barSeries), key -> new CloseLocationValue(barSeries));
+        return CACHE.get(new CacheKey(barSeries), key -> new CloseLocationValue(key.barSeries));
     }
 
     private static final Cache<CacheKey, CloseLocationValue> CACHE = Caffeine.newBuilder().weakValues().build();

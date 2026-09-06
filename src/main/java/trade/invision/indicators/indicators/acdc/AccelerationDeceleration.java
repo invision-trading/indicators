@@ -42,7 +42,7 @@ public class AccelerationDeceleration extends Indicator<Num> {
     public static AccelerationDeceleration accelerationDeceleration(final Indicator<Num> indicator,
             final int firstLength, final int secondLength, final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(indicator, firstLength, secondLength, movingAverageSupplier),
-                key -> new AccelerationDeceleration(indicator, firstLength, secondLength, movingAverageSupplier));
+                key -> new AccelerationDeceleration(key.indicator, key.firstLength, key.secondLength, key.movingAverageSupplier));
     }
 
     private static final Cache<CacheKey, AccelerationDeceleration> CACHE = Caffeine.newBuilder().weakValues().build();

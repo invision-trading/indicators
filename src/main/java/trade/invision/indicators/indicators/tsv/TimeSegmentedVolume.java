@@ -38,7 +38,7 @@ public class TimeSegmentedVolume extends Indicator<Num> {
      * @param length    the number of values to look back at
      */
     public static TimeSegmentedVolume timeSegmentedVolume(final BarSeries barSeries, final int length) {
-        return CACHE.get(new CacheKey(barSeries, length), key -> new TimeSegmentedVolume(barSeries, length));
+        return CACHE.get(new CacheKey(barSeries, length), key -> new TimeSegmentedVolume(key.barSeries, key.length));
     }
 
     private static final Cache<CacheKey, TimeSegmentedVolume> CACHE = Caffeine.newBuilder().weakValues().build();

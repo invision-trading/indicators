@@ -38,7 +38,7 @@ public class SupertrendUpperBand extends RecursiveIndicator<Num> {
     public static SupertrendUpperBand supertrendUpperBand(final BarSeries barSeries, final int length, final Num multiplier,
             final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(barSeries, length, multiplier, movingAverageSupplier),
-                key -> new SupertrendUpperBand(barSeries, length, multiplier, movingAverageSupplier));
+                key -> new SupertrendUpperBand(key.barSeries, key.length, key.multiplier, key.movingAverageSupplier));
     }
 
     private static final Cache<CacheKey, SupertrendUpperBand> CACHE = Caffeine.newBuilder().weakValues().build();

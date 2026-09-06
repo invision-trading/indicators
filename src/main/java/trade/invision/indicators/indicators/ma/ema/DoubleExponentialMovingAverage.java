@@ -51,7 +51,7 @@ public class DoubleExponentialMovingAverage extends Indicator<Num> {
     public static DoubleExponentialMovingAverage doubleExponentialMovingAverage(final Indicator<Num> indicator, final int length,
             final Num smoothing) {
         return CACHE.get(new CacheKey(indicator, length, smoothing),
-                key -> new DoubleExponentialMovingAverage(indicator, length, smoothing));
+                key -> new DoubleExponentialMovingAverage(key.indicator, key.length, key.smoothing));
     }
 
     private static final Cache<CacheKey, DoubleExponentialMovingAverage> CACHE =

@@ -21,7 +21,7 @@ public class CrossedDown extends CrossedUp {
      * @param second the second {@link Indicator}
      */
     public static CrossedDown crossedDown(final Indicator<Num> first, final Indicator<Num> second) {
-        return CACHE.get(new CacheKey(first, second), key -> new CrossedDown(first, second));
+        return CACHE.get(new CacheKey(first, second), key -> new CrossedDown(key.first, key.second));
     }
 
     private static final Cache<CacheKey, CrossedDown> CACHE = Caffeine.newBuilder().weakValues().build();

@@ -36,7 +36,7 @@ public class RootMeanSquare extends Indicator<Num> {
      * @param length    the number of values to look back at
      */
     public static RootMeanSquare rootMeanSquare(final Indicator<Num> indicator, final int length) {
-        return CACHE.get(new CacheKey(indicator, length), key -> new RootMeanSquare(indicator, length));
+        return CACHE.get(new CacheKey(indicator, length), key -> new RootMeanSquare(key.indicator, key.length));
     }
 
     private static final Cache<CacheKey, RootMeanSquare> CACHE = Caffeine.newBuilder().weakValues().build();

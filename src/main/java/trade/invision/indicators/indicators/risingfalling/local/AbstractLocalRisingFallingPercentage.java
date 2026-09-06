@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.risingfalling.local;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.num.Num;
 
@@ -12,6 +13,7 @@ import static java.lang.Math.max;
  * {@link AbstractLocalRisingFallingPercentage} is an abstract {@link Num} {@link Indicator} for local rising/falling
  * percentage {@link Indicator}s.
  */
+@NullMarked
 abstract class AbstractLocalRisingFallingPercentage extends Indicator<Num> {
 
     private final Indicator<Num> indicator;

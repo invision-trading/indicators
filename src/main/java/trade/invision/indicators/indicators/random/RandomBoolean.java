@@ -15,7 +15,7 @@ import java.util.concurrent.ThreadLocalRandom;
  * <code>index</code>.
  */
 @NullMarked
-public class RandomBoolean extends CachingIndicator<Boolean> { // Cache so same 'index' yields same result
+public class RandomBoolean extends CachingIndicator<Boolean> { // Cache so same `index` yields same result
 
     /**
      * Gets a {@link RandomBoolean}.

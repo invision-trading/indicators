@@ -57,7 +57,7 @@ public class Supertrend extends RecursiveIndicator<Num> {
 
     protected Supertrend(BarSeries barSeries, int length, Num multiplier, MovingAverageSupplier movingAverageSupplier) {
         super(barSeries, length - 1);
-        checkArgument(length > 0, "'length' must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero!");
         close = close(barSeries);
         lowerBand = supertrendLowerBand(barSeries, length, multiplier, movingAverageSupplier);
         upperBand = supertrendUpperBand(barSeries, length, multiplier, movingAverageSupplier);

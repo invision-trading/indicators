@@ -14,7 +14,7 @@ import trade.invision.num.Num;
  * {@link Series}.
  */
 @NullMarked
-public class GetLength extends CachingIndicator<Num> { // Cache so same 'index' yields same result
+public class GetLength extends CachingIndicator<Num> { // Cache so same `index` yields same result
 
     /**
      * Gets a {@link GetLength}.

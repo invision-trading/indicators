@@ -62,7 +62,7 @@ public class Covariance extends Indicator<Num> {
 
     protected Covariance(Indicator<Num> first, Indicator<Num> second, int length, boolean unbiased) {
         super(first.getSeries(), length - 1);
-        checkArgument(length > 0, "'length' must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero!");
         this.first = first.caching();
         this.second = second.caching();
         this.length = length;

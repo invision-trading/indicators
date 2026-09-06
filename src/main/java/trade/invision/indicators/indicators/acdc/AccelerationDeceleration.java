@@ -62,8 +62,8 @@ public class AccelerationDeceleration extends Indicator<Num> {
     protected AccelerationDeceleration(Indicator<Num> indicator, int firstLength, int secondLength,
             MovingAverageSupplier movingAverageSupplier) {
         super(indicator.getSeries(), max(firstLength, secondLength));
-        checkArgument(firstLength > 0, "'firstLength' must be greater than zero!");
-        checkArgument(secondLength > 0, "'secondLength' must be greater than zero!");
+        checkArgument(firstLength > 0, "`firstLength` must be greater than zero!");
+        checkArgument(secondLength > 0, "`secondLength` must be greater than zero!");
         macd = movingAverageConvergenceDivergence(indicator, firstLength, secondLength, movingAverageSupplier);
         averagingIndicator = movingAverageSupplier.supply(macd, firstLength);
     }

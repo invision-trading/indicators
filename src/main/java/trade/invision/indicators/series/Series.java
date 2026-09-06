@@ -100,11 +100,11 @@ public class Series<@ImmutableTypeParameter T> {
      */
     public Series(@Nullable Collection<T> initialValues, int maximumLength,
             @Nullable NumFactory numFactory, @Nullable Num epsilon) {
-        checkArgument(maximumLength > 0, "'maximumLength' must be greater than zero!");
+        checkArgument(maximumLength > 0, "`maximumLength` must be greater than zero!");
         this.maximumLength = maximumLength;
         this.numFactory = numFactory != null ? numFactory : decimalNum64Factory();
         this.epsilon = epsilon != null ? epsilon : this.numFactory.zero();
-        // 'ArrayList' has the fastest sequential access time.
+        // `ArrayList` has the fastest sequential access time.
         values = initialValues != null ? new ArrayList<>(initialValues) : new ArrayList<>(0);
         if (values.isEmpty()) {
             startIndex = -1;

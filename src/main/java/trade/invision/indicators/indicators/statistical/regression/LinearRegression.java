@@ -122,8 +122,8 @@ public class LinearRegression extends Indicator<LinearRegressionResult> {
 
     protected LinearRegression(Indicator<Num> indicator, Set<LinearRegressionResultType> resultTypes, int length) {
         super(indicator.getSeries(), length - 1);
-        checkArgument(length > 0, "'length' must be greater than zero!");
-        checkArgument(!resultTypes.isEmpty(), "'resultTypes' must not be empty!");
+        checkArgument(length > 0, "`length` must be greater than zero!");
+        checkArgument(!resultTypes.isEmpty(), "`resultTypes` must not be empty!");
         this.indicator = indicator.caching();
         this.resultTypes = new HashSet<>(resultTypes);
         this.length = length;

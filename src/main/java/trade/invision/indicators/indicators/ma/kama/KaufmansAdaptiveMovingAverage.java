@@ -82,9 +82,9 @@ public class KaufmansAdaptiveMovingAverage extends RecursiveIndicator<Num> {
     protected KaufmansAdaptiveMovingAverage(Indicator<Num> indicator, int efficiencyRatioLength,
             int fastLength, int slowLength) {
         super(indicator.getSeries(), max(efficiencyRatioLength, max(fastLength, slowLength)));
-        checkArgument(efficiencyRatioLength > 0, "'efficiencyRatioLength' must be greater than zero!");
-        checkArgument(fastLength > 0, "'fastLength' must be greater than zero!");
-        checkArgument(slowLength > 0, "'slowLength' must be greater than zero!");
+        checkArgument(efficiencyRatioLength > 0, "`efficiencyRatioLength` must be greater than zero!");
+        checkArgument(fastLength > 0, "`fastLength` must be greater than zero!");
+        checkArgument(slowLength > 0, "`slowLength` must be greater than zero!");
         this.indicator = indicator.caching();
         this.efficiencyRatioLength = efficiencyRatioLength;
         fastest = numOfTwo().divide(fastLength + 1);

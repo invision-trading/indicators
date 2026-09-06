@@ -57,7 +57,7 @@ public class Variance extends Indicator<Num> {
 
     protected Variance(Indicator<Num> indicator, int length, boolean unbiased) {
         super(indicator.getSeries(), length - 1);
-        checkArgument(length > 0, "'length' must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero!");
         this.indicator = indicator.caching();
         this.length = length;
         this.unbiased = unbiased;

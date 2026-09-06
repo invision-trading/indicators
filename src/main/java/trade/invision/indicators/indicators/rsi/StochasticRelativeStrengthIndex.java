@@ -63,7 +63,7 @@ public class StochasticRelativeStrengthIndex extends Indicator<Num> {
     protected StochasticRelativeStrengthIndex(Indicator<Num> indicator, int length,
             MovingAverageSupplier movingAverageSupplier) {
         super(indicator.getSeries(), length - 1);
-        checkArgument(length > 0, "'length' must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero!");
         rsi = relativeStrengthIndex(indicator, length, movingAverageSupplier);
         minRsi = localMinimum(rsi, length);
         maxRsi = localMaximum(rsi, length);

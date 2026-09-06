@@ -54,7 +54,7 @@ public class CumulativeSum extends Indicator<Num> {
 
     protected CumulativeSum(Indicator<Num> indicator, int length) {
         super(indicator.getSeries(), length - 1);
-        checkArgument(length > 0, "'length' must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero!");
         this.indicator = indicator.caching();
         this.length = length;
         previousIndex = -1;
@@ -66,7 +66,7 @@ public class CumulativeSum extends Indicator<Num> {
     protected Num calculate(long index) {
         final Num currentValue = indicator.getValue(index);
         Num sum;
-        // Use optimized calculation for identical 'index' or consecutive 'index'.
+        // Use optimized calculation for identical `index` or consecutive `index`.
         if (index == previousIndex) {
             sum = previousSum.subtract(previousValue).add(currentValue);
         } else if (index == previousIndex + 1) {

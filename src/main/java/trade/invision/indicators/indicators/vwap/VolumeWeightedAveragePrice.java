@@ -55,7 +55,7 @@ public class VolumeWeightedAveragePrice extends Indicator<Num> {
 
     protected VolumeWeightedAveragePrice(BarSeries barSeries, int length) {
         super(barSeries, length - 1);
-        checkArgument(length > 0, "'length' must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero!");
         cumulativeMoneyFlow = cumulativeSum(moneyFlow(barSeries), length);
         cumulativeVolume = cumulativeSum(volume(barSeries), length);
     }

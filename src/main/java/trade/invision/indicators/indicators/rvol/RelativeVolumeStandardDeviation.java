@@ -69,7 +69,7 @@ public class RelativeVolumeStandardDeviation extends Indicator<Num> {
             MovingAverageSupplier movingAverageSupplier,
             boolean unbiased) {
         super(barSeries, length - 1);
-        checkArgument(length > 0, "'length' must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero!");
         volume = volume(barSeries);
         averageVolume = movingAverageSupplier.supply(volume, length);
         volumeStandardDeviation = standardDeviation(volume, length, unbiased);

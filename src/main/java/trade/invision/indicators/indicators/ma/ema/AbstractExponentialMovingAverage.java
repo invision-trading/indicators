@@ -24,7 +24,7 @@ abstract class AbstractExponentialMovingAverage extends RecursiveIndicator<Num> 
      */
     protected AbstractExponentialMovingAverage(Indicator<Num> indicator, int length, Num multiplier) {
         super(indicator.getSeries(), length - 1);
-        checkArgument(length > 0, "'length' must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero!");
         this.indicator = indicator;
         this.multiplier = multiplier;
     }

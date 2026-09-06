@@ -16,7 +16,7 @@ import static java.time.Instant.now;
  * {@link CurrentRealTime} is an {@link Instant} {@link Indicator} to provide the current real time.
  */
 @NullMarked
-public class CurrentRealTime extends CachingIndicator<Instant> { // Cache so same 'index' yields same result
+public class CurrentRealTime extends CachingIndicator<Instant> { // Cache so same `index` yields same result
 
     /**
      * Gets a {@link CurrentRealTime}.

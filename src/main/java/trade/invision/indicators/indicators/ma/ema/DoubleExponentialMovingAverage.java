@@ -70,7 +70,7 @@ public class DoubleExponentialMovingAverage extends Indicator<Num> {
 
     protected DoubleExponentialMovingAverage(Indicator<Num> indicator, int length, Num smoothing) {
         super(indicator.getSeries(), length * 2);
-        checkArgument(length > 0, "'length' must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero!");
         ema = exponentialMovingAverage(indicator, length, smoothing);
         emaOfEma = exponentialMovingAverage(ema, length, smoothing);
     }

@@ -26,7 +26,7 @@ abstract class AbstractLocalExtrema extends Indicator<Num> {
      */
     protected AbstractLocalExtrema(Indicator<Num> indicator, int length, boolean maximum) {
         super(indicator.getSeries(), 0);
-        checkArgument(length > 0, "'length' must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero!");
         this.indicator = indicator.caching();
         this.length = length;
         predicate = maximum ? Num::isGreaterThan : Num::isLessThan;
@@ -34,7 +34,7 @@ abstract class AbstractLocalExtrema extends Indicator<Num> {
 
     @Override
     protected Num calculate(long index) {
-        // TODO this can be optimized similar to 'CumulativeSum'.
+        // TODO this can be optimized similar to `CumulativeSum`.
         Num extrema = indicator.getValue(index);
         final long endIndex = max(0, index - length + 1);
         for (long indicatorIndex = index - 1; indicatorIndex >= endIndex; indicatorIndex--) {

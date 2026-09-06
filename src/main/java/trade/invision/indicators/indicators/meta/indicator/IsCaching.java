@@ -12,7 +12,7 @@ import trade.invision.indicators.indicators.Indicator;
  * {@link #isCaching()}.
  */
 @NullMarked
-public class IsCaching extends CachingIndicator<Boolean> { // Cache so same 'index' yields same result
+public class IsCaching extends CachingIndicator<Boolean> { // Cache so same `index` yields same result
 
     /**
      * Gets a {@link IsCaching}.

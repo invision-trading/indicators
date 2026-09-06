@@ -55,7 +55,7 @@ public class MoneyFlowIndex extends Indicator<Num> {
 
     protected MoneyFlowIndex(BarSeries barSeries, int length) {
         super(barSeries, length - 1);
-        checkArgument(length > 0, "'length' must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero!");
         positiveMoneyFlow = cumulativeSum(positiveDirectionalMoneyFlow(barSeries), length);
         negativeMoneyFlow = cumulativeSum(negativeDirectionalMoneyFlow(barSeries), length);
     }

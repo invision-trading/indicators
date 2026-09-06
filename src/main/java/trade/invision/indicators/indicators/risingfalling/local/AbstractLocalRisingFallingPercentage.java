@@ -27,7 +27,7 @@ abstract class AbstractLocalRisingFallingPercentage extends Indicator<Num> {
      */
     protected AbstractLocalRisingFallingPercentage(Indicator<Num> indicator, int length, boolean rising) {
         super(indicator.getSeries(), 1);
-        checkArgument(length > 0, "'length' must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero!");
         this.indicator = indicator.caching();
         this.length = length;
         predicate = rising ? Num::isGreaterThan : Num::isLessThan;
@@ -35,7 +35,7 @@ abstract class AbstractLocalRisingFallingPercentage extends Indicator<Num> {
 
     @Override
     protected Num calculate(long index) {
-        // TODO this can be optimized similar to 'CumulativeSum'.
+        // TODO this can be optimized similar to `CumulativeSum`.
         final long startIndex = max(1, index - length + 1);
         final long observations = index - startIndex + 1;
         int count = 0;

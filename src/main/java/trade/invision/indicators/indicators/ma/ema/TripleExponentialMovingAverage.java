@@ -71,7 +71,7 @@ public class TripleExponentialMovingAverage extends Indicator<Num> {
 
     protected TripleExponentialMovingAverage(Indicator<Num> indicator, int length, Num smoothing) {
         super(indicator.getSeries(), length * 3);
-        checkArgument(length > 0, "'length' must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero!");
         ema = exponentialMovingAverage(indicator, length, smoothing);
         emaOfEma = exponentialMovingAverage(ema, length, smoothing);
         emaOfEmaOfEma = exponentialMovingAverage(emaOfEma, length, smoothing);

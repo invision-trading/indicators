@@ -60,8 +60,8 @@ public class MovingAverageConvergenceDivergence extends Indicator<Num> {
     protected MovingAverageConvergenceDivergence(Indicator<Num> indicator, int shortLength, int longLength,
             MovingAverageSupplier movingAverageSupplier) {
         super(indicator.getSeries(), max(shortLength, longLength));
-        checkArgument(shortLength > 0, "'shortLength' must be greater than zero!");
-        checkArgument(longLength > 0, "'longLength' must be greater than zero!");
+        checkArgument(shortLength > 0, "`shortLength` must be greater than zero!");
+        checkArgument(longLength > 0, "`longLength` must be greater than zero!");
         shortMa = movingAverageSupplier.supply(indicator, shortLength);
         longMa = movingAverageSupplier.supply(indicator, longLength);
     }

@@ -29,7 +29,7 @@ abstract class AbstractLocalBullishBearishPercentage extends Indicator<Num> {
      */
     protected AbstractLocalBullishBearishPercentage(BarSeries barSeries, int length, boolean bullish) {
         super(barSeries, 0);
-        checkArgument(length > 0, "'length' must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero!");
         this.barSeries = barSeries;
         this.length = length;
         predicate = bullish ? Bar::isBullish : Bar::isBearish;
@@ -37,7 +37,7 @@ abstract class AbstractLocalBullishBearishPercentage extends Indicator<Num> {
 
     @Override
     protected Num calculate(long index) {
-        // TODO this can be optimized similar to 'CumulativeSum'.
+        // TODO this can be optimized similar to `CumulativeSum`.
         final long startIndex = max(0, index - length + 1);
         final long observations = index - startIndex + 1;
         int count = 0;

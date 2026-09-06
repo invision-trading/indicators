@@ -57,7 +57,7 @@ public class ChaikinMoneyFlow extends Indicator<Num> {
 
     protected ChaikinMoneyFlow(BarSeries barSeries, int length) {
         super(barSeries, length - 1);
-        checkArgument(length > 0, "'length' must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero!");
         final Volume volume = volume(barSeries);
         cumulativeNumerator = cumulativeSum(multiply(closeLocationValue(barSeries), volume), length);
         cumulativeVolume = cumulativeSum(volume, length);

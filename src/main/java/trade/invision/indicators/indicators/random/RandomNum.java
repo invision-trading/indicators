@@ -15,7 +15,7 @@ import trade.invision.num.NumFactory;
  * <code>index</code>.
  */
 @NullMarked
-public class RandomNum extends CachingIndicator<Num> { // Cache so same 'index' yields same result
+public class RandomNum extends CachingIndicator<Num> { // Cache so same `index` yields same result
 
     /**
      * Gets a {@link RandomNum}.

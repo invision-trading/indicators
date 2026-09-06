@@ -54,7 +54,7 @@ public class PredictiveLeastSquaresMovingAverage extends Indicator<Num> {
 
     protected PredictiveLeastSquaresMovingAverage(Indicator<Num> indicator, int length) {
         super(indicator.getSeries(), length - 1);
-        checkArgument(length > 0, "'length' must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero!");
         linearRegressionNextY = linearRegressionNextY(indicator, length);
     }
 

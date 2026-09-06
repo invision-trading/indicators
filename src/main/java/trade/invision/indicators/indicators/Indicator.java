@@ -1,5 +1,7 @@
 package trade.invision.indicators.indicators;
 
+import com.google.errorprone.annotations.Immutable;
+import com.google.errorprone.annotations.ImmutableTypeParameter;
 import lombok.Getter;
 import org.jetbrains.annotations.Nullable;
 import trade.invision.indicators.series.Series;
@@ -11,14 +13,14 @@ import java.math.BigDecimal;
 /**
  * {@link Indicator} is an abstract class for performing calculations on a {@link Series} or another {@link Indicator},
  * with optional result caching (disabled by default). An {@link Indicator} will implement some formula/algorithm and
- * provide the result of the calculation at a given <code>index</code>. Calculated values should be of an immutable
- * type. This class is not thread-safe.
+ * provide the result of the calculation at a given <code>index</code>. Calculated values should be of an
+ * {@link Immutable} type. This class is not thread-safe.
  *
- * @param <T> the immutable type
+ * @param <T> the {@link ImmutableTypeParameter}
  *
  * @see <a href="https://www.investopedia.com/terms/i/indicator.asp">Investopedia</a>
  */
-public abstract class Indicator<T> {
+public abstract class Indicator<@ImmutableTypeParameter T> {
 
     /**
      * The {@link Series} this {@link Indicator} may use in calculations.

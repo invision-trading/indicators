@@ -1,5 +1,7 @@
 package trade.invision.indicators.series;
 
+import com.google.errorprone.annotations.Immutable;
+import com.google.errorprone.annotations.ImmutableTypeParameter;
 import lombok.Getter;
 import org.jetbrains.annotations.Nullable;
 import trade.invision.num.DecimalNum;
@@ -20,13 +22,13 @@ import static trade.invision.num.DecimalNum.decimalNum64Factory;
 /**
  * {@link Series} is a class that provides a simple interface for storing and retrieving values from a series. Values
  * can only be added to this {@link Series}, except for the last value, which can be replaced with a new value. When the
- * number of values stored in this {@link Series} exceed a configurable maximum upon adding a new value, then values at
- * the beginning of this {@link Series} are removed. Values should be of an immutable type. This class is not
- * thread-safe.
+ * number of values stored in this {@link Series} exceed {@link #getMaximumLength()} upon adding a new value, then
+ * values at the beginning of this {@link Series} are removed. Values should be of an {@link Immutable} type. This class
+ * is not thread-safe.
  *
- * @param <T> the immutable type
+ * @param <T> the {@link ImmutableTypeParameter}
  */
-public class Series<T> {
+public class Series<@ImmutableTypeParameter T> {
 
     /**
      * The maximum number of values that this {@link Series} will store internally in memory. If the number of values

@@ -1,5 +1,6 @@
 package trade.invision.indicators.series.bar;
 
+import com.google.errorprone.annotations.Immutable;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Value;
@@ -19,6 +20,7 @@ import static java.time.Duration.between;
  * @see <a href="https://www.investopedia.com/terms/c/candlestick.asp">Investopedia</a>
  */
 @Value @AllArgsConstructor @Builder(toBuilder = true)
+@Immutable
 public class Bar {
 
     /**

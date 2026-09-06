@@ -100,7 +100,7 @@ public class Series<@ImmutableTypeParameter T> {
      */
     public Series(final @Nullable Collection<T> initialValues, final int maximumLength,
             final @Nullable NumFactory numFactory, final @Nullable Num epsilon) {
-        checkArgument(maximumLength > 0, "`maximumLength` must be greater than zero!");
+        checkArgument(maximumLength > 0, "`maximumLength` must be greater than zero");
         this.maximumLength = maximumLength;
         this.numFactory = numFactory != null ? numFactory : decimalNum64Factory();
         this.epsilon = epsilon != null ? epsilon : this.numFactory.zero();

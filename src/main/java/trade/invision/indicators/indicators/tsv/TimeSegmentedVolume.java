@@ -54,7 +54,7 @@ public class TimeSegmentedVolume extends Indicator<Num> {
 
     protected TimeSegmentedVolume(final BarSeries barSeries, final int length) {
         super(barSeries, length - 1);
-        checkArgument(length > 0, "`length` must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero");
         tsv = cumulativeSum(multiply(closePriceDifference(barSeries), volume(barSeries)), length);
     }
 

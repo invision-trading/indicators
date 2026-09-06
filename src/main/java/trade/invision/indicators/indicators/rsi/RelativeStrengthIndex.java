@@ -57,7 +57,7 @@ public class RelativeStrengthIndex extends Indicator<Num> {
 
     protected RelativeStrengthIndex(final Indicator<Num> indicator, final int length, final MovingAverageSupplier movingAverageSupplier) {
         super(indicator.getSeries(), length - 1);
-        checkArgument(length > 0, "`length` must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero");
         averageGain = movingAverageSupplier.supply(gain(indicator), length);
         averageLoss = movingAverageSupplier.supply(loss(indicator), length);
     }

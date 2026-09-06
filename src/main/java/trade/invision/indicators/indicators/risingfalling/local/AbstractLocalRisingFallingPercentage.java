@@ -29,7 +29,7 @@ abstract class AbstractLocalRisingFallingPercentage extends Indicator<Num> {
      */
     protected AbstractLocalRisingFallingPercentage(final Indicator<Num> indicator, final int length, final boolean rising) {
         super(indicator.getSeries(), 1);
-        checkArgument(length > 0, "`length` must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero");
         this.indicator = indicator.caching();
         this.length = length;
         predicate = rising ? Num::isGreaterThan : Num::isLessThan;

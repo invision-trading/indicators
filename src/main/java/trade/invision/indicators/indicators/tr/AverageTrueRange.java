@@ -56,7 +56,7 @@ public class AverageTrueRange extends Indicator<Num> {
 
     protected AverageTrueRange(final BarSeries barSeries, final int length, final MovingAverageSupplier movingAverageSupplier) {
         super(barSeries, length - 1);
-        checkArgument(length > 0, "`length` must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero");
         movingAverage = movingAverageSupplier.supply(trueRange(barSeries), length);
     }
 

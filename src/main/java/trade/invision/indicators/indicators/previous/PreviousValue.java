@@ -37,7 +37,7 @@ public class PreviousValue<T> extends CachelessIndicator<T> {
 
     protected PreviousValue(final Indicator<T> indicator, final int n) {
         super(indicator.getSeries(), n);
-        checkArgument(n > 0, "`n` must be greater than zero!");
+        checkArgument(n > 0, "`n` must be greater than zero");
         this.indicator = indicator.caching();
         this.n = n;
     }

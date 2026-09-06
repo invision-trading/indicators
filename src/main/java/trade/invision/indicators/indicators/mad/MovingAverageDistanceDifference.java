@@ -58,7 +58,7 @@ public class MovingAverageDistanceDifference extends Indicator<Num> {
     protected MovingAverageDistanceDifference(final Indicator<Num> indicator, final int length,
             final MovingAverageSupplier movingAverageSupplier) {
         super(indicator.getSeries(), length - 1);
-        checkArgument(length > 0, "`length` must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero");
         this.indicator = indicator;
         ma = movingAverageSupplier.supply(indicator, length);
     }

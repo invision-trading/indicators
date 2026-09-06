@@ -51,7 +51,7 @@ public class LinearlyWeightedMovingAverage extends Indicator<Num> {
 
     protected LinearlyWeightedMovingAverage(final Indicator<Num> indicator, final int length) {
         super(indicator.getSeries(), length - 1);
-        checkArgument(length > 0, "`length` must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero");
         this.indicator = indicator.caching();
         this.length = length;
     }

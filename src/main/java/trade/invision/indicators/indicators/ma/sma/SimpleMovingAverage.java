@@ -52,7 +52,7 @@ public class SimpleMovingAverage extends Indicator<Num> {
 
     protected SimpleMovingAverage(final Indicator<Num> indicator, final int length) {
         super(indicator.getSeries(), length - 1);
-        checkArgument(length > 0, "`length` must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero");
         this.length = length;
         sum = cumulativeSum(indicator, length);
     }

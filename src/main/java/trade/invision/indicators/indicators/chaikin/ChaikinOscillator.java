@@ -63,8 +63,8 @@ public class ChaikinOscillator extends Indicator<Num> {
 
     protected ChaikinOscillator(final BarSeries barSeries, final int shortEmaLength, final int longEmaLength, final Num smoothing) {
         super(barSeries, max(shortEmaLength, longEmaLength));
-        checkArgument(shortEmaLength > 0, "`shortEmaLength` must be greater than zero!");
-        checkArgument(longEmaLength > 0, "`longEmaLength` must be greater than zero!");
+        checkArgument(shortEmaLength > 0, "`shortEmaLength` must be greater than zero");
+        checkArgument(longEmaLength > 0, "`longEmaLength` must be greater than zero");
         ad = accumulationDistribution(barSeries);
         emaShort = exponentialMovingAverage(ad, shortEmaLength, smoothing);
         emaLong = exponentialMovingAverage(ad, longEmaLength, smoothing);

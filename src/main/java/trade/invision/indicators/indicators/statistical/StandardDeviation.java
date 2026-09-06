@@ -53,7 +53,7 @@ public class StandardDeviation extends Indicator<Num> {
 
     protected StandardDeviation(final Indicator<Num> indicator, final int length, final boolean unbiased) {
         super(indicator.getSeries(), length - 1);
-        checkArgument(length > 0, "`length` must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero");
         variance = variance(indicator, length, unbiased);
     }
 

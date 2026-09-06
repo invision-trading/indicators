@@ -59,7 +59,7 @@ public class MovingVolumeWeightedAveragePrice extends Indicator<Num> {
     protected MovingVolumeWeightedAveragePrice(final BarSeries barSeries, final int length,
             final MovingAverageSupplier movingAverageSupplier) {
         super(barSeries, length - 1);
-        checkArgument(length > 0, "`length` must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero");
         averagingIndicator = movingAverageSupplier.supply(volumeWeightedAveragePrice(barSeries, length), length);
     }
 

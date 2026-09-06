@@ -52,7 +52,7 @@ public class LeastSquaresMovingAverage extends Indicator<Num> {
 
     protected LeastSquaresMovingAverage(final Indicator<Num> indicator, final int length) {
         super(indicator.getSeries(), length - 1);
-        checkArgument(length > 0, "`length` must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero");
         linearRegressionY = linearRegressionY(indicator, length);
     }
 

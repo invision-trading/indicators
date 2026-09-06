@@ -31,7 +31,7 @@ abstract class AbstractLocalBullishBearishPercentage extends Indicator<Num> {
      */
     protected AbstractLocalBullishBearishPercentage(final BarSeries barSeries, final int length, final boolean bullish) {
         super(barSeries, 0);
-        checkArgument(length > 0, "`length` must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero");
         this.barSeries = barSeries;
         this.length = length;
         predicate = bullish ? Bar::isBullish : Bar::isBearish;

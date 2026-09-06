@@ -52,7 +52,7 @@ public class ChandeMomentumOscillator extends Indicator<Num> {
 
     protected ChandeMomentumOscillator(final Indicator<Num> indicator, final int length) {
         super(indicator.getSeries(), length - 1);
-        checkArgument(length > 0, "`length` must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero");
         cumulativeGain = cumulativeSum(gain(indicator), length);
         cumulativeLoss = cumulativeSum(loss(indicator), length);
     }

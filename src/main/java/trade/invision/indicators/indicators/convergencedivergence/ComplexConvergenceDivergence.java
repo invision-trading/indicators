@@ -73,11 +73,11 @@ public class ComplexConvergenceDivergence extends Indicator<Boolean> {
     protected ComplexConvergenceDivergence(final Indicator<Num> first, final Indicator<Num> second, final ConvergenceDivergenceType type,
             final int length, final Num correlationThreshold, final Num slopeThreshold, final boolean unbiased) {
         super(first.getSeries(), length - 1);
-        checkArgument(length > 0, "`length` must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero");
         checkArgument(correlationThreshold.isGreaterThan(numOfZero()) && correlationThreshold.isLessThan(numOfOne()),
-                "`correlationThreshold` must be between zero and one (inclusive)!");
+                "`correlationThreshold` must be between zero and one (inclusive)");
         checkArgument(slopeThreshold.isGreaterThan(numOfZero()) && slopeThreshold.isLessThan(numOfOne()),
-                "`slopeThreshold` must be between zero and one (inclusive)!");
+                "`slopeThreshold` must be between zero and one (inclusive)");
         this.type = type;
         this.correlationThreshold = correlationThreshold;
         this.slopeThreshold = slopeThreshold;

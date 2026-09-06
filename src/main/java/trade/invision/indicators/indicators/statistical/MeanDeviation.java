@@ -53,7 +53,7 @@ public class MeanDeviation extends Indicator<Num> {
 
     protected MeanDeviation(final Indicator<Num> indicator, final int length) {
         super(indicator.getSeries(), length - 1);
-        checkArgument(length > 0, "`length` must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero");
         this.indicator = indicator.caching();
         this.length = length;
         sma = simpleMovingAverage(indicator, length);

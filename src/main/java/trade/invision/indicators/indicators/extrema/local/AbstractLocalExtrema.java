@@ -28,7 +28,7 @@ abstract class AbstractLocalExtrema extends Indicator<Num> {
      */
     protected AbstractLocalExtrema(final Indicator<Num> indicator, final int length, final boolean maximum) {
         super(indicator.getSeries(), 0);
-        checkArgument(length > 0, "`length` must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero");
         this.indicator = indicator.caching();
         this.length = length;
         predicate = maximum ? Num::isGreaterThan : Num::isLessThan;

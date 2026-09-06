@@ -59,7 +59,7 @@ public class RelativeVolume extends Indicator<Num> {
 
     protected RelativeVolume(final BarSeries barSeries, final int length, final MovingAverageSupplier movingAverageSupplier) {
         super(barSeries, length - 1);
-        checkArgument(length > 0, "`length` must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero");
         volume = volume(barSeries);
         averageVolume = movingAverageSupplier.supply(volume, length);
     }

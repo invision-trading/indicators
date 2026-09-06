@@ -59,7 +59,7 @@ public class CorrelationCoefficient extends Indicator<Num> {
 
     protected CorrelationCoefficient(final Indicator<Num> first, final Indicator<Num> second, final int length, final boolean unbiased) {
         super(first.getSeries(), length - 1);
-        checkArgument(length > 0, "`length` must be greater than zero!");
+        checkArgument(length > 0, "`length` must be greater than zero");
         variance1 = variance(first, length, unbiased);
         variance2 = variance(second, length, unbiased);
         covariance = covariance(first, second, length, unbiased);

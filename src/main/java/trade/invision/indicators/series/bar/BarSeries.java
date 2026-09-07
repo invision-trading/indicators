@@ -18,28 +18,28 @@ import java.util.Collection;
 public class BarSeries extends Series<Bar> {
 
     /**
-     * @see Series#Series(int)
+     * Calls {@link Series#Series(int)}.
      */
     public BarSeries(final int maximumLength) {
         super(maximumLength);
     }
 
     /**
-     * @see Series#Series(Collection, int)
+     * Calls {@link Series#Series(Collection, int)}.
      */
     public BarSeries(final @Nullable Collection<Bar> initialValues, final int maximumLength) {
         super(initialValues, maximumLength);
     }
 
     /**
-     * @see Series#Series(int, NumFactory)
+     * Calls {@link Series#Series(int, NumFactory)}.
      */
     public BarSeries(final int maximumLength, final @Nullable NumFactory numFactory) {
         super(maximumLength, numFactory);
     }
 
     /**
-     * @see Series#Series(Collection, int, NumFactory, Num)
+     * Calls {@link Series#Series(Collection, int, NumFactory, Num)}.
      */
     public BarSeries(final @Nullable Collection<Bar> initialValues, final int maximumLength,
             final @Nullable NumFactory numFactory, final @Nullable Num epsilon) {

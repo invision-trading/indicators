@@ -9,7 +9,6 @@ import trade.invision.num.DecimalNum;
 import trade.invision.num.Num;
 import trade.invision.num.NumFactory;
 
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -30,7 +29,7 @@ import static trade.invision.num.DecimalNum.decimalNum64Factory;
  * @param <T> the {@link ImmutableTypeParameter}
  */
 @NullMarked
-public class Series<@ImmutableTypeParameter T> {
+public class Series<@ImmutableTypeParameter T extends @Nullable Object> {
 
     /**
      * The maximum number of values that this {@link Series} will store internally in memory. If the number of values
@@ -44,10 +43,11 @@ public class Series<@ImmutableTypeParameter T> {
     protected final @Getter NumFactory numFactory;
     /**
      * The {@link Num} to use as the epsilon in tolerant comparison operations that consumers of this {@link Series} may
-     * use.
+     * use, or <code>null</code> to not use an epsilon in tolerant comparison operations.
      */
-    protected final @Getter Num epsilon;
+    protected final @Getter @Nullable Num epsilon;
     protected final List<T> values;
+    protected final List<T> valuesView;
     /**
      * The index of the first value in this {@link Series}, which changes due to {@link #getMaximumLength()}. This will
      * be <code>-1</code> if {@link #isEmpty()} is <code>true</code>.
@@ -96,16 +96,17 @@ public class Series<@ImmutableTypeParameter T> {
      * @param maximumLength the {@link #getMaximumLength()}
      * @param numFactory    the {@link #getNumFactory()}, or <code>null</code> for
      *                      {@link DecimalNum#decimalNum64Factory()}
-     * @param epsilon       the {@link #getEpsilon()}, or <code>null</code> for {@link NumFactory#zero()}
+     * @param epsilon       the {@link #getEpsilon()}
      */
     public Series(final @Nullable Collection<T> initialValues, final int maximumLength,
             final @Nullable NumFactory numFactory, final @Nullable Num epsilon) {
         checkArgument(maximumLength > 0, "`maximumLength` must be greater than zero");
         this.maximumLength = maximumLength;
         this.numFactory = numFactory != null ? numFactory : decimalNum64Factory();
-        this.epsilon = epsilon != null ? epsilon : this.numFactory.zero();
+        this.epsilon = epsilon;
         // `ArrayList` has the fastest sequential access time
         values = initialValues != null ? new ArrayList<>(initialValues) : new ArrayList<>(0);
+        valuesView = unmodifiableList(values);
         if (values.isEmpty()) {
             startIndex = -1;
             endIndex = -1;
@@ -203,48 +204,17 @@ public class Series<@ImmutableTypeParameter T> {
     }
 
     /**
-     * Checks if this {@link Series} is empty ({@link #getLength()} is <code>0</code>).
-     *
-     * @return <code>true</code> if empty, <code>false</code> otherwise
+     * @return <code>true</code> if this {@link Series} is empty ({@link #getLength()} is <code>0</code>),
+     * <code>false</code> otherwise
      */
     public boolean isEmpty() {
         return getLength() == 0;
     }
 
     /**
-     * Returns a read-only view of this {@link Series} as a {@link List}.
-     *
-     * @return the {@link List} view
+     * @return a read-only {@link List} view of this {@link Series}
      */
-    public List<T> listView() {
-        return unmodifiableList(values);
-    }
-
-    /**
-     * Convenience method for {@link #getNumFactory()} {@link NumFactory#of(Number)}.
-     */
-    public Num numOf(final Number number) {
-        return numFactory.of(number);
-    }
-
-    /**
-     * Convenience method for {@link #getNumFactory()} {@link NumFactory#of(BigDecimal)}.
-     */
-    public Num numOf(final BigDecimal bigDecimal) {
-        return numFactory.of(bigDecimal);
-    }
-
-    /**
-     * Convenience method for {@link #getNumFactory()} {@link NumFactory#of(String)}.
-     */
-    public Num numOf(final String string) {
-        return numFactory.of(string);
-    }
-
-    /**
-     * Convenience method for {@link #getNumFactory()} {@link NumFactory#of(Num)}.
-     */
-    public Num numOf(final Num num) {
-        return numFactory.of(num);
+    public List<T> getListView() {
+        return valuesView;
     }
 }

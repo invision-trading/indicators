@@ -14,10 +14,10 @@ import java.util.Collection;
 public class ConstantArray<T> extends CachelessIndicator<T> {
 
     /**
-     * Calls {@link #constantArray(Series, Collection, boolean)} with {@link Series#listView()} on <code>series</code>.
+     * Calls {@link #constantArray(Series, Collection, boolean)} with {@link Series#getListView()} on <code>series</code>.
      */
     public static <T> ConstantArray<T> constantArray(final Series<T> series, final boolean loop) {
-        return constantArray(series, series.listView(), loop);
+        return constantArray(series, series.getListView(), loop);
     }
 
     /**
@@ -61,10 +61,7 @@ public class ConstantArray<T> extends CachelessIndicator<T> {
 
     @Override
     protected T calculate(final long index) {
-        if (loop) {
-            return constantArray[(int) (index % (long) constantArray.length)];
-        } else {
-            return index < constantArray.length ? constantArray[(int) index] : constantArray[constantArray.length - 1];
-        }
+        return loop ? constantArray[(int) (index % (long) constantArray.length)] :
+                index < constantArray.length ? constantArray[(int) index] : constantArray[constantArray.length - 1];
     }
 }

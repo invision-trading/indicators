@@ -15,28 +15,28 @@ import java.util.Collection;
 public class NumSeries extends Series<NumDatapoint> {
 
     /**
-     * @see Series#Series(int)
+     * Calls {@link Series#Series(int)}.
      */
     public NumSeries(final int maximumLength) {
         super(maximumLength);
     }
 
     /**
-     * @see Series#Series(Collection, int)
+     * Calls {@link Series#Series(Collection, int)}.
      */
     public NumSeries(final @Nullable Collection<NumDatapoint> initialValues, final int maximumLength) {
         super(initialValues, maximumLength);
     }
 
     /**
-     * @see Series#Series(int, NumFactory)
+     * Calls {@link Series#Series(int, NumFactory)}.
      */
     public NumSeries(final int maximumLength, final @Nullable NumFactory numFactory) {
         super(maximumLength, numFactory);
     }
 
     /**
-     * @see Series#Series(Collection, int, NumFactory, Num)
+     * Calls {@link Series#Series(Collection, int, NumFactory, Num)}.
      */
     public NumSeries(final @Nullable Collection<NumDatapoint> initialValues, final int maximumLength,
             final @Nullable NumFactory numFactory, final @Nullable Num epsilon) {

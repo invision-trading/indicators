@@ -1,7 +1,6 @@
 package trade.invision.indicators.series.bar;
 
 import com.google.errorprone.annotations.Immutable;
-import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Value;
 import org.jspecify.annotations.NullMarked;
@@ -13,6 +12,7 @@ import java.time.Instant;
 import java.time.temporal.Temporal;
 
 import static java.time.Duration.between;
+import static trade.invision.num.DoubleNum.doubleNum;
 
 /**
  * {@link Bar} represents the price data of an instrument within a span of time. A {@link Bar} may also be referred to
@@ -20,10 +20,14 @@ import static java.time.Duration.between;
  *
  * @see <a href="https://www.investopedia.com/terms/c/candlestick.asp">Investopedia</a>
  */
-@Value @AllArgsConstructor @Builder(toBuilder = true)
+@Value @Builder(toBuilder = true)
 @Immutable
 @NullMarked
 public class Bar {
+
+    // Instead of using `Num.getFactory().of(1)`, which may superfluously create `Num` objects, use `doubleNum(1)` since
+    // `Num` operations will always use the more precise `Num` implementation anyway
+    private static final Num ONE = doubleNum(1);
 
     /**
      * The start {@link Instant} of this {@link Bar} (inclusive).
@@ -41,39 +45,52 @@ public class Bar {
     Num tradeCount;
 
     /**
-     * Instantiates a new {@link Bar}.
-     *
-     * @param start       the start {@link Instant}
-     * @param duration    the {@link Duration}
-     * @param tradePrice  the trade price {@link Num}
-     * @param tradeVolume the trade volume {@link Num}
+     * Calls {@link #Bar(Instant, Duration, Num, Num, Num, Num, Num, Num)} with OHLC set to <code>tracePrice</code>.
      */
-    public Bar(final Instant start, final Duration duration, final Num tradePrice, final Num tradeVolume) {
-        this(start, duration, tradePrice, tradePrice, tradePrice, tradePrice, tradeVolume, tradePrice.factory().one());
+    public Bar(final Instant start, final Duration duration, final Num tradePrice, final @Nullable Num tradeVolume,
+            final @Nullable Num tradeCount) {
+        this(start, duration, tradePrice, tradePrice, tradePrice, tradePrice, tradeVolume, tradeCount);
+    }
+
+    /**
+     * Calls {@link #Bar(Instant, Instant, Num, Num, Num, Num, Num, Num)} with <code>end</code> set to
+     * <code>start</code> {@link Duration#plus(Duration)}.
+     */
+    public Bar(final Instant start, final Duration duration, final Num open, final Num high, final Num low,
+            final Num close, final @Nullable Num volume, final @Nullable Num tradeCount) {
+        this(start, start.plus(duration), open, high, low, close, volume, tradeCount);
+    }
+
+    /**
+     * Calls {@link #Bar(Instant, Instant, Num, Num, Num, Num, Num, Num)} with OHLC set to <code>tracePrice</code>.
+     */
+    public Bar(final Instant start, final Instant end, final Num tradePrice, final @Nullable Num tradeVolume,
+            final @Nullable Num tradeCount) {
+        this(start, end, tradePrice, tradePrice, tradePrice, tradePrice, tradeVolume, tradeCount);
     }
 
     /**
      * Instantiates a new {@link Bar}.
      *
-     * @param start      the start {@link Instant}
-     * @param duration   the {@link Duration}
+     * @param start      the {@link #getStart()}
+     * @param end        the {@link #getEnd()}
      * @param open       the open {@link Num}
      * @param high       the high {@link Num}
      * @param low        the low {@link Num}
      * @param close      the close {@link Num}
-     * @param volume     the volume {@link Num}
-     * @param tradeCount the trade count {@link Num}
+     * @param volume     the volume {@link Num}, or <code>null</code> for <code>1</code>
+     * @param tradeCount the trade count {@link Num}, or <code>null</code> for <code>1</code>
      */
-    public Bar(final Instant start, final Duration duration, final Num open, final Num high, final Num low,
-            final Num close, final Num volume, final Num tradeCount) {
+    public Bar(final Instant start, final Instant end, final Num open, final Num high, final Num low, final Num close,
+            final @Nullable Num volume, final @Nullable Num tradeCount) {
         this.start = start;
-        end = start.plus(duration);
+        this.end = end;
         this.open = open;
         this.high = high;
         this.low = low;
         this.close = close;
-        this.volume = volume;
-        this.tradeCount = tradeCount;
+        this.volume = volume != null ? volume : ONE;
+        this.tradeCount = tradeCount != null ? tradeCount : ONE;
     }
 
     /**

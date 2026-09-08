@@ -1,0 +1,61 @@
+package trade.invision.indicators.indicators.truerange;
+
+import com.github.benmanes.caffeine.cache.Cache;
+import com.github.benmanes.caffeine.cache.Caffeine;
+import lombok.Value;
+import org.jspecify.annotations.NullMarked;
+import trade.invision.indicators.indicators.Indicator;
+import trade.invision.indicators.indicators.movingaverage.MovingAverageSupplier;
+import trade.invision.indicators.series.bar.Bar;
+import trade.invision.indicators.series.bar.BarSeries;
+import trade.invision.num.Num;
+
+import static com.google.common.base.Preconditions.checkArgument;
+import static trade.invision.indicators.indicators.truerange.TrueRange.trueRange;
+
+/**
+ * {@link AverageTrueRange} is a {@link Num} {@link Indicator} to provide an Average True Range (ATR) over a
+ * <code>length</code> of {@link Bar}s.
+ *
+ * @see <a href="https://www.investopedia.com/terms/a/atr.asp">Investopedia</a>
+ */
+@NullMarked
+public class AverageTrueRange extends Indicator<Num> {
+
+    /**
+     * Gets a {@link AverageTrueRange}.
+     *
+     * @param barSeries             the {@link BarSeries}
+     * @param length                the number of values to look back at
+     * @param movingAverageSupplier the {@link MovingAverageSupplier}
+     */
+    public static AverageTrueRange averageTrueRange(final BarSeries barSeries, final int length,
+            final MovingAverageSupplier movingAverageSupplier) {
+        return CACHE.get(new CacheKey(barSeries, length, movingAverageSupplier),
+                key -> new AverageTrueRange(key.barSeries, key.length, key.movingAverageSupplier));
+    }
+
+    private static final Cache<CacheKey, AverageTrueRange> CACHE = Caffeine.newBuilder().weakValues().build();
+
+    @Value
+    private static class CacheKey {
+
+        BarSeries barSeries;
+        int length;
+        MovingAverageSupplier movingAverageSupplier;
+    }
+
+    private final Indicator<Num> movingAverage;
+
+    protected AverageTrueRange(final BarSeries barSeries, final int length,
+            final MovingAverageSupplier movingAverageSupplier) {
+        super(barSeries, length - 1);
+        checkArgument(length > 0, "`length` must be greater than zero");
+        movingAverage = movingAverageSupplier.supply(trueRange(barSeries), length);
+    }
+
+    @Override
+    protected Num calculate(final long index) {
+        return movingAverage.getValue(index);
+    }
+}

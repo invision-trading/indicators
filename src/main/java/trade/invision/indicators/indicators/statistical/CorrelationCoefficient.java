@@ -21,14 +21,6 @@ import static trade.invision.indicators.indicators.statistical.Variance.variance
 public class CorrelationCoefficient extends Indicator<Num> {
 
     /**
-     * @see #correlationCoefficient(Indicator, Indicator, int, boolean)
-     */
-    public static CorrelationCoefficient cc(final Indicator<Num> first, final Indicator<Num> second, final int length,
-            final boolean unbiased) {
-        return correlationCoefficient(first, second, length, unbiased);
-    }
-
-    /**
      * Gets a {@link CorrelationCoefficient}.
      *
      * @param first    the first {@link Indicator}

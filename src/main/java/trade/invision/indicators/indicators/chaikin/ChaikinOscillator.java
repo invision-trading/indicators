@@ -5,16 +5,16 @@ import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
 import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
-import trade.invision.indicators.indicators.ad.AccumulationDistribution;
-import trade.invision.indicators.indicators.ma.ema.ExponentialMovingAverage;
+import trade.invision.indicators.indicators.accumulationdistribution.AccumulationDistribution;
+import trade.invision.indicators.indicators.movingaverage.exponential.ExponentialMovingAverage;
 import trade.invision.indicators.series.bar.Bar;
 import trade.invision.indicators.series.bar.BarSeries;
 import trade.invision.num.Num;
 
 import static com.google.common.base.Preconditions.checkArgument;
 import static java.lang.Math.max;
-import static trade.invision.indicators.indicators.ad.AccumulationDistribution.accumulationDistribution;
-import static trade.invision.indicators.indicators.ma.ema.ExponentialMovingAverage.exponentialMovingAverage;
+import static trade.invision.indicators.indicators.accumulationdistribution.AccumulationDistribution.accumulationDistribution;
+import static trade.invision.indicators.indicators.movingaverage.exponential.ExponentialMovingAverage.exponentialMovingAverage;
 
 /**
  * {@link ChaikinOscillator} is a {@link Num} {@link Indicator} to provide the Chaikin Oscillator (CO) over a
@@ -24,14 +24,6 @@ import static trade.invision.indicators.indicators.ma.ema.ExponentialMovingAvera
  */
 @NullMarked
 public class ChaikinOscillator extends Indicator<Num> {
-
-    /**
-     * @see #chaikinOscillator(BarSeries, int, int, Num)
-     */
-    public static ChaikinOscillator co(final BarSeries barSeries, final int shortEmaLength, final int longEmaLength,
-            final Num smoothing) {
-        return chaikinOscillator(barSeries, shortEmaLength, longEmaLength, smoothing);
-    }
 
     /**
      * Gets a {@link ChaikinOscillator}.

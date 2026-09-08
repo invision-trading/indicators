@@ -19,13 +19,6 @@ import trade.invision.num.Num;
 public class Ohlc4 extends Indicator<Num> {
 
     /**
-     * @see #ohlc4(BarSeries)
-     */
-    public static Ohlc4 averagePrice(final BarSeries barSeries) {
-        return ohlc4(barSeries);
-    }
-
-    /**
      * Gets a {@link Ohlc4}.
      *
      * @param barSeries the {@link BarSeries}

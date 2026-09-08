@@ -21,13 +21,6 @@ import static trade.invision.indicators.indicators.statistical.StandardDeviation
 public class StandardError extends Indicator<Num> {
 
     /**
-     * @see #standardError(Indicator, int, boolean)
-     */
-    public static StandardError stderr(final Indicator<Num> indicator, final int length, final boolean unbiased) {
-        return standardError(indicator, length, unbiased);
-    }
-
-    /**
      * Gets a {@link StandardError}.
      *
      * @param indicator the {@link Indicator}

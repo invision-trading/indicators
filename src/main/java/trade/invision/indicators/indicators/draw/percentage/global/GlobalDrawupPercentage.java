@@ -19,13 +19,6 @@ import trade.invision.num.Num;
 public class GlobalDrawupPercentage extends AbstractDrawupDrawdown {
 
     /**
-     * @see #globalDrawupPercentage(Indicator)
-     */
-    public static GlobalDrawupPercentage mdu(final Indicator<Num> indicator) {
-        return globalDrawupPercentage(indicator);
-    }
-
-    /**
      * Gets a {@link GlobalDrawupPercentage}.
      *
      * @param indicator the {@link Indicator}

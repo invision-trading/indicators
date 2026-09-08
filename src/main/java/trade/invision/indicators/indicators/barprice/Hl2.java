@@ -19,13 +19,6 @@ import trade.invision.num.Num;
 public class Hl2 extends Indicator<Num> {
 
     /**
-     * @see #hl2(BarSeries)
-     */
-    public static Hl2 medianPrice(final BarSeries barSeries) {
-        return hl2(barSeries);
-    }
-
-    /**
      * Gets a {@link Hl2}.
      *
      * @param barSeries the {@link BarSeries}

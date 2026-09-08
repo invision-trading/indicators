@@ -21,13 +21,6 @@ import static java.lang.Math.max;
 public class CumulativeProduct extends Indicator<Num> {
 
     /**
-     * @see #cumulativeProduct(Indicator, int)
-     */
-    public static CumulativeProduct multiplication(final Indicator<Num> indicator, final int length) {
-        return cumulativeProduct(indicator, length);
-    }
-
-    /**
      * Gets a {@link CumulativeProduct}.
      *
      * @param indicator the {@link Num} {@link Indicator}

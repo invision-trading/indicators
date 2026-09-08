@@ -21,13 +21,6 @@ import static java.lang.Math.max;
 public class CumulativeSum extends Indicator<Num> {
 
     /**
-     * @see #cumulativeSum(Indicator, int)
-     */
-    public static CumulativeSum summation(final Indicator<Num> indicator, final int length) {
-        return cumulativeSum(indicator, length);
-    }
-
-    /**
      * Gets a {@link CumulativeSum}.
      *
      * @param indicator the {@link Num} {@link Indicator}

@@ -20,13 +20,6 @@ import static trade.invision.indicators.indicators.statistical.Variance.variance
 public class StandardDeviation extends Indicator<Num> {
 
     /**
-     * @see #standardDeviation(Indicator, int, boolean)
-     */
-    public static StandardDeviation stddev(final Indicator<Num> indicator, final int length, final boolean unbiased) {
-        return standardDeviation(indicator, length, unbiased);
-    }
-
-    /**
      * Gets a {@link StandardDeviation}.
      *
      * @param indicator the {@link Indicator}

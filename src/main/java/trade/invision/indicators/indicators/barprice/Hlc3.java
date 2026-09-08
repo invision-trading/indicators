@@ -19,13 +19,6 @@ import trade.invision.num.Num;
 public class Hlc3 extends Indicator<Num> {
 
     /**
-     * @see #hlc3(BarSeries)
-     */
-    public static Hlc3 typicalPrice(final BarSeries barSeries) {
-        return hlc3(barSeries);
-    }
-
-    /**
      * Gets a {@link Hlc3}.
      *
      * @param barSeries the {@link BarSeries}

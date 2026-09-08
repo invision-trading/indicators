@@ -7,16 +7,16 @@ import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.RecursiveIndicator;
 import trade.invision.indicators.indicators.barprice.Hl2;
-import trade.invision.indicators.indicators.ma.MovingAverageSupplier;
+import trade.invision.indicators.indicators.movingaverage.MovingAverageSupplier;
 import trade.invision.indicators.indicators.previous.PreviousValue;
-import trade.invision.indicators.indicators.tr.AverageTrueRange;
+import trade.invision.indicators.indicators.truerange.AverageTrueRange;
 import trade.invision.indicators.series.bar.BarSeries;
 import trade.invision.num.Num;
 
 import static trade.invision.indicators.indicators.bar.Close.close;
 import static trade.invision.indicators.indicators.barprice.Hl2.hl2;
 import static trade.invision.indicators.indicators.previous.PreviousValue.previousValue;
-import static trade.invision.indicators.indicators.tr.AverageTrueRange.averageTrueRange;
+import static trade.invision.indicators.indicators.truerange.AverageTrueRange.averageTrueRange;
 
 /**
  * {@link SupertrendUpperBand} is a {@link Num} {@link Indicator} to provide the upper band of a Supertrend over a

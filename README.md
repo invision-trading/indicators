@@ -1,8 +1,10 @@
 # Indicators
 
-[![Maven Central Version](https://img.shields.io/maven-central/v/trade.invision/indicators)](https://central.sonatype.com/artifact/trade.invision/indicators)
-[![javadoc](https://javadoc.io/badge2/trade.invision/indicators/javadoc.svg)](https://javadoc.io/doc/trade.invision/indicators)
-[![GitHub License](https://img.shields.io/github/license/invision-trading/indicators)](https://github.com/invision-trading/indicators/blob/main/LICENSE.txt)
+[![Maven Central](https://img.shields.io/badge/Maven_Central-1.2.0-blue?logo=apachemaven)](https://central.sonatype.com/artifact/trade.invision/indicators)
+[![Javadoc](https://img.shields.io/badge/javadoc-1.2.0-brightgreen)](https://javadoc.io/doc/trade.invision/indicators)
+[![Codecov](https://codecov.io/gh/invision-trading/indicators/graph/badge.svg?token=16FOJ9QJPR)](https://codecov.io/gh/invision-trading/indicators)
+[![Java Version](https://img.shields.io/badge/Java_Version-25-orange?logo=java)](https://openjdk.org/projects/jdk/25)
+[![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/invision-trading/indicators/blob/main/LICENSE.txt)
 
 A Java library that provides a variety of technical [indicators](https://www.investopedia.com/terms/i/indicator.asp) for
 time series data, such as [OHLC bars](https://www.investopedia.com/terms/c/candlestick.asp).
@@ -61,7 +63,7 @@ and prevents
 [`StackOverflowError`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StackOverflowError.html)
 exceptions. Typically, an `Indicator` will be one of the following three types:
 [`Num`](https://javadoc.io/doc/trade.invision/num/latest/trade/invision/num/Num.html) (decimal number),
-[`Boolean`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html) (true/false), or
+[`Boolean`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html) (`true`/`false`), or
 [`Instant`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Instant.html) (timestamp). Each
 `Indicator` implementation provides a public static method for consumers to acquire an instance reference to the
 `Indicator`, as the constructor for `Indicator` implementations is `protected` and cannot be instantiated directly. 
@@ -182,7 +184,7 @@ guidelines for creating `Indicator` class implementations are as follows:
 
 - There should only be one constructor and it should use the `protected` access modifier.
 - Create public static methods for consumers to use for instantiation or retrieval from a weak-valued instance cache.
-  The method name should be the full indicator name. Add overloads for acronyms.
+  The method name should be the full indicator name. Do not use acronyms.
 - All implementations should implement a weak-valued instance cache, except for implementations that are subclasses of
   `CachelessIndicator` or `Num`/`Boolean`/`Instant` operations (e.g. `UnaryOperation`, `BinaryOperation`, and
   `TernaryOperation`).

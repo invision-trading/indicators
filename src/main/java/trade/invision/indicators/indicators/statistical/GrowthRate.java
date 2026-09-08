@@ -23,13 +23,6 @@ import static trade.invision.indicators.indicators.previous.PreviousRatio.previo
 public class GrowthRate extends Indicator<Num> {
 
     /**
-     * @see #growthRate(Indicator, int)
-     */
-    public static GrowthRate gr(final Indicator<Num> indicator, final int length) {
-        return growthRate(indicator, length);
-    }
-
-    /**
      * Gets a {@link GrowthRate}.
      *
      * @param indicator the {@link Indicator}

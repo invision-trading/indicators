@@ -7,7 +7,7 @@ import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.RecursiveIndicator;
 import trade.invision.indicators.indicators.bar.Close;
-import trade.invision.indicators.indicators.ma.MovingAverageSupplier;
+import trade.invision.indicators.indicators.movingaverage.MovingAverageSupplier;
 import trade.invision.indicators.series.bar.Bar;
 import trade.invision.indicators.series.bar.BarSeries;
 import trade.invision.num.Num;

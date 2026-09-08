@@ -5,11 +5,11 @@ import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
 import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
-import trade.invision.indicators.indicators.ma.sma.SimpleMovingAverage;
+import trade.invision.indicators.indicators.movingaverage.simple.SimpleMovingAverage;
 import trade.invision.num.Num;
 
 import static com.google.common.base.Preconditions.checkArgument;
-import static trade.invision.indicators.indicators.ma.sma.SimpleMovingAverage.simpleMovingAverage;
+import static trade.invision.indicators.indicators.movingaverage.simple.SimpleMovingAverage.simpleMovingAverage;
 import static trade.invision.indicators.indicators.statistical.StandardDeviation.standardDeviation;
 
 /**
@@ -20,13 +20,6 @@ import static trade.invision.indicators.indicators.statistical.StandardDeviation
  */
 @NullMarked
 public class StandardScore extends Indicator<Num> {
-
-    /**
-     * @see #standardScore(Indicator, int, boolean)
-     */
-    public static StandardScore zScore(final Indicator<Num> indicator, final int length, final boolean unbiased) {
-        return standardScore(indicator, length, unbiased);
-    }
 
     /**
      * Gets a {@link StandardScore}.

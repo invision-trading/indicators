@@ -16,13 +16,6 @@ import trade.invision.num.Num;
 public class Low extends CachelessIndicator<Num> {
 
     /**
-     * @see #low(BarSeries)
-     */
-    public static Low l(final BarSeries barSeries) {
-        return low(barSeries);
-    }
-
-    /**
      * Gets a {@link Low}.
      *
      * @param barSeries the {@link BarSeries}

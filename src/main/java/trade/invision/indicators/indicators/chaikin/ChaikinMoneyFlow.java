@@ -12,9 +12,9 @@ import trade.invision.num.Num;
 
 import static com.google.common.base.Preconditions.checkArgument;
 import static trade.invision.indicators.indicators.bar.Volume.volume;
-import static trade.invision.indicators.indicators.clv.CloseLocationValue.closeLocationValue;
+import static trade.invision.indicators.indicators.closelocationvalue.CloseLocationValue.closeLocationValue;
 import static trade.invision.indicators.indicators.cumulative.CumulativeSum.cumulativeSum;
-import static trade.invision.indicators.indicators.operation.binary.NumBinaryOperations.multiply;
+import static trade.invision.indicators.indicators.operation.binary.operations.NumBinaryOperations.multiply;
 
 /**
  * {@link ChaikinMoneyFlow} is a {@link Num} {@link Indicator} to provide the Chaikin Money Flow (CMF) over a
@@ -24,13 +24,6 @@ import static trade.invision.indicators.indicators.operation.binary.NumBinaryOpe
  */
 @NullMarked
 public class ChaikinMoneyFlow extends Indicator<Num> {
-
-    /**
-     * @see #chaikinMoneyFlow(BarSeries, int)
-     */
-    public static ChaikinMoneyFlow cmf(final BarSeries barSeries, final int length) {
-        return chaikinMoneyFlow(barSeries, length);
-    }
 
     /**
      * Gets a {@link ChaikinMoneyFlow}.

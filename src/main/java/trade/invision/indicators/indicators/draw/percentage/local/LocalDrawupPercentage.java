@@ -19,13 +19,6 @@ import trade.invision.num.Num;
 public class LocalDrawupPercentage extends AbstractDrawupDrawdown {
 
     /**
-     * @see #localDrawupPercentage(Indicator, int)
-     */
-    public static LocalDrawupPercentage du(final Indicator<Num> indicator, final int length) {
-        return localDrawupPercentage(indicator, length);
-    }
-
-    /**
      * Gets a {@link LocalDrawupPercentage}.
      *
      * @param indicator the {@link Indicator}

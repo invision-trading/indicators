@@ -11,7 +11,7 @@ import trade.invision.num.Num;
 import static com.google.common.base.Preconditions.checkArgument;
 import static java.lang.Math.min;
 import static trade.invision.indicators.indicators.cumulative.CumulativeSum.cumulativeSum;
-import static trade.invision.indicators.indicators.operation.unary.NumUnaryOperations.square;
+import static trade.invision.indicators.indicators.operation.unary.operations.NumUnaryOperations.square;
 
 /**
  * {@link RootMeanSquare} is a {@link Num} {@link Indicator} to provide the statistical root-mean-square (RMS) over a
@@ -21,13 +21,6 @@ import static trade.invision.indicators.indicators.operation.unary.NumUnaryOpera
  */
 @NullMarked
 public class RootMeanSquare extends Indicator<Num> {
-
-    /**
-     * @see #rootMeanSquare(Indicator, int)
-     */
-    public static RootMeanSquare rms(final Indicator<Num> indicator, final int length) {
-        return rootMeanSquare(indicator, length);
-    }
 
     /**
      * Gets a {@link RootMeanSquare}.

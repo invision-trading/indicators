@@ -16,7 +16,7 @@ import static java.lang.Math.max;
 public abstract class RecursiveIndicator<T> extends CachingIndicator<T> {
 
     /**
-     * @see CachingIndicator#CachingIndicator(Series, int)
+     * Calls {@link CachingIndicator#CachingIndicator(Series, int)}.
      */
     public RecursiveIndicator(final Series<?> series, final int minimumStableIndex) {
         super(series, minimumStableIndex);

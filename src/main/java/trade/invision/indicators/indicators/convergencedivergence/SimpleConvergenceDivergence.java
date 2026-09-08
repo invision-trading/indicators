@@ -17,10 +17,9 @@ import static trade.invision.indicators.indicators.risingfalling.local.LocalRisi
  * {@link SimpleConvergenceDivergence} is a {@link Boolean} {@link Indicator} to test whether two {@link Num}
  * {@link Indicator}s converge or diverge over a <code>length</code> of values. "Simple" convergence-divergence uses a
  * basic evaluation technique that tests if the percentage of values in a timeframe that align with the given
- * convergence-divergence
- * <code>type</code> are above a given threshold. This requires less computational power than "complex"
- * convergence-divergence. Internally, this uses the {@link LocalRisingPercentage} and {@link LocalFallingPercentage}
- * {@link Indicator}s.
+ * convergence-divergence <code>type</code> are above a given threshold. This requires less computational power than
+ * "complex" convergence-divergence. Internally, this uses the {@link LocalRisingPercentage} and
+ * {@link LocalFallingPercentage} {@link Indicator}s.
  *
  * @see <a href="https://www.investopedia.com/terms/d/divergence.asp">Investopedia</a>
  */

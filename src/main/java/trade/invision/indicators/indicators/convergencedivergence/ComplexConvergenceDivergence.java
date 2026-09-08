@@ -82,11 +82,8 @@ public class ComplexConvergenceDivergence extends Indicator<Boolean> {
         this.correlationThreshold = correlationThreshold;
         this.slopeThreshold = slopeThreshold;
         slopeThresholdNegated = slopeThreshold.negate();
-        if (!correlationThreshold.isZero(series.getEpsilon())) {
-            correlationCoefficient = correlationCoefficient(first, second, length, unbiased);
-        } else {
-            correlationCoefficient = null;
-        }
+        correlationCoefficient = correlationThreshold.isZero(series.getEpsilon()) ? null :
+                correlationCoefficient(first, second, length, unbiased);
         if (!slopeThreshold.isZero(series.getEpsilon())) {
             firstSlope = linearRegressionSlope(first, length);
             secondSlope = linearRegressionSlope(second, length);

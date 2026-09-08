@@ -74,10 +74,10 @@ public class Supertrend extends RecursiveIndicator<Num> {
         final var upper = upperBand.getValue(index);
         if (previousValue.equals(upperBand.getValue(index - 1))) {
             return closePrice.isGreaterThan(upper) ? lower : upper;
-        } else if (previousValue.equals(lowerBand.getValue(index - 1))) {
-            return closePrice.isLessThan(lower) ? upper : lower;
-        } else {
-            return previousValue;
         }
+        if (previousValue.equals(lowerBand.getValue(index - 1))) {
+            return closePrice.isLessThan(lower) ? upper : lower;
+        }
+        return previousValue;
     }
 }

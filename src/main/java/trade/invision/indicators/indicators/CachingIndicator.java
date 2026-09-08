@@ -13,7 +13,7 @@ import trade.invision.indicators.series.Series;
 public abstract class CachingIndicator<T> extends Indicator<T> {
 
     /**
-     * @see Indicator#Indicator(Series, int)
+     * Calls {@link Indicator#Indicator(Series, int)}.
      */
     public CachingIndicator(final Series<?> series, final int minimumStableIndex) {
         super(series, minimumStableIndex);

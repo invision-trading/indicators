@@ -6,6 +6,8 @@ import lombok.Getter;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import trade.invision.indicators.series.Series;
+import trade.invision.num.Num;
+import trade.invision.num.NumFactory;
 
 /**
  * {@link Indicator} is an abstract class for performing calculations on a {@link Series} or another {@link Indicator},
@@ -79,38 +81,39 @@ public abstract class Indicator<@ImmutableTypeParameter T> {
     public T getValue(final long index) {
         if (index > series.getEndIndex()) {
             return calculate(index);
-        } else if (index < series.getStartIndex()) {
-            return calculate(0);
-        } else if (index == cachedIndex && cachedValue != null && series.getAddCallCount() == cachedAddCallCount) {
-            return cachedValue;
-        } else {
-            T value;
-            if (cacheSeries != null) {
-                // Ensure the `cacheSeries` indices follow the `series` indices
-                for (var count = cacheSeries.getEndIndex(); count < series.getEndIndex(); count++) {
-                    cacheSeries.add(null);
-                }
-                if (index == series.getEndIndex() && series.getAddCallCount() != cachedAddCallCount) {
-                    value = calculate(index);
-                    cacheSeries.replaceLast(value);
-                } else {
-                    value = cacheSeries.get(index);
-                    if (value == null) {
-                        value = calculate(index);
-                        cacheSeries.set(index, value);
-                    }
-                }
-            } else {
-                value = calculate(index);
-            }
-            cachedIndex = index;
-            cachedValue = value;
-            cachedAddCallCount = series.getAddCallCount();
-            return value;
         }
+        if (index < series.getStartIndex()) {
+            return calculate(0);
+        }
+        if (index == cachedIndex && cachedValue != null && series.getAddCallCount() == cachedAddCallCount) {
+            return cachedValue;
+        }
+        T value;
+        if (cacheSeries != null) {
+            // Ensure the `cacheSeries` indices follow the `series` indices
+            for (var count = cacheSeries.getEndIndex(); count < series.getEndIndex(); count++) {
+                cacheSeries.add(null);
+            }
+            if (index == series.getEndIndex() && series.getAddCallCount() != cachedAddCallCount) {
+                value = calculate(index);
+                cacheSeries.replaceLast(value);
+            } else {
+                value = cacheSeries.get(index);
+                if (value == null) {
+                    value = calculate(index);
+                    cacheSeries.set(index, value);
+                }
+            }
+        } else {
+            value = calculate(index);
+        }
+        cachedIndex = index;
+        cachedValue = value;
+        cachedAddCallCount = series.getAddCallCount();
+        return value;
     }
 
-    protected final class CacheSeries extends Series<T> {
+    protected final class CacheSeries extends Series<@Nullable T> {
 
         private CacheSeries() {
             super(series.getMaximumLength());
@@ -129,8 +132,6 @@ public abstract class Indicator<@ImmutableTypeParameter T> {
      * {@link Series#getMaximumLength()}.
      *
      * @return this {@link Indicator}, for method chaining
-     *
-     * @see #getValue(long)
      */
     @SuppressWarnings("unchecked")
     public <A extends Indicator<T>> A caching() {

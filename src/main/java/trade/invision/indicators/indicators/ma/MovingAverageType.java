@@ -19,62 +19,62 @@ import trade.invision.indicators.indicators.ma.wma.WeightedMovingAverage;
 public enum MovingAverageType {
 
     /**
-     * @see SimpleMovingAverage
+     * {@link SimpleMovingAverage}
      */
     SIMPLE,
 
     /**
-     * @see ExponentialMovingAverage
+     * {@link ExponentialMovingAverage}
      */
     EXPONENTIAL,
 
     /**
-     * @see DoubleExponentialMovingAverage
+     * {@link DoubleExponentialMovingAverage}
      */
     DOUBLE_EXPONENTIAL,
 
     /**
-     * @see TripleExponentialMovingAverage
+     * {@link TripleExponentialMovingAverage}
      */
     TRIPLE_EXPONENTIAL,
 
     /**
-     * @see WellesWilderMovingAverage
+     * {@link WellesWilderMovingAverage}
      */
     WELLES_WILDER,
 
     /**
-     * @see ZeroLagExponentialMovingAverage
+     * {@link ZeroLagExponentialMovingAverage}
      */
     ZERO_LAG_EXPONENTIAL,
 
     /**
-     * @see HullMovingAverage
+     * {@link HullMovingAverage}
      */
     HULL,
 
     /**
-     * @see KaufmansAdaptiveMovingAverage
+     * {@link KaufmansAdaptiveMovingAverage}
      */
     KAUFMANS_ADAPTIVE,
 
     /**
-     * @see LeastSquaresMovingAverage
+     * {@link LeastSquaresMovingAverage}
      */
     LEAST_SQUARES,
 
     /**
-     * @see PredictiveLeastSquaresMovingAverage
+     * {@link PredictiveLeastSquaresMovingAverage}
      */
     PREDICTIVE_LEAST_SQUARES,
 
     /**
-     * @see WeightedMovingAverage
+     * {@link WeightedMovingAverage}
      */
     WEIGHTED,
 
     /**
-     * @see LinearlyWeightedMovingAverage
+     * {@link LinearlyWeightedMovingAverage}
      */
     LINEARLY_WEIGHTED
 }

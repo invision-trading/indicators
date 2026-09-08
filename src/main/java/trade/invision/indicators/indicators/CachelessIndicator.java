@@ -14,7 +14,7 @@ import trade.invision.indicators.series.Series;
 public abstract class CachelessIndicator<T> extends Indicator<T> {
 
     /**
-     * @see Indicator#Indicator(Series, int)
+     * Calls {@link Indicator#Indicator(Series, int)}.
      */
     public CachelessIndicator(final Series<?> series, final int minimumStableIndex) {
         super(series, minimumStableIndex);

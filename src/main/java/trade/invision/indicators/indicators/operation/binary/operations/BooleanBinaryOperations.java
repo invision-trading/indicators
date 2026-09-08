@@ -72,19 +72,4 @@ public final class BooleanBinaryOperations {
     public static Indicator<Boolean> isEqual(final Indicator<Boolean> left, final Indicator<Boolean> right) {
         return binaryOperation((l, r) -> l == r, left, right);
     }
-
-    /**
-     * Creates a {@link Boolean} {@link Indicator} that performs a boolean inequality binary comparison using the given
-     * inputs.
-     *
-     * @param left  the left operand
-     * @param right the right operand
-     *
-     * @return the {@link Boolean} {@link Indicator}
-     *
-     * @see BinaryOperation
-     */
-    public static Indicator<Boolean> isNotEqual(final Indicator<Boolean> left, final Indicator<Boolean> right) {
-        return binaryOperation((l, r) -> l != r, left, right);
-    }
 }

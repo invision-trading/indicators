@@ -14,7 +14,8 @@ import static trade.invision.indicators.indicators.operation.ternary.TernaryOper
 public final class BooleanTernaryOperations {
 
     /**
-     * Creates a {@link Boolean} {@link Indicator} that performs an if-else ternary operation on the given operands.
+     * Creates a {@link Boolean} {@link Indicator} that performs an <code>if-else</code> ternary operation on the given
+     * operands.
      *
      * @param conditional    the conditional
      * @param trueCondition  the true condition

@@ -51,6 +51,6 @@ public class TrueRange extends Indicator<Num> {
         final var previousBar = barSeries.get(index - 1);
         final var hc = currentBar.getHigh().subtract(previousBar.getClose()).absoluteValue();
         final var lc = currentBar.getLow().subtract(previousBar.getClose()).absoluteValue();
-        return hl.maximum(hc.maximum(lc));
+        return hl.max(hc.max(lc));
     }
 }

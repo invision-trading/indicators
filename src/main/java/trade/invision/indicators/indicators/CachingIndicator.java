@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators;
 
+import com.google.errorprone.annotations.ImmutableTypeParameter;
 import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.series.Series;
 
@@ -10,7 +11,7 @@ import trade.invision.indicators.series.Series;
  * @param <T> the {@link Indicator} type
  */
 @NullMarked
-public abstract class CachingIndicator<T> extends Indicator<T> {
+public abstract class CachingIndicator<@ImmutableTypeParameter T> extends Indicator<T> {
 
     /**
      * Calls {@link Indicator#Indicator(Series, int)}.

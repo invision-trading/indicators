@@ -24,6 +24,7 @@ public final class BooleanBinaryOperations {
      *
      * @see BinaryOperation
      */
+    @SuppressWarnings("ShortCircuitBoolean")
     public static Indicator<Boolean> and(final Indicator<Boolean> left, final Indicator<Boolean> right) {
         return binaryOperation((l, r) -> l & r, left, right);
     }
@@ -39,6 +40,7 @@ public final class BooleanBinaryOperations {
      *
      * @see BinaryOperation
      */
+    @SuppressWarnings("ShortCircuitBoolean")
     public static Indicator<Boolean> or(final Indicator<Boolean> left, final Indicator<Boolean> right) {
         return binaryOperation((l, r) -> l | r, left, right);
     }
@@ -70,6 +72,6 @@ public final class BooleanBinaryOperations {
      * @see BinaryOperation
      */
     public static Indicator<Boolean> isEqual(final Indicator<Boolean> left, final Indicator<Boolean> right) {
-        return binaryOperation((l, r) -> l == r, left, right);
+        return binaryOperation(Boolean::equals, left, right);
     }
 }

@@ -130,7 +130,7 @@ public class BollingerBands extends Indicator<BollingerBandsResult> {
             final boolean unbiased) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero");
-        checkArgument(resultTypes != null && !resultTypes.isEmpty(), "`resultTypes` must not be null or empty");
+        checkArgument(!resultTypes.isEmpty(), "`resultTypes` must not be empty");
         this.indicator = indicator;
         this.resultTypes = new HashSet<>(resultTypes);
         this.multiplier = multiplier;

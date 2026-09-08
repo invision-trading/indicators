@@ -47,6 +47,6 @@ public class Gain extends PreviousDifference {
 
     @Override
     protected Num calculate(final long index) {
-        return super.calculate(index).maximum(0);
+        return super.calculate(index).max(0);
     }
 }

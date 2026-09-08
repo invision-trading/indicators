@@ -1,8 +1,11 @@
 package trade.invision.indicators.indicators.convergencedivergence;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * {@link ConvergenceDivergenceType} defines the types of convergence and divergence.
  */
+@NullMarked
 public enum ConvergenceDivergenceType {
 
     /**

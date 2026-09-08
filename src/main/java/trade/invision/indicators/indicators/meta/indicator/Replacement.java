@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.meta.indicator;
 
+import com.google.errorprone.annotations.ImmutableTypeParameter;
 import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.CachelessIndicator;
 import trade.invision.indicators.indicators.Indicator;
@@ -12,7 +13,7 @@ import trade.invision.indicators.indicators.Indicator;
  * @param <T> the type
  */
 @NullMarked
-public class Replacement<T> extends CachelessIndicator<T> {
+public class Replacement<@ImmutableTypeParameter T> extends CachelessIndicator<T> {
 
     /**
      * Gets a {@link Replacement}.
@@ -21,8 +22,8 @@ public class Replacement<T> extends CachelessIndicator<T> {
      * @param replacement      the replacement {@link Indicator}
      * @param replacementIndex the replacement index
      */
-    public static <T> Replacement<T> replacement(final Indicator<T> replacee, final Indicator<T> replacement,
-            final int replacementIndex) {
+    public static <@ImmutableTypeParameter T> Replacement<T> replacement(final Indicator<T> replacee,
+            final Indicator<T> replacement, final int replacementIndex) {
         return new Replacement<>(replacee, replacement, replacementIndex);
     }
 

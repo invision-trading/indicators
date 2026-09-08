@@ -1,9 +1,11 @@
 package trade.invision.indicators.indicators;
 
+import com.google.errorprone.annotations.ImmutableTypeParameter;
 import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.series.Series;
 
 import static java.lang.Math.max;
+import static java.util.Objects.requireNonNull;
 
 /**
  * {@link RecursiveIndicator} is an abstract {@link CachingIndicator} class for {@link Indicator} subclasses that use
@@ -13,7 +15,7 @@ import static java.lang.Math.max;
  * @param <T> the {@link Indicator} type
  */
 @NullMarked
-public abstract class RecursiveIndicator<T> extends CachingIndicator<T> {
+public abstract class RecursiveIndicator<@ImmutableTypeParameter T> extends CachingIndicator<T> {
 
     /**
      * Calls {@link CachingIndicator#CachingIndicator(Series, int)}.
@@ -22,10 +24,9 @@ public abstract class RecursiveIndicator<T> extends CachingIndicator<T> {
         super(series, minimumStableIndex);
     }
 
-    @SuppressWarnings("DataFlowIssue")
     @Override
     public T getValue(final long index) {
-        for (var seriesIndex = max(series.getStartIndex() - 1, cacheSeries.getEndIndex() + 1);
+        for (var seriesIndex = max(series.getStartIndex() - 1, requireNonNull(cacheSeries).getEndIndex() + 1);
                 seriesIndex < index; seriesIndex++) {
             super.getValue(seriesIndex);
         }

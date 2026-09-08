@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.operation.binary;
 
+import com.google.errorprone.annotations.ImmutableTypeParameter;
 import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 
@@ -17,7 +18,8 @@ import static java.lang.Math.max;
  * @see <a href="https://en.wikipedia.org/wiki/Binary_operation">Wikipedia</a>
  */
 @NullMarked
-public class BinaryOperation<A, B, R> extends Indicator<R> {
+public class BinaryOperation<@ImmutableTypeParameter A, @ImmutableTypeParameter B, @ImmutableTypeParameter R>
+        extends Indicator<R> {
 
     /**
      * Gets a {@link BinaryOperation}.
@@ -26,8 +28,9 @@ public class BinaryOperation<A, B, R> extends Indicator<R> {
      * @param firstOperand  the first {@link Indicator} operand
      * @param secondOperand the second {@link Indicator} operand
      */
-    public static <A, B, R> BinaryOperation<A, B, R> binaryOperation(final BiFunction<A, B, R> operator,
-            final Indicator<A> firstOperand, final Indicator<B> secondOperand) {
+    public static <@ImmutableTypeParameter A, @ImmutableTypeParameter B, @ImmutableTypeParameter R>
+    BinaryOperation<A, B, R> binaryOperation(final BiFunction<A, B, R> operator, final Indicator<A> firstOperand,
+            final Indicator<B> secondOperand) {
         return new BinaryOperation<>(operator, firstOperand, secondOperand);
     }
 

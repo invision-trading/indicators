@@ -133,12 +133,12 @@ public abstract class Indicator<@ImmutableTypeParameter T> {
      *
      * @return this {@link Indicator}, for method chaining
      */
-    @SuppressWarnings("unchecked")
-    public <A extends Indicator<T>> A caching() {
+    @SuppressWarnings({"unchecked", "TypeParameterUnusedInFormals"})
+    public <C extends Indicator<T>> C caching() {
         if (cacheSeries == null) {
             cacheSeries = new CacheSeries();
         }
-        return (A) this;
+        return (C) this;
     }
 
     /**

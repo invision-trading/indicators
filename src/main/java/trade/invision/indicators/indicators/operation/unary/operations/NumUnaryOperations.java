@@ -46,20 +46,6 @@ public final class NumUnaryOperations {
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#exp()} unary operation on the given
-     * <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> exp(final Indicator<Num> operand) {
-        return unaryOperation(Num::exp, operand);
-    }
-
-    /**
      * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#exponential()} unary operation on the given
      * <code>operand</code>.
      *
@@ -74,20 +60,6 @@ public final class NumUnaryOperations {
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#sqrt()} unary operation on the given
-     * <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> sqrt(final Indicator<Num> operand) {
-        return unaryOperation(Num::sqrt, operand);
-    }
-
-    /**
      * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#squareRoot()} unary operation on the given
      * <code>operand</code>.
      *
@@ -99,20 +71,6 @@ public final class NumUnaryOperations {
      */
     public static Indicator<Num> squareRoot(final Indicator<Num> operand) {
         return unaryOperation(Num::squareRoot, operand);
-    }
-
-    /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#cbrt()} unary operation on the given
-     * <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> cbrt(final Indicator<Num> operand) {
-        return unaryOperation(Num::cbrt, operand);
     }
 
     /**
@@ -144,20 +102,6 @@ public final class NumUnaryOperations {
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#naturalLogarithm()} unary operation on the
-     * given <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> naturalLogarithm(final Indicator<Num> operand) {
-        return unaryOperation(Num::naturalLogarithm, operand);
-    }
-
-    /**
      * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#log10()} unary operation on the given
      * <code>operand</code>.
      *
@@ -172,20 +116,6 @@ public final class NumUnaryOperations {
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#commonLogarithm()} unary operation on the
-     * given <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> commonLogarithm(final Indicator<Num> operand) {
-        return unaryOperation(Num::commonLogarithm, operand);
-    }
-
-    /**
      * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#log2()} unary operation on the given
      * <code>operand</code>.
      *
@@ -197,34 +127,6 @@ public final class NumUnaryOperations {
      */
     public static Indicator<Num> log2(final Indicator<Num> operand) {
         return unaryOperation(Num::log2, operand);
-    }
-
-    /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#binaryLogarithm()} unary operation on the
-     * given <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> binaryLogarithm(final Indicator<Num> operand) {
-        return unaryOperation(Num::binaryLogarithm, operand);
-    }
-
-    /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#abs()} unary operation on the given
-     * <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> abs(final Indicator<Num> operand) {
-        return unaryOperation(Num::abs, operand);
     }
 
     /**
@@ -326,20 +228,6 @@ public final class NumUnaryOperations {
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#deg()} unary operation on the given
-     * <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> deg(final Indicator<Num> operand) {
-        return unaryOperation(Num::deg, operand);
-    }
-
-    /**
      * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#degrees()} unary operation on the given
      * <code>operand</code>.
      *
@@ -351,20 +239,6 @@ public final class NumUnaryOperations {
      */
     public static Indicator<Num> degrees(final Indicator<Num> operand) {
         return unaryOperation(Num::degrees, operand);
-    }
-
-    /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#rad()} unary operation on the given
-     * <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> rad(final Indicator<Num> operand) {
-        return unaryOperation(Num::rad, operand);
     }
 
     /**
@@ -382,34 +256,6 @@ public final class NumUnaryOperations {
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#pi()} unary operation on the given
-     * <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> pi(final Indicator<Num> operand) {
-        return unaryOperation(Num::pi, operand);
-    }
-
-    /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#e()} unary operation on the given
-     * <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> e(final Indicator<Num> operand) {
-        return unaryOperation(Num::e, operand);
-    }
-
-    /**
      * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#sin()} unary operation on the given
      * <code>operand</code>.
      *
@@ -421,20 +267,6 @@ public final class NumUnaryOperations {
      */
     public static Indicator<Num> sin(final Indicator<Num> operand) {
         return unaryOperation(Num::sin, operand);
-    }
-
-    /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#sine()} unary operation on the given
-     * <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> sine(final Indicator<Num> operand) {
-        return unaryOperation(Num::sine, operand);
     }
 
     /**
@@ -452,20 +284,6 @@ public final class NumUnaryOperations {
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#cosine()} unary operation on the given
-     * <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> cosine(final Indicator<Num> operand) {
-        return unaryOperation(Num::cosine, operand);
-    }
-
-    /**
      * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#tan()} unary operation on the given
      * <code>operand</code>.
      *
@@ -477,20 +295,6 @@ public final class NumUnaryOperations {
      */
     public static Indicator<Num> tan(final Indicator<Num> operand) {
         return unaryOperation(Num::tan, operand);
-    }
-
-    /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#tangent()} unary operation on the given
-     * <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> tangent(final Indicator<Num> operand) {
-        return unaryOperation(Num::tangent, operand);
     }
 
     /**
@@ -508,20 +312,6 @@ public final class NumUnaryOperations {
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#inverseSine()} unary operation on the given
-     * <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> inverseSine(final Indicator<Num> operand) {
-        return unaryOperation(Num::inverseSine, operand);
-    }
-
-    /**
      * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#acos()} unary operation on the given
      * <code>operand</code>.
      *
@@ -533,20 +323,6 @@ public final class NumUnaryOperations {
      */
     public static Indicator<Num> acos(final Indicator<Num> operand) {
         return unaryOperation(Num::acos, operand);
-    }
-
-    /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#inverseCosine()} unary operation on the given
-     * <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> inverseCosine(final Indicator<Num> operand) {
-        return unaryOperation(Num::inverseCosine, operand);
     }
 
     /**
@@ -564,20 +340,6 @@ public final class NumUnaryOperations {
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#inverseTangent()} unary operation on the
-     * given <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> inverseTangent(final Indicator<Num> operand) {
-        return unaryOperation(Num::inverseTangent, operand);
-    }
-
-    /**
      * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#sinh()} unary operation on the given
      * <code>operand</code>.
      *
@@ -589,20 +351,6 @@ public final class NumUnaryOperations {
      */
     public static Indicator<Num> sinh(final Indicator<Num> operand) {
         return unaryOperation(Num::sinh, operand);
-    }
-
-    /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#hyperbolicSine()} unary operation on the
-     * given <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> hyperbolicSine(final Indicator<Num> operand) {
-        return unaryOperation(Num::hyperbolicSine, operand);
     }
 
     /**
@@ -620,20 +368,6 @@ public final class NumUnaryOperations {
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#hyperbolicCosine()} unary operation on the
-     * given <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> hyperbolicCosine(final Indicator<Num> operand) {
-        return unaryOperation(Num::hyperbolicCosine, operand);
-    }
-
-    /**
      * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#tanh()} unary operation on the given
      * <code>operand</code>.
      *
@@ -645,20 +379,6 @@ public final class NumUnaryOperations {
      */
     public static Indicator<Num> tanh(final Indicator<Num> operand) {
         return unaryOperation(Num::tanh, operand);
-    }
-
-    /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#hyperbolicTangent()} unary operation on the
-     * given <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> hyperbolicTangent(final Indicator<Num> operand) {
-        return unaryOperation(Num::hyperbolicTangent, operand);
     }
 
     /**
@@ -676,20 +396,6 @@ public final class NumUnaryOperations {
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#inverseHyperbolicSine()} unary operation on
-     * the given <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> inverseHyperbolicSine(final Indicator<Num> operand) {
-        return unaryOperation(Num::inverseHyperbolicSine, operand);
-    }
-
-    /**
      * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#acosh()} unary operation on the given
      * <code>operand</code>.
      *
@@ -704,20 +410,6 @@ public final class NumUnaryOperations {
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#inverseHyperbolicCosine()} unary operation on
-     * the given <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> inverseHyperbolicCosine(final Indicator<Num> operand) {
-        return unaryOperation(Num::inverseHyperbolicCosine, operand);
-    }
-
-    /**
      * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#atanh()} unary operation on the given
      * <code>operand</code>.
      *
@@ -729,20 +421,6 @@ public final class NumUnaryOperations {
      */
     public static Indicator<Num> atanh(final Indicator<Num> operand) {
         return unaryOperation(Num::atanh, operand);
-    }
-
-    /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#inverseHyperbolicTangent()} unary operation
-     * on the given <code>operand</code>.
-     *
-     * @param operand the operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see UnaryOperation
-     */
-    public static Indicator<Num> inverseHyperbolicTangent(final Indicator<Num> operand) {
-        return unaryOperation(Num::inverseHyperbolicTangent, operand);
     }
 
     /**
@@ -834,8 +512,8 @@ public final class NumUnaryOperations {
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#precision(int)} unary operation on the given
-     * <code>operand</code>.
+     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#significantFigures(int)} unary operation on
+     * the given <code>operand</code>.
      *
      * @param operand            the operand
      * @param significantFigures the significant figures
@@ -844,13 +522,13 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> precision(final Indicator<Num> operand, final int significantFigures) {
-        return unaryOperation(o -> o.precision(significantFigures), operand);
+    public static Indicator<Num> significantFigures(final Indicator<Num> operand, final int significantFigures) {
+        return unaryOperation(o -> o.significantFigures(significantFigures), operand);
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#precision(int, RoundingMode)} unary operation
-     * on the given <code>operand</code>.
+     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#significantFigures(int, RoundingMode)} unary
+     * operation on the given <code>operand</code>.
      *
      * @param operand            the operand
      * @param significantFigures the significant figures
@@ -860,14 +538,14 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> precision(final Indicator<Num> operand, final int significantFigures,
+    public static Indicator<Num> significantFigures(final Indicator<Num> operand, final int significantFigures,
             final RoundingMode roundingMode) {
-        return unaryOperation(o -> o.precision(significantFigures, roundingMode), operand);
+        return unaryOperation(o -> o.significantFigures(significantFigures, roundingMode), operand);
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#precision(MathContext)} unary operation on
-     * the given <code>operand</code>.
+     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#significantFigures(MathContext)} unary
+     * operation on the given <code>operand</code>.
      *
      * @param operand     the operand
      * @param mathContext the {@link MathContext}
@@ -876,8 +554,36 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> precision(final Indicator<Num> operand, final MathContext mathContext) {
-        return unaryOperation(o -> o.precision(mathContext), operand);
+    public static Indicator<Num> significantFigures(final Indicator<Num> operand, final MathContext mathContext) {
+        return unaryOperation(o -> o.significantFigures(mathContext), operand);
+    }
+
+    /**
+     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#mantissa()} unary operation on the given
+     * <code>operand</code>.
+     *
+     * @param operand the operand
+     *
+     * @return the {@link Num} {@link Indicator}
+     *
+     * @see UnaryOperation
+     */
+    public static Indicator<Num> mantissa(final Indicator<Num> operand) {
+        return unaryOperation(Num::mantissa, operand);
+    }
+
+    /**
+     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#exponent()} unary operation on the given
+     * <code>operand</code>.
+     *
+     * @param operand the operand
+     *
+     * @return the {@link Num} {@link Indicator}
+     *
+     * @see UnaryOperation
+     */
+    public static Indicator<Num> exponent(final Indicator<Num> operand) {
+        return unaryOperation(o -> operand.getSeries().getNumFactory().of(o.exponent()), operand);
     }
 
     /**

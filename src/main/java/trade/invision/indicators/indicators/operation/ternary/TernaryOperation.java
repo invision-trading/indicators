@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.operation.ternary;
 
+import com.google.errorprone.annotations.ImmutableTypeParameter;
 import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 
@@ -17,7 +18,8 @@ import static java.lang.Math.max;
  * @see <a href="https://en.wikipedia.org/wiki/Ternary_operation">Wikipedia</a>
  */
 @NullMarked
-public class TernaryOperation<A, B, C, R> extends Indicator<R> {
+public class TernaryOperation<@ImmutableTypeParameter A, @ImmutableTypeParameter B, @ImmutableTypeParameter C,
+        @ImmutableTypeParameter R> extends Indicator<R> {
 
     /**
      * Gets a {@link TernaryOperation}.
@@ -27,8 +29,10 @@ public class TernaryOperation<A, B, C, R> extends Indicator<R> {
      * @param secondOperand the second {@link Indicator} operand
      * @param thirdOperand  the third {@link Indicator} operand
      */
-    public static <A, B, C, R> TernaryOperation<A, B, C, R> ternaryOperation(final TriFunction<A, B, C, R> operator,
-            final Indicator<A> firstOperand, final Indicator<B> secondOperand, final Indicator<C> thirdOperand) {
+    public static <@ImmutableTypeParameter A, @ImmutableTypeParameter B, @ImmutableTypeParameter C,
+            @ImmutableTypeParameter R> TernaryOperation<A, B, C, R> ternaryOperation(
+            final TriFunction<A, B, C, R> operator, final Indicator<A> firstOperand,
+            final Indicator<B> secondOperand, final Indicator<C> thirdOperand) {
         return new TernaryOperation<>(operator, firstOperand, secondOperand, thirdOperand);
     }
 

@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.movingaverage;
 
+import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.movingaverage.exponential.DoubleExponentialMovingAverage;
 import trade.invision.indicators.indicators.movingaverage.exponential.ExponentialMovingAverage;
 import trade.invision.indicators.indicators.movingaverage.exponential.TripleExponentialMovingAverage;
@@ -16,6 +17,7 @@ import trade.invision.indicators.indicators.movingaverage.weighted.WeightedMovin
 /**
  * {@link MovingAverageType} defines moving average type enums for {@link MovingAverageSupplier}.
  */
+@NullMarked
 public enum MovingAverageType {
 
     /**

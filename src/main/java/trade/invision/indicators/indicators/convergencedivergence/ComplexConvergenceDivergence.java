@@ -4,6 +4,7 @@ import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.statistical.CorrelationCoefficient;
 import trade.invision.indicators.indicators.statistical.linearregression.LinearRegression;
@@ -67,9 +68,9 @@ public class ComplexConvergenceDivergence extends Indicator<Boolean> {
     private final Num correlationThreshold;
     private final Num slopeThreshold;
     private final Num slopeThresholdNegated;
-    private final CorrelationCoefficient correlationCoefficient;
-    private final Indicator<Num> firstSlope;
-    private final Indicator<Num> secondSlope;
+    private final @Nullable CorrelationCoefficient correlationCoefficient;
+    private final @Nullable Indicator<Num> firstSlope;
+    private final @Nullable Indicator<Num> secondSlope;
 
     protected ComplexConvergenceDivergence(final Indicator<Num> first, final Indicator<Num> second,
             final ConvergenceDivergenceType type, final int length, final Num correlationThreshold,
@@ -116,15 +117,10 @@ public class ComplexConvergenceDivergence extends Indicator<Boolean> {
                 default -> throw new UnsupportedOperationException();
             }
             final var secondSlopeValue = secondSlope.getValue(index);
-            switch (type) {
-                case POSITIVE_CONVERGENCE, POSITIVE_DIVERGENCE -> {
-                    return secondSlopeValue.isGreaterThan(slopeThreshold);
-                }
-                case NEGATIVE_CONVERGENCE, NEGATIVE_DIVERGENCE -> {
-                    return secondSlopeValue.isLessThan(slopeThresholdNegated);
-                }
-                default -> throw new UnsupportedOperationException();
-            }
+            return switch (type) {
+                case POSITIVE_CONVERGENCE, POSITIVE_DIVERGENCE -> secondSlopeValue.isGreaterThan(slopeThreshold);
+                case NEGATIVE_CONVERGENCE, NEGATIVE_DIVERGENCE -> secondSlopeValue.isLessThan(slopeThresholdNegated);
+            };
         }
         return true;
     }

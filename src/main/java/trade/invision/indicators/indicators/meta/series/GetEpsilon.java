@@ -2,7 +2,7 @@ package trade.invision.indicators.indicators.meta.series;
 
 import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
-import trade.invision.indicators.indicators.constant.ConstantValue;
+import trade.invision.indicators.indicators.constantvalue.ConstantValue;
 import trade.invision.indicators.series.Series;
 import trade.invision.num.Num;
 
@@ -23,6 +23,7 @@ public class GetEpsilon extends ConstantValue<Num> {
     }
 
     protected GetEpsilon(final Series<?> series) {
-        super(series, series.getEpsilon());
+        final var epsilon = series.getEpsilon();
+        super(series, epsilon != null ? epsilon : series.getNumFactory().of(0));
     }
 }

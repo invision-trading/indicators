@@ -1,5 +1,6 @@
-package trade.invision.indicators.indicators.constant;
+package trade.invision.indicators.indicators.constantvalue;
 
+import com.google.errorprone.annotations.ImmutableTypeParameter;
 import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.CachelessIndicator;
 import trade.invision.indicators.indicators.Indicator;
@@ -11,7 +12,7 @@ import trade.invision.indicators.series.Series;
  * @param <T> the type
  */
 @NullMarked
-public class ConstantValue<T> extends CachelessIndicator<T> {
+public class ConstantValue<@ImmutableTypeParameter T> extends CachelessIndicator<T> {
 
     /**
      * Gets a {@link ConstantValue}.
@@ -19,7 +20,8 @@ public class ConstantValue<T> extends CachelessIndicator<T> {
      * @param series        the {@link #getSeries()}
      * @param constantValue the constant value
      */
-    public static <T> ConstantValue<T> constantValue(final Series<?> series, final T constantValue) {
+    public static <@ImmutableTypeParameter T> ConstantValue<T> constantValue(final Series<?> series,
+            final T constantValue) {
         return new ConstantValue<>(series, constantValue);
     }
 

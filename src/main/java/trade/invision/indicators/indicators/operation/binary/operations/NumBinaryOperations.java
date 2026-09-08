@@ -75,21 +75,6 @@ public final class NumBinaryOperations {
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#mod(Num)} binary operation on the given
-     * operands.
-     *
-     * @param dividend the dividend operand
-     * @param divisor  the divisor operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see BinaryOperation
-     */
-    public static Indicator<Num> mod(final Indicator<Num> dividend, final Indicator<Num> divisor) {
-        return binaryOperation(Num::mod, dividend, divisor);
-    }
-
-    /**
      * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#remainder(Num)} binary operation on the given
      * operands.
      *
@@ -102,21 +87,6 @@ public final class NumBinaryOperations {
      */
     public static Indicator<Num> remainder(final Indicator<Num> dividend, final Indicator<Num> divisor) {
         return binaryOperation(Num::remainder, dividend, divisor);
-    }
-
-    /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#pow(Num)} binary operation on the given
-     * operands.
-     *
-     * @param base     the base operand
-     * @param exponent the exponent operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see BinaryOperation
-     */
-    public static Indicator<Num> pow(final Indicator<Num> base, final Indicator<Num> exponent) {
-        return binaryOperation(Num::pow, base, exponent);
     }
 
     /**
@@ -165,21 +135,6 @@ public final class NumBinaryOperations {
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#logarithm(Num)} binary operation on the given
-     * operands.
-     *
-     * @param antiLogarithm the anti-logarithm operand
-     * @param base          the base operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see BinaryOperation
-     */
-    public static Indicator<Num> logarithm(final Indicator<Num> antiLogarithm, final Indicator<Num> base) {
-        return binaryOperation(Num::logarithm, antiLogarithm, base);
-    }
-
-    /**
      * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#atan2(Num)} binary operation on the given
      * operands.
      *
@@ -195,36 +150,6 @@ public final class NumBinaryOperations {
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#inverseTangent2(Num)} binary operation on the
-     * given operands.
-     *
-     * @param y the y operand
-     * @param x the x operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see BinaryOperation
-     */
-    public static Indicator<Num> inverseTangent2(final Indicator<Num> y, final Indicator<Num> x) {
-        return binaryOperation(Num::inverseTangent2, y, x);
-    }
-
-    /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#hypot(Num)} binary operation on the given
-     * operands.
-     *
-     * @param x the x operand
-     * @param y the y operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see BinaryOperation
-     */
-    public static Indicator<Num> hypot(final Indicator<Num> x, final Indicator<Num> y) {
-        return binaryOperation(Num::hypot, x, y);
-    }
-
-    /**
      * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#hypotenuse(Num)} binary operation on the
      * given operands.
      *
@@ -237,21 +162,6 @@ public final class NumBinaryOperations {
      */
     public static Indicator<Num> hypotenuse(final Indicator<Num> x, final Indicator<Num> y) {
         return binaryOperation(Num::hypotenuse, x, y);
-    }
-
-    /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#avg(Num)} binary operation on the given
-     * operands.
-     *
-     * @param left  the left operand
-     * @param right the right operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see BinaryOperation
-     */
-    public static Indicator<Num> avg(final Indicator<Num> left, final Indicator<Num> right) {
-        return binaryOperation(Num::avg, left, right);
     }
 
     /**
@@ -285,21 +195,6 @@ public final class NumBinaryOperations {
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#minimum(Num)} binary operation on the given
-     * operands.
-     *
-     * @param left  the left operand
-     * @param right the right operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see BinaryOperation
-     */
-    public static Indicator<Num> minimum(final Indicator<Num> left, final Indicator<Num> right) {
-        return binaryOperation(Num::minimum, left, right);
-    }
-
-    /**
      * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#max(Num)} binary operation on the given
      * operands.
      *
@@ -312,36 +207,6 @@ public final class NumBinaryOperations {
      */
     public static Indicator<Num> max(final Indicator<Num> left, final Indicator<Num> right) {
         return binaryOperation(Num::max, left, right);
-    }
-
-    /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#maximum(Num)} binary operation on the given
-     * operands.
-     *
-     * @param left  the left operand
-     * @param right the right operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see BinaryOperation
-     */
-    public static Indicator<Num> maximum(final Indicator<Num> left, final Indicator<Num> right) {
-        return binaryOperation(Num::maximum, left, right);
-    }
-
-    /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#ifNaN(Num)} binary operation on the given
-     * operands.
-     *
-     * @param num         the operand
-     * @param replacement the replacement operand
-     *
-     * @return the {@link Num} {@link Indicator}
-     *
-     * @see BinaryOperation
-     */
-    public static Indicator<Num> ifNaN(final Indicator<Num> num, final Indicator<Num> replacement) {
-        return binaryOperation(Num::ifNaN, num, replacement);
     }
 
     /**
@@ -417,5 +282,20 @@ public final class NumBinaryOperations {
      */
     public static Indicator<Boolean> isGreaterThanOrEqual(final Indicator<Num> left, final Indicator<Num> right) {
         return binaryOperation((l, r) -> l.isGreaterThanOrEqual(r, left.getSeries().getEpsilon()), left, right);
+    }
+
+    /**
+     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#ifNaN(Num)} binary operation on the given
+     * operands.
+     *
+     * @param num         the operand
+     * @param replacement the replacement operand
+     *
+     * @return the {@link Num} {@link Indicator}
+     *
+     * @see BinaryOperation
+     */
+    public static Indicator<Num> ifNaN(final Indicator<Num> num, final Indicator<Num> replacement) {
+        return binaryOperation(Num::ifNaN, num, replacement);
     }
 }

@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.meta.indicator;
 
+import com.google.errorprone.annotations.ImmutableTypeParameter;
 import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 
@@ -12,7 +13,7 @@ import trade.invision.indicators.indicators.Indicator;
  * @param <T> the type
  */
 @NullMarked
-public class UnstableReplacement<T> extends Replacement<T> {
+public class UnstableReplacement<@ImmutableTypeParameter T> extends Replacement<T> {
 
     /**
      * Gets a {@link UnstableReplacement}.
@@ -20,7 +21,7 @@ public class UnstableReplacement<T> extends Replacement<T> {
      * @param unstable    the unstable {@link Indicator}
      * @param replacement the replacement {@link Indicator}
      */
-    public static <T> UnstableReplacement<T> unstableReplacement(final Indicator<T> unstable,
+    public static <@ImmutableTypeParameter T> UnstableReplacement<T> unstableReplacement(final Indicator<T> unstable,
             final Indicator<T> replacement) {
         return new UnstableReplacement<>(unstable, replacement);
     }

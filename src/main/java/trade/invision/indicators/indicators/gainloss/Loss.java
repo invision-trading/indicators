@@ -47,6 +47,6 @@ public class Loss extends PreviousDifference {
 
     @Override
     protected Num calculate(final long index) {
-        return super.calculate(index).minimum(0).negate();
+        return super.calculate(index).min(0).negate();
     }
 }

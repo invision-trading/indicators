@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.previous;
 
+import com.google.errorprone.annotations.ImmutableTypeParameter;
 import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.CachelessIndicator;
 import trade.invision.indicators.indicators.Indicator;
@@ -13,12 +14,12 @@ import static java.lang.Math.max;
  * @param <T> the type
  */
 @NullMarked
-public class PreviousValue<T> extends CachelessIndicator<T> {
+public class PreviousValue<@ImmutableTypeParameter T> extends CachelessIndicator<T> {
 
     /**
      * Calls {@link #previousValue(Indicator, int)} with <code>n</code> set to <code>1</code>.
      */
-    public static <T> PreviousValue<T> previousValue(final Indicator<T> indicator) {
+    public static <@ImmutableTypeParameter T> PreviousValue<T> previousValue(final Indicator<T> indicator) {
         return new PreviousValue<>(indicator, 1);
     }
 
@@ -28,7 +29,8 @@ public class PreviousValue<T> extends CachelessIndicator<T> {
      * @param indicator the {@link Indicator}
      * @param n         the previous <i>n</i>-th value to look back at
      */
-    public static <T> PreviousValue<T> previousValue(final Indicator<T> indicator, final int n) {
+    public static <@ImmutableTypeParameter T> PreviousValue<T> previousValue(final Indicator<T> indicator,
+            final int n) {
         return new PreviousValue<>(indicator, n);
     }
 

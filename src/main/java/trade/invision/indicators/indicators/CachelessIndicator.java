@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators;
 
+import com.google.errorprone.annotations.ImmutableTypeParameter;
 import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.series.Series;
 
@@ -11,7 +12,7 @@ import trade.invision.indicators.series.Series;
  * @param <T> the {@link Indicator} type
  */
 @NullMarked
-public abstract class CachelessIndicator<T> extends Indicator<T> {
+public abstract class CachelessIndicator<@ImmutableTypeParameter T> extends Indicator<T> {
 
     /**
      * Calls {@link Indicator#Indicator(Series, int)}.
@@ -20,9 +21,9 @@ public abstract class CachelessIndicator<T> extends Indicator<T> {
         super(series, minimumStableIndex);
     }
 
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings({"unchecked", "TypeParameterUnusedInFormals"})
     @Override
-    public <A extends Indicator<T>> A caching() {
-        return (A) this;
+    public <C extends Indicator<T>> C caching() {
+        return (C) this;
     }
 }

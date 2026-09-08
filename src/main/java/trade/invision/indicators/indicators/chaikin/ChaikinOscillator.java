@@ -5,7 +5,6 @@ import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
 import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
-import trade.invision.indicators.indicators.accumulationdistribution.AccumulationDistribution;
 import trade.invision.indicators.indicators.movingaverage.exponential.ExponentialMovingAverage;
 import trade.invision.indicators.series.bar.Bar;
 import trade.invision.indicators.series.bar.BarSeries;
@@ -50,7 +49,6 @@ public class ChaikinOscillator extends Indicator<Num> {
         Num smoothing;
     }
 
-    private final AccumulationDistribution ad;
     private final ExponentialMovingAverage emaShort;
     private final ExponentialMovingAverage emaLong;
 
@@ -59,7 +57,7 @@ public class ChaikinOscillator extends Indicator<Num> {
         super(barSeries, max(shortEmaLength, longEmaLength));
         checkArgument(shortEmaLength > 0, "`shortEmaLength` must be greater than zero");
         checkArgument(longEmaLength > 0, "`longEmaLength` must be greater than zero");
-        ad = accumulationDistribution(barSeries);
+        final var ad = accumulationDistribution(barSeries);
         emaShort = exponentialMovingAverage(ad, shortEmaLength, smoothing);
         emaLong = exponentialMovingAverage(ad, longEmaLength, smoothing);
     }

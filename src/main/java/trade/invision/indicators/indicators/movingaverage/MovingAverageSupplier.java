@@ -24,18 +24,18 @@ import static trade.invision.indicators.indicators.movingaverage.MovingAverageTy
 import static trade.invision.indicators.indicators.movingaverage.MovingAverageType.WEIGHTED;
 import static trade.invision.indicators.indicators.movingaverage.MovingAverageType.WELLES_WILDER;
 import static trade.invision.indicators.indicators.movingaverage.MovingAverageType.ZERO_LAG_EXPONENTIAL;
-import static trade.invision.indicators.indicators.movingaverage.exponential.DoubleExponentialMovingAverage.dema;
-import static trade.invision.indicators.indicators.movingaverage.exponential.ExponentialMovingAverage.ema;
-import static trade.invision.indicators.indicators.movingaverage.exponential.TripleExponentialMovingAverage.tema;
-import static trade.invision.indicators.indicators.movingaverage.exponential.WellesWilderMovingAverage.wwma;
-import static trade.invision.indicators.indicators.movingaverage.exponential.ZeroLagExponentialMovingAverage.zlema;
-import static trade.invision.indicators.indicators.movingaverage.hull.HullMovingAverage.hma;
-import static trade.invision.indicators.indicators.movingaverage.kaufmansadaptive.KaufmansAdaptiveMovingAverage.kama;
-import static trade.invision.indicators.indicators.movingaverage.leastsquares.LeastSquaresMovingAverage.lsma;
-import static trade.invision.indicators.indicators.movingaverage.leastsquares.PredictiveLeastSquaresMovingAverage.plsma;
-import static trade.invision.indicators.indicators.movingaverage.simple.SimpleMovingAverage.sma;
-import static trade.invision.indicators.indicators.movingaverage.weighted.LinearlyWeightedMovingAverage.lwma;
-import static trade.invision.indicators.indicators.movingaverage.weighted.WeightedMovingAverage.wma;
+import static trade.invision.indicators.indicators.movingaverage.exponential.DoubleExponentialMovingAverage.doubleExponentialMovingAverage;
+import static trade.invision.indicators.indicators.movingaverage.exponential.ExponentialMovingAverage.exponentialMovingAverage;
+import static trade.invision.indicators.indicators.movingaverage.exponential.TripleExponentialMovingAverage.tripleExponentialMovingAverage;
+import static trade.invision.indicators.indicators.movingaverage.exponential.WellesWilderMovingAverage.wellesWilderMovingAverage;
+import static trade.invision.indicators.indicators.movingaverage.exponential.ZeroLagExponentialMovingAverage.zeroLagExponentialMovingAverage;
+import static trade.invision.indicators.indicators.movingaverage.hull.HullMovingAverage.hullMovingAverage;
+import static trade.invision.indicators.indicators.movingaverage.kaufmansadaptive.KaufmansAdaptiveMovingAverage.kaufmansAdaptiveMovingAverage;
+import static trade.invision.indicators.indicators.movingaverage.leastsquares.LeastSquaresMovingAverage.leastSquaresMovingAverage;
+import static trade.invision.indicators.indicators.movingaverage.leastsquares.PredictiveLeastSquaresMovingAverage.predictiveLeastSquaresMovingAverage;
+import static trade.invision.indicators.indicators.movingaverage.simple.SimpleMovingAverage.simpleMovingAverage;
+import static trade.invision.indicators.indicators.movingaverage.weighted.LinearlyWeightedMovingAverage.linearlyWeightedMovingAverage;
+import static trade.invision.indicators.indicators.movingaverage.weighted.WeightedMovingAverage.weightedMovingAverage;
 
 /**
  * {@link MovingAverageSupplier} supplies a moving average {@link Indicator} configured with the given options.
@@ -252,19 +252,26 @@ public class MovingAverageSupplier {
      */
     public Indicator<Num> supply(final Indicator<Num> indicator, final int length) {
         return switch (type) {
-            case SIMPLE -> sma(indicator, length);
-            case EXPONENTIAL -> smoothing != null ? ema(indicator, length, smoothing) : ema(indicator, length);
-            case DOUBLE_EXPONENTIAL -> smoothing != null ? dema(indicator, length, smoothing) : dema(indicator, length);
-            case TRIPLE_EXPONENTIAL -> smoothing != null ? tema(indicator, length, smoothing) : tema(indicator, length);
-            case WELLES_WILDER -> wwma(indicator, length);
-            case ZERO_LAG_EXPONENTIAL -> zlema(indicator, length);
-            case HULL -> hma(indicator, length);
+            case SIMPLE -> simpleMovingAverage(indicator, length);
+            case EXPONENTIAL -> smoothing != null ?
+                    exponentialMovingAverage(indicator, length, smoothing) :
+                    exponentialMovingAverage(indicator, length);
+            case DOUBLE_EXPONENTIAL -> smoothing != null ?
+                    doubleExponentialMovingAverage(indicator, length, smoothing) :
+                    doubleExponentialMovingAverage(indicator, length);
+            case TRIPLE_EXPONENTIAL -> smoothing != null ?
+                    tripleExponentialMovingAverage(indicator, length, smoothing) :
+                    tripleExponentialMovingAverage(indicator, length);
+            case WELLES_WILDER -> wellesWilderMovingAverage(indicator, length);
+            case ZERO_LAG_EXPONENTIAL -> zeroLagExponentialMovingAverage(indicator, length);
+            case HULL -> hullMovingAverage(indicator, length);
             case KAUFMANS_ADAPTIVE -> slowLength != null && fastLength != null ?
-                    kama(indicator, length, fastLength, slowLength) : kama(indicator, length);
-            case LEAST_SQUARES -> lsma(indicator, length);
-            case PREDICTIVE_LEAST_SQUARES -> plsma(indicator, length);
-            case WEIGHTED -> wma(indicator, length);
-            case LINEARLY_WEIGHTED -> lwma(indicator, length);
+                    kaufmansAdaptiveMovingAverage(indicator, length, fastLength, slowLength) :
+                    kaufmansAdaptiveMovingAverage(indicator, length);
+            case LEAST_SQUARES -> leastSquaresMovingAverage(indicator, length);
+            case PREDICTIVE_LEAST_SQUARES -> predictiveLeastSquaresMovingAverage(indicator, length);
+            case WEIGHTED -> weightedMovingAverage(indicator, length);
+            case LINEARLY_WEIGHTED -> linearlyWeightedMovingAverage(indicator, length);
         };
     }
 }

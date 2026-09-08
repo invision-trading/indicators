@@ -24,7 +24,7 @@ abstract class AbstractLocalExtrema extends Indicator<Num> {
      *
      * @param indicator the {@link Indicator}
      * @param length    the number of values to look back at
-     * @param maximum   <code>true</code> for {@link Num#maximum(Num)}, <code>false</code> for {@link Num#minimum(Num)}
+     * @param maximum   <code>true</code> for {@link Num#max(Num)}, <code>false</code> for {@link Num#min(Num)}
      */
     protected AbstractLocalExtrema(final Indicator<Num> indicator, final int length, final boolean maximum) {
         super(indicator.getSeries(), 0);

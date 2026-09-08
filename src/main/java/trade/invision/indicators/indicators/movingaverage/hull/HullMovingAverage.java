@@ -11,7 +11,7 @@ import trade.invision.num.Num;
 import static com.google.common.base.Preconditions.checkArgument;
 import static java.lang.Math.rint;
 import static java.lang.Math.sqrt;
-import static trade.invision.indicators.indicators.constant.ConstantValue.constantValue;
+import static trade.invision.indicators.indicators.constantvalue.ConstantValue.constantValue;
 import static trade.invision.indicators.indicators.movingaverage.weighted.WeightedMovingAverage.weightedMovingAverage;
 import static trade.invision.indicators.indicators.operation.binary.operations.NumBinaryOperations.multiply;
 import static trade.invision.indicators.indicators.operation.binary.operations.NumBinaryOperations.subtract;

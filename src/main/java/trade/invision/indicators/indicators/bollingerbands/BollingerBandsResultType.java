@@ -1,8 +1,11 @@
 package trade.invision.indicators.indicators.bollingerbands;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * {@link BollingerBandsResultType} defines {@link BollingerBands} result types.
  */
+@NullMarked
 public enum BollingerBandsResultType {
 
     /**

@@ -33,6 +33,7 @@ public class CrossedDown extends CrossedUp {
         Indicator<Num> second;
     }
 
+    @SuppressWarnings("ArgumentSelectionDefectChecker")
     protected CrossedDown(final Indicator<Num> first, final Indicator<Num> second) {
         super(second, first);
     }

@@ -1,8 +1,11 @@
 package trade.invision.indicators.indicators.statistical.linearregression;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * {@link LinearRegressionResultType} defines {@link LinearRegression} result types.
  */
+@NullMarked
 public enum LinearRegressionResultType {
 
     /**

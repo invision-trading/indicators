@@ -115,7 +115,7 @@ public class Series<@ImmutableTypeParameter T extends @Nullable Object> {
                 values.subList(0, values.size() - maximumLength).clear();
             }
             startIndex = 0;
-            endIndex = values.size() - 1;
+            endIndex = (long) values.size() - 1;
         }
     }
 

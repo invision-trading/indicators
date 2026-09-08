@@ -1,5 +1,6 @@
 package trade.invision.indicators.indicators.operation.unary;
 
+import com.google.errorprone.annotations.ImmutableTypeParameter;
 import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 
@@ -14,7 +15,7 @@ import java.util.function.Function;
  * @see <a href="https://en.wikipedia.org/wiki/Unary_operation">Wikipedia</a>
  */
 @NullMarked
-public class UnaryOperation<I, R> extends Indicator<R> {
+public class UnaryOperation<@ImmutableTypeParameter I, @ImmutableTypeParameter R> extends Indicator<R> {
 
     /**
      * Gets a {@link UnaryOperation}.
@@ -22,8 +23,8 @@ public class UnaryOperation<I, R> extends Indicator<R> {
      * @param operator the {@link Function}
      * @param operand  the {@link Indicator} operand
      */
-    public static <I, R> UnaryOperation<I, R> unaryOperation(final Function<I, R> operator,
-            final Indicator<I> operand) {
+    public static <@ImmutableTypeParameter I, @ImmutableTypeParameter R> UnaryOperation<I, R> unaryOperation(
+            final Function<I, R> operator, final Indicator<I> operand) {
         return new UnaryOperation<>(operator, operand);
     }
 

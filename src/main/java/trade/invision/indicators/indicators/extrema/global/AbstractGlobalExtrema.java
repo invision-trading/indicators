@@ -21,7 +21,7 @@ abstract class AbstractGlobalExtrema extends RecursiveIndicator<Num> {
      * Instantiates a new {@link AbstractGlobalExtrema}.
      *
      * @param indicator the {@link Indicator}
-     * @param maximum   <code>true</code> for {@link Num#maximum(Num)}, <code>false</code> for {@link Num#minimum(Num)}
+     * @param maximum   <code>true</code> for {@link Num#max(Num)}, <code>false</code> for {@link Num#min(Num)}
      */
     protected AbstractGlobalExtrema(final Indicator<Num> indicator, final boolean maximum) {
         super(indicator.getSeries(), 0);

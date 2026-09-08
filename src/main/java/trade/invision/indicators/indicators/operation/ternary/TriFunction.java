@@ -1,5 +1,7 @@
 package trade.invision.indicators.indicators.operation.ternary;
 
+import org.jspecify.annotations.NullMarked;
+
 import java.util.function.Function;
 
 /**
@@ -13,6 +15,7 @@ import java.util.function.Function;
  * @see <a href="https://en.wikipedia.org/wiki/Ternary_operation">Wikipedia</a>
  */
 @FunctionalInterface
+@NullMarked
 public interface TriFunction<A, B, C, R> {
 
     /**
@@ -24,5 +27,5 @@ public interface TriFunction<A, B, C, R> {
      *
      * @return the function result
      */
-    R apply(A a, B b, C c);
+    R apply(final A a, final B b, final C c);
 }

@@ -2,7 +2,7 @@ package trade.invision.indicators.indicators.meta.series;
 
 import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
-import trade.invision.indicators.indicators.constant.ConstantValue;
+import trade.invision.indicators.indicators.constantvalue.ConstantValue;
 import trade.invision.indicators.series.Series;
 import trade.invision.num.Num;
 

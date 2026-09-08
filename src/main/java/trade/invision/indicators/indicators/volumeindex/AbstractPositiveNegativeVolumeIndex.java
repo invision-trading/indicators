@@ -42,7 +42,7 @@ abstract class AbstractPositiveNegativeVolumeIndex extends RecursiveIndicator<Nu
     @Override
     protected Num calculate(final long index) {
         if (index == 0) {
-            return numOfHundred();
+            return numOf(100);
         }
         var previousValue = getValue(index - 1);
         if (predicate.test(volume.getValue(index), previousVolume.getValue(index))) {

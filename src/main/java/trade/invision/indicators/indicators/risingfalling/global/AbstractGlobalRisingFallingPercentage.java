@@ -32,7 +32,7 @@ abstract class AbstractGlobalRisingFallingPercentage extends RecursiveIndicator<
     @Override
     protected Num calculate(final long index) {
         if (index == 0) {
-            return numOfZero();
+            return numOf(0);
         }
         final var previousIndex = index - 1;
         final var previousValue = getValue(previousIndex);

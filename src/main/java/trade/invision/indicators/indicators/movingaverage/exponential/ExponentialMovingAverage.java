@@ -17,7 +17,7 @@ public class ExponentialMovingAverage extends AbstractExponentialMovingAverage {
      * Calls {@link #exponentialMovingAverage(Indicator, int, Num)} with <code>smoothing</code> set to <code>2</code>.
      */
     public static ExponentialMovingAverage exponentialMovingAverage(final Indicator<Num> indicator, final int length) {
-        return exponentialMovingAverage(indicator, length, indicator.getSeries().getNumFactory().two());
+        return exponentialMovingAverage(indicator, length, indicator.getSeries().getNumFactory().of(2));
     }
 
     /**

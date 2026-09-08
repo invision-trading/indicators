@@ -56,6 +56,6 @@ public class ChandeMomentumOscillator extends Indicator<Num> {
         final var cumulativeGainValue = cumulativeGain.getValue(index);
         final var cumulativeLossValue = cumulativeLoss.getValue(index);
         return cumulativeGainValue.subtract(cumulativeLossValue).divide(cumulativeGainValue.add(cumulativeLossValue))
-                .multiply(numOfHundred());
+                .multiply(100);
     }
 }

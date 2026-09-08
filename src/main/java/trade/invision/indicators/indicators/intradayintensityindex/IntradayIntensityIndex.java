@@ -49,6 +49,6 @@ public class IntradayIntensityIndex extends Indicator<Num> {
         final var high = bar.getHigh();
         final var low = bar.getLow();
         final var volume = bar.getVolume();
-        return numOfTwo().multiply(close).subtract(high).subtract(low).divide(high.subtract(low).multiply(volume));
+        return numOf(2).multiply(close).subtract(high).subtract(low).divide(high.subtract(low).multiply(volume));
     }
 }

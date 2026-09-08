@@ -61,6 +61,6 @@ public class PercentagePriceOscillator extends Indicator<Num> {
 
     @Override
     protected Num calculate(final long index) {
-        return shortAverage.getValue(index).divide(longAverage.getValue(index)).decrement().multiply(numOfHundred());
+        return shortAverage.getValue(index).divide(longAverage.getValue(index)).decrement().multiply(100);
     }
 }

@@ -51,7 +51,7 @@ public class HullMovingAverage extends Indicator<Num> {
         checkArgument(length > 0, "`length` must be greater than zero");
         final var halfWma = weightedMovingAverage(indicator, (int) rint(length / 2.0));
         final var wma = weightedMovingAverage(indicator, length);
-        final var inner = subtract(multiply(constantValue(series, numOfTwo()), halfWma), wma);
+        final var inner = subtract(multiply(constantValue(series, numOf(2)), halfWma), wma);
         hma = weightedMovingAverage(inner, (int) rint(sqrt(length)));
     }
 

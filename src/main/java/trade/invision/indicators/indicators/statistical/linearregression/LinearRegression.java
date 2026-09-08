@@ -1,4 +1,4 @@
-package trade.invision.indicators.indicators.statistical.regression;
+package trade.invision.indicators.indicators.statistical.linearregression;
 
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
@@ -16,13 +16,13 @@ import static java.lang.Math.max;
 import static trade.invision.indicators.indicators.cumulative.CumulativeSum.cumulativeSum;
 import static trade.invision.indicators.indicators.meta.indicator.CurrentIndex.currentIndex;
 import static trade.invision.indicators.indicators.operation.unary.UnaryOperation.unaryOperation;
-import static trade.invision.indicators.indicators.statistical.regression.LinearRegressionResultType.INTERCEPT;
-import static trade.invision.indicators.indicators.statistical.regression.LinearRegressionResultType.NEXT_Y;
-import static trade.invision.indicators.indicators.statistical.regression.LinearRegressionResultType.R2;
-import static trade.invision.indicators.indicators.statistical.regression.LinearRegressionResultType.RSS;
-import static trade.invision.indicators.indicators.statistical.regression.LinearRegressionResultType.SLOPE;
-import static trade.invision.indicators.indicators.statistical.regression.LinearRegressionResultType.TSS;
-import static trade.invision.indicators.indicators.statistical.regression.LinearRegressionResultType.Y;
+import static trade.invision.indicators.indicators.statistical.linearregression.LinearRegressionResultType.INTERCEPT;
+import static trade.invision.indicators.indicators.statistical.linearregression.LinearRegressionResultType.NEXT_Y;
+import static trade.invision.indicators.indicators.statistical.linearregression.LinearRegressionResultType.R2;
+import static trade.invision.indicators.indicators.statistical.linearregression.LinearRegressionResultType.RSS;
+import static trade.invision.indicators.indicators.statistical.linearregression.LinearRegressionResultType.SLOPE;
+import static trade.invision.indicators.indicators.statistical.linearregression.LinearRegressionResultType.TSS;
+import static trade.invision.indicators.indicators.statistical.linearregression.LinearRegressionResultType.Y;
 
 /**
  * {@link LinearRegression} is a {@link Num} {@link Indicator} to provide the statistical best fit using the
@@ -138,15 +138,15 @@ public class LinearRegression extends Indicator<LinearRegressionResult> {
         final var observations = index - startIndex + 1;
         final var xBar = sumX.getValue(index).divide(observations);
         final var yBar = sumY.getValue(index).divide(observations);
-        var xxBar = numOfZero();
-        var xyBar = numOfZero();
+        var xxBar = numOf(0);
+        var xyBar = numOf(0);
         for (var indicatorIndex = startIndex; indicatorIndex <= index; indicatorIndex++) {
             final var xDelta = numOf(indicatorIndex).subtract(xBar);
             xxBar = xxBar.add(xDelta.square());
             xyBar = xyBar.add(xDelta.multiply(indicator.getValue(indicatorIndex).subtract(yBar)));
         }
         final var result = LinearRegressionResult.builder();
-        final var slope = xyBar.divide(xxBar).ifNaN(numOfZero());
+        final var slope = xyBar.divide(xxBar).ifNaN(0);
         result.slope(slope);
         final var intercept = yBar.subtract(slope.multiply(xBar));
         result.intercept(intercept);
@@ -157,8 +157,8 @@ public class LinearRegression extends Indicator<LinearRegressionResult> {
             result.nextY(slope.multiply(index + 1).add(intercept));
         }
         if (resultTypes.contains(RSS) || resultTypes.contains(TSS) || resultTypes.contains(R2)) {
-            var rss = numOfZero();
-            var tss = numOfZero();
+            var rss = numOf(0);
+            var tss = numOf(0);
             for (var indicatorIndex = startIndex; indicatorIndex <= index; indicatorIndex++) {
                 final var y = indicator.getValue(indicatorIndex);
                 final var fit = slope.multiply(indicatorIndex).add(intercept);
@@ -168,7 +168,7 @@ public class LinearRegression extends Indicator<LinearRegressionResult> {
             result.rss(rss);
             result.tss(tss);
             if (resultTypes.contains(R2)) {
-                result.r2(numOfOne().subtract(rss.divide(tss).ifNaN(numOfZero())));
+                result.r2(numOf(1).subtract(rss.divide(tss).ifNaN(0)));
             }
         }
         return result.build();

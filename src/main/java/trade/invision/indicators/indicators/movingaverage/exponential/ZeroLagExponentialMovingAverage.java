@@ -55,7 +55,7 @@ public class ZeroLagExponentialMovingAverage extends RecursiveIndicator<Num> {
         checkArgument(length > 0, "`length` must be greater than zero");
         this.indicator = indicator.caching();
         this.length = length;
-        k = numOfTwo().divide(length + 1);
+        k = numOf(2).divide(length + 1);
         lag = (int) rint((length - 1.0) / 2.0);
         initialSma = simpleMovingAverage(indicator, length);
     }
@@ -69,7 +69,7 @@ public class ZeroLagExponentialMovingAverage extends RecursiveIndicator<Num> {
             return initialSma.getValue(index);
         }
         final var previousValue = getValue(index - 1);
-        return k.multiply(numOfTwo().multiply(indicator.getValue(index)).subtract(indicator.getValue(index - lag)))
-                .add(numOfOne().subtract(k).multiply(previousValue));
+        return k.multiply(numOf(2).multiply(indicator.getValue(index)).subtract(indicator.getValue(index - lag)))
+                .add(numOf(1).subtract(k).multiply(previousValue));
     }
 }

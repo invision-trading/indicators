@@ -63,7 +63,7 @@ public class Variance extends Indicator<Num> {
         final var startIndex = max(0, index - length + 1);
         final var observations = index - startIndex + 1;
         final var average = sma.getValue(index);
-        var variance = numOfZero();
+        var variance = numOf(0);
         for (var indicatorIndex = startIndex; indicatorIndex <= index; indicatorIndex++) {
             variance = variance.add(indicator.getValue(indicatorIndex).subtract(average).square());
         }

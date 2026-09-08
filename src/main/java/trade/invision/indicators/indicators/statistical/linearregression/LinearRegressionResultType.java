@@ -1,4 +1,4 @@
-package trade.invision.indicators.indicators.statistical.regression;
+package trade.invision.indicators.indicators.statistical.linearregression;
 
 /**
  * {@link LinearRegressionResultType} defines {@link LinearRegression} result types.

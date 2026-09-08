@@ -73,8 +73,8 @@ public class KaufmansAdaptiveMovingAverage extends RecursiveIndicator<Num> {
         checkArgument(slowLength > 0, "`slowLength` must be greater than zero");
         this.indicator = indicator.caching();
         this.efficiencyRatioLength = efficiencyRatioLength;
-        fastest = numOfTwo().divide(fastLength + 1);
-        slowest = numOfTwo().divide(slowLength + 1);
+        fastest = numOf(2).divide(fastLength + 1);
+        slowest = numOf(2).divide(slowLength + 1);
     }
 
     @Override
@@ -85,7 +85,7 @@ public class KaufmansAdaptiveMovingAverage extends RecursiveIndicator<Num> {
         }
         final var startChangeIndex = max(0, index - efficiencyRatioLength);
         final var change = currentValue.subtract(indicator.getValue(startChangeIndex)).absoluteValue();
-        var volatility = numOfZero();
+        var volatility = numOf(0);
         for (var indicatorIndex = startChangeIndex; indicatorIndex < index; indicatorIndex++) {
             volatility = volatility.add(indicator.getValue(indicatorIndex + 1)
                     .subtract(indicator.getValue(indicatorIndex)).absoluteValue());

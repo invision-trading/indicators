@@ -69,7 +69,7 @@ public class SupertrendUpperBand extends RecursiveIndicator<Num> {
     @Override
     protected Num calculate(final long index) {
         if (index == 0) {
-            return numOfZero();
+            return numOf(0);
         }
         final var currentBasic = hl2.getValue(index).add(multiplier.multiply(atr.getValue(index)));
         final var previousValue = getValue(index - 1);

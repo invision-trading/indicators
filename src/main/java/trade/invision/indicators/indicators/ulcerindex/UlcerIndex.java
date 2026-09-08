@@ -53,13 +53,13 @@ public class UlcerIndex extends Indicator<Num> {
         final var startIndex = max(0, index - length + 1);
         final var observations = index - startIndex + 1;
         Num highestValue = null;
-        var meanSquare = numOfZero();
+        var meanSquare = numOf(0);
         for (var indicatorIndex = startIndex + 1; indicatorIndex <= index; indicatorIndex++) {
             final var value = indicator.getValue(indicatorIndex);
             if (highestValue == null || value.isGreaterThan(highestValue)) {
                 highestValue = value;
             }
-            meanSquare = meanSquare.add(value.divide(highestValue).decrement().multiply(numOfHundred())).square();
+            meanSquare = meanSquare.add(value.divide(highestValue).decrement().multiply(100)).square();
         }
         return meanSquare.divide(observations).squareRoot();
     }

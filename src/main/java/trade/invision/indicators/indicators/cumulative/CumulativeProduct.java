@@ -51,7 +51,7 @@ public class CumulativeProduct extends Indicator<Num> {
 
     @Override
     protected Num calculate(final long index) {
-        var product = numOfOne();
+        var product = numOf(1);
         for (var productIndex = max(0, index - length + 1); productIndex <= index; productIndex++) {
             product = product.multiply(indicator.getValue(productIndex));
         }

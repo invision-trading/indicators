@@ -5,11 +5,11 @@ import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Value;
 import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
-import trade.invision.indicators.indicators.statistical.regression.LinearRegressionResultType;
+import trade.invision.indicators.indicators.statistical.linearregression.LinearRegressionResultType;
 import trade.invision.num.Num;
 
 import static com.google.common.base.Preconditions.checkArgument;
-import static trade.invision.indicators.indicators.statistical.regression.LinearRegression.linearRegressionNextY;
+import static trade.invision.indicators.indicators.statistical.linearregression.LinearRegression.linearRegressionNextY;
 
 /**
  * {@link PredictiveLeastSquaresMovingAverage} is a {@link Num} {@link Indicator} to provide a predictive Least Squares

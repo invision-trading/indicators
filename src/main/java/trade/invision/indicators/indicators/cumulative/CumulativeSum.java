@@ -51,8 +51,8 @@ public class CumulativeSum extends Indicator<Num> {
         this.indicator = indicator.caching();
         this.length = length;
         previousIndex = -1;
-        previousValue = numOfZero();
-        previousSum = numOfZero();
+        previousValue = numOf(0);
+        previousSum = numOf(0);
     }
 
     @Override
@@ -68,7 +68,7 @@ public class CumulativeSum extends Indicator<Num> {
                 sum = sum.subtract(indicator.getValue(index - length));
             }
         } else {
-            sum = numOfZero();
+            sum = numOf(0);
             for (var sumIndex = max(0, index - length + 1); sumIndex < index; sumIndex++) {
                 sum = sum.add(indicator.getValue(sumIndex));
             }

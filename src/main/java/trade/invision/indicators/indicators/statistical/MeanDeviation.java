@@ -57,7 +57,7 @@ public class MeanDeviation extends Indicator<Num> {
         final var mean = sma.getValue(index);
         final var startIndex = max(0, index - length + 1);
         final var observations = index - startIndex + 1;
-        var absoluteDeviations = numOfZero();
+        var absoluteDeviations = numOf(0);
         for (var indicatorIndex = startIndex; indicatorIndex <= index; indicatorIndex++) {
             absoluteDeviations = absoluteDeviations
                     .add(indicator.getValue(indicatorIndex).subtract(mean).absoluteValue());

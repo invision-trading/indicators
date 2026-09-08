@@ -25,7 +25,7 @@ public class DoubleExponentialMovingAverage extends Indicator<Num> {
      */
     public static DoubleExponentialMovingAverage doubleExponentialMovingAverage(final Indicator<Num> indicator,
             final int length) {
-        return doubleExponentialMovingAverage(indicator, length, indicator.getSeries().getNumFactory().two());
+        return doubleExponentialMovingAverage(indicator, length, indicator.getSeries().getNumFactory().of(2));
     }
 
     /**
@@ -64,6 +64,6 @@ public class DoubleExponentialMovingAverage extends Indicator<Num> {
 
     @Override
     protected Num calculate(final long index) {
-        return numOfTwo().multiply(ema.getValue(index)).subtract(emaOfEma.getValue(index));
+        return numOf(2).multiply(ema.getValue(index)).subtract(emaOfEma.getValue(index));
     }
 }

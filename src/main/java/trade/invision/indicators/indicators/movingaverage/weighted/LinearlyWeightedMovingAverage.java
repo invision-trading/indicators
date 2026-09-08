@@ -53,7 +53,7 @@ public class LinearlyWeightedMovingAverage extends Indicator<Num> {
 
     @Override
     protected Num calculate(final long index) {
-        var weightedSum = numOfZero();
+        var weightedSum = numOf(0);
         long sumOfWeights = 0;
         final var loopLength = min(index + 1, length);
         var indicatorIndex = index;

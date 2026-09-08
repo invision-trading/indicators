@@ -45,6 +45,6 @@ public class Ohlc4 extends Indicator<Num> {
     @Override
     protected Num calculate(final long index) {
         final var bar = barSeries.get(index);
-        return bar.getOpen().add(bar.getHigh()).add(bar.getLow()).add(bar.getClose()).divide(numOfFour());
+        return bar.getOpen().add(bar.getHigh()).add(bar.getLow()).add(bar.getClose()).divide(4);
     }
 }

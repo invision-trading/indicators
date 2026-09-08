@@ -51,13 +51,13 @@ public class WeightedMovingAverage extends Indicator<Num> {
 
     @Override
     protected Num calculate(final long index) {
-        var weightedSum = numOfZero();
+        var weightedSum = numOf(0);
         final var loopLength = min(index + 1, length);
         var indicatorIndex = index;
         for (var loopIndex = loopLength; loopIndex > 0; loopIndex--) {
             weightedSum = weightedSum.add(indicator.getValue(indicatorIndex).multiply(loopIndex));
             indicatorIndex--;
         }
-        return weightedSum.divide(numOf(loopLength * (loopLength + 1.0)).divide(numOfTwo()));
+        return weightedSum.divide(numOf(loopLength * (loopLength + 1.0)).divide(numOf(2)));
     }
 }

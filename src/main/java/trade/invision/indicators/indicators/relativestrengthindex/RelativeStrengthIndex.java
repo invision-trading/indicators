@@ -60,8 +60,8 @@ public class RelativeStrengthIndex extends Indicator<Num> {
         final var gain = averageGain.getValue(index);
         final var loss = averageLoss.getValue(index);
         if (loss.isZero(series.getEpsilon())) {
-            return gain.isZero(series.getEpsilon()) ? numOfZero() : numOfHundred();
+            return numOf(gain.isZero(series.getEpsilon()) ? 0 : 100);
         }
-        return numOfHundred().subtract(numOfHundred().divide(numOfOne().add(gain.divide(loss)))).ifNaN(numOfHundred());
+        return numOf(100).subtract(numOf(100).divide(numOf(1).add(gain.divide(loss)))).ifNaN(100);
     }
 }

@@ -53,7 +53,7 @@ public class OnBalanceVolume extends RecursiveIndicator<Num> {
     @Override
     protected Num calculate(final long index) {
         if (index == 0) {
-            return numOfZero();
+            return numOf(0);
         }
         final var previousCloseValue = previousClose.getValue(index);
         final var closeValue = close.getValue(index);

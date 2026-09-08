@@ -1,4 +1,4 @@
-package trade.invision.indicators.indicators.statistical.regression;
+package trade.invision.indicators.indicators.statistical.linearregression;
 
 import com.google.errorprone.annotations.Immutable;
 import lombok.Builder;

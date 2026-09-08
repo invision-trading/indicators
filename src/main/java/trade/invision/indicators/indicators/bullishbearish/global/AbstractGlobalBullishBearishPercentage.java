@@ -34,7 +34,7 @@ abstract class AbstractGlobalBullishBearishPercentage extends RecursiveIndicator
     @Override
     protected Num calculate(final long index) {
         if (index == 0) {
-            return predicate.test(barSeries.get(index)) ? numOfOne() : numOfZero();
+            return numOf(predicate.test(barSeries.get(index)) ? 1 : 0);
         }
         final var previousValue = getValue(index - 1);
         var count = previousValue.multiply(index);

@@ -72,7 +72,7 @@ public class Covariance extends Indicator<Num> {
         final var observations = index - startIndex + 1;
         final var average1 = sma1.getValue(index);
         final var average2 = sma2.getValue(index);
-        var covariance = numOfZero();
+        var covariance = numOf(0);
         for (var indicatorIndex = startIndex; indicatorIndex <= index; indicatorIndex++) {
             covariance = covariance.add(first.getValue(indicatorIndex).subtract(average1)
                     .multiply(second.getValue(indicatorIndex).subtract(average2)));

@@ -67,7 +67,7 @@ public class Supertrend extends RecursiveIndicator<Num> {
     @Override
     protected Num calculate(final long index) {
         if (index == 0) {
-            return numOfZero();
+            return numOf(0);
         }
         final var closePrice = close.getValue(index);
         final var previousValue = getValue(index - 1);

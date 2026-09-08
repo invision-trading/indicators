@@ -45,6 +45,6 @@ public class TradeSize extends Indicator<Num> {
     @Override
     protected Num calculate(final long index) {
         final var bar = barSeries.get(index);
-        return bar.getVolume().divide(bar.getTradeCount()).ifNaN(numOfZero());
+        return bar.getVolume().divide(bar.getTradeCount()).ifNaN(0);
     }
 }

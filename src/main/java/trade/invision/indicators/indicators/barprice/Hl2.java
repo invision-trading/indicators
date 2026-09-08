@@ -45,6 +45,6 @@ public class Hl2 extends Indicator<Num> {
     @Override
     protected Num calculate(final long index) {
         final var bar = barSeries.get(index);
-        return bar.getHigh().add(bar.getLow()).divide(numOfTwo());
+        return bar.getHigh().add(bar.getLow()).divide(2);
     }
 }

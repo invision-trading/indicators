@@ -67,8 +67,8 @@ public class DirectionalMoneyFlow extends Indicator<DirectionalMoneyFlowResult> 
     @Override
     protected DirectionalMoneyFlowResult calculate(final long index) {
         final var result = DirectionalMoneyFlowResult.builder()
-                .positive(numOfZero())
-                .negative(numOfZero());
+                .positive(numOf(0))
+                .negative(numOf(0));
         if (index == 0) {
             return result.build();
         }

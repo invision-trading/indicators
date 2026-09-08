@@ -57,7 +57,7 @@ public class MoneyFlowIndex extends Indicator<Num> {
     protected Num calculate(final long index) {
         final var positiveMoneyFlowSum = positiveMoneyFlow.getValue(index);
         final var negativeMoneyFlowSum = negativeMoneyFlow.getValue(index);
-        return numOfHundred().subtract(numOfHundred().divide(numOfOne()
-                .add(positiveMoneyFlowSum.divide(negativeMoneyFlowSum)))).ifNaN(numOfHundred());
+        return numOf(100).subtract(numOf(100).divide(
+                numOf(1).add(positiveMoneyFlowSum.divide(negativeMoneyFlowSum)))).ifNaN(100);
     }
 }

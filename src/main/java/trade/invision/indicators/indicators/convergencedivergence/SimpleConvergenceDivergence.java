@@ -66,7 +66,7 @@ public class SimpleConvergenceDivergence extends Indicator<Boolean> {
             final ConvergenceDivergenceType type, final int length, final Num percentageThreshold) {
         super(first.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero");
-        checkArgument(percentageThreshold.isGreaterThan(numOfZero()) && percentageThreshold.isLessThan(numOfOne()),
+        checkArgument(percentageThreshold.isGreaterThan(0) && percentageThreshold.isLessThan(1),
                 "`percentageThreshold` must be between zero and one (inclusive)");
         this.percentageThreshold = percentageThreshold;
         switch (type) {

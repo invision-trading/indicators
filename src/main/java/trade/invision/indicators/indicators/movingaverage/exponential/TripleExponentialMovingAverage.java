@@ -25,7 +25,7 @@ public class TripleExponentialMovingAverage extends Indicator<Num> {
      */
     public static TripleExponentialMovingAverage tripleExponentialMovingAverage(final Indicator<Num> indicator,
             final int length) {
-        return tripleExponentialMovingAverage(indicator, length, indicator.getSeries().getNumFactory().two());
+        return tripleExponentialMovingAverage(indicator, length, indicator.getSeries().getNumFactory().of(2));
     }
 
     /**
@@ -66,7 +66,7 @@ public class TripleExponentialMovingAverage extends Indicator<Num> {
 
     @Override
     protected Num calculate(final long index) {
-        return numOfThree().multiply(ema.getValue(index).subtract(emaOfEma.getValue(index)))
+        return numOf(3).multiply(ema.getValue(index).subtract(emaOfEma.getValue(index)))
                 .add(emaOfEmaOfEma.getValue(index));
     }
 }

@@ -6,12 +6,12 @@ import lombok.Value;
 import org.jspecify.annotations.NullMarked;
 import trade.invision.indicators.indicators.Indicator;
 import trade.invision.indicators.indicators.statistical.CorrelationCoefficient;
-import trade.invision.indicators.indicators.statistical.regression.LinearRegression;
+import trade.invision.indicators.indicators.statistical.linearregression.LinearRegression;
 import trade.invision.num.Num;
 
 import static com.google.common.base.Preconditions.checkArgument;
 import static trade.invision.indicators.indicators.statistical.CorrelationCoefficient.correlationCoefficient;
-import static trade.invision.indicators.indicators.statistical.regression.LinearRegression.linearRegressionSlope;
+import static trade.invision.indicators.indicators.statistical.linearregression.LinearRegression.linearRegressionSlope;
 
 /**
  * {@link ComplexConvergenceDivergence} is a {@link Boolean} {@link Indicator} to test whether two {@link Num}
@@ -76,9 +76,9 @@ public class ComplexConvergenceDivergence extends Indicator<Boolean> {
             final Num slopeThreshold, final boolean unbiased) {
         super(first.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero");
-        checkArgument(correlationThreshold.isGreaterThan(numOfZero()) && correlationThreshold.isLessThan(numOfOne()),
+        checkArgument(correlationThreshold.isGreaterThan(0) && correlationThreshold.isLessThan(1),
                 "`correlationThreshold` must be between zero and one (inclusive)");
-        checkArgument(slopeThreshold.isGreaterThan(numOfZero()) && slopeThreshold.isLessThan(numOfOne()),
+        checkArgument(slopeThreshold.isGreaterThan(0) && slopeThreshold.isLessThan(1),
                 "`slopeThreshold` must be between zero and one (inclusive)");
         this.type = type;
         this.correlationThreshold = correlationThreshold;

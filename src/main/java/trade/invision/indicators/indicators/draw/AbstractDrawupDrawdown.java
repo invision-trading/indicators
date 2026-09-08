@@ -49,6 +49,6 @@ public abstract class AbstractDrawupDrawdown extends Indicator<Num> {
         final var currentValue = indicator.getValue(index);
         final var value = percentage ? currentValue.divide(extremaValue).decrement() :
                 currentValue.subtract(extremaValue);
-        return drawup ? numOfZero().maximum(value) : numOfZero().minimum(value);
+        return drawup ? value.maximum(0) : value.minimum(0);
     }
 }

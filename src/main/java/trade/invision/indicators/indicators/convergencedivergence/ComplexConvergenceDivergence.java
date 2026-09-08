@@ -40,11 +40,12 @@ public class ComplexConvergenceDivergence extends Indicator<Boolean> {
      *                             correlation coefficient calculation, <code>false</code> to use <code>n</code>
      *                             (biased)
      */
-    public static ComplexConvergenceDivergence complexConvergenceDivergence(final Indicator<Num> first, final Indicator<Num> second,
-            final ConvergenceDivergenceType type, final int length, final Num correlationThreshold, final Num slopeThreshold,
-            final boolean unbiased) {
+    public static ComplexConvergenceDivergence complexConvergenceDivergence(final Indicator<Num> first,
+            final Indicator<Num> second, final ConvergenceDivergenceType type, final int length,
+            final Num correlationThreshold, final Num slopeThreshold, final boolean unbiased) {
         return CACHE.get(new CacheKey(first, second, type, length, correlationThreshold, slopeThreshold, unbiased),
-                key -> new ComplexConvergenceDivergence(key.first, key.second, key.type, key.length, key.correlationThreshold, slopeThreshold, unbiased));
+                key -> new ComplexConvergenceDivergence(key.first, key.second, key.type, key.length,
+                        key.correlationThreshold, key.slopeThreshold, key.unbiased));
     }
 
     private static final Cache<CacheKey, ComplexConvergenceDivergence> CACHE =
@@ -70,8 +71,9 @@ public class ComplexConvergenceDivergence extends Indicator<Boolean> {
     private final Indicator<Num> firstSlope;
     private final Indicator<Num> secondSlope;
 
-    protected ComplexConvergenceDivergence(final Indicator<Num> first, final Indicator<Num> second, final ConvergenceDivergenceType type,
-            final int length, final Num correlationThreshold, final Num slopeThreshold, final boolean unbiased) {
+    protected ComplexConvergenceDivergence(final Indicator<Num> first, final Indicator<Num> second,
+            final ConvergenceDivergenceType type, final int length, final Num correlationThreshold,
+            final Num slopeThreshold, final boolean unbiased) {
         super(first.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero");
         checkArgument(correlationThreshold.isGreaterThan(numOfZero()) && correlationThreshold.isLessThan(numOfOne()),

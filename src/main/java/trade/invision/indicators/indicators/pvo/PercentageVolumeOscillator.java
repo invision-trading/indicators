@@ -19,8 +19,8 @@ import static trade.invision.indicators.indicators.bar.Volume.volume;
  * (PVO) over a <code>shortLength</code> and <code>longLength</code> of {@link Bar}s. This uses the
  * {@link PercentagePriceOscillator} with the {@link Volume} {@link Indicator}.
  *
- * @see <a
- * href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/percentage-volume-oscillator-pvo">StockCharts</a>
+ * @see 
+ * <a href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/percentage-volume-oscillator-pvo">StockCharts</a>
  */
 @NullMarked
 public class PercentageVolumeOscillator extends PercentagePriceOscillator {
@@ -44,7 +44,8 @@ public class PercentageVolumeOscillator extends PercentagePriceOscillator {
     public static PercentageVolumeOscillator percentageVolumeOscillator(final BarSeries barSeries,
             final int shortLength, final int longLength, final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(barSeries, shortLength, longLength, movingAverageSupplier),
-                key -> new PercentageVolumeOscillator(key.barSeries, key.shortLength, key.longLength, key.movingAverageSupplier));
+                key -> new PercentageVolumeOscillator(key.barSeries, key.shortLength, key.longLength,
+                        key.movingAverageSupplier));
     }
 
     private static final Cache<CacheKey, PercentageVolumeOscillator> CACHE = Caffeine.newBuilder().weakValues().build();

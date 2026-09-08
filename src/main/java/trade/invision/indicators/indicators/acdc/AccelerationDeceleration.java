@@ -17,8 +17,8 @@ import static trade.invision.indicators.indicators.macd.MovingAverageConvergence
  * {@link AccelerationDeceleration} is a {@link Num} {@link Indicator} to provide the Acceleration/Deceleration (ACDC)
  * over a <code>firstLength</code> and <code>secondLength</code> of values.
  *
- * @see <a
- * href="https://toslc.thinkorswim.com/center/reference/Tech-Indicators/studies-library/A-B/AccelerationDecelerationOsc">thinkorswim</a>
+ * @see 
+ * <a href="https://toslc.thinkorswim.com/center/reference/Tech-Indicators/studies-library/A-B/AccelerationDecelerationOsc">thinkorswim</a>
  */
 @NullMarked
 public class AccelerationDeceleration extends Indicator<Num> {
@@ -42,7 +42,8 @@ public class AccelerationDeceleration extends Indicator<Num> {
     public static AccelerationDeceleration accelerationDeceleration(final Indicator<Num> indicator,
             final int firstLength, final int secondLength, final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(indicator, firstLength, secondLength, movingAverageSupplier),
-                key -> new AccelerationDeceleration(key.indicator, key.firstLength, key.secondLength, key.movingAverageSupplier));
+                key -> new AccelerationDeceleration(key.indicator, key.firstLength, key.secondLength,
+                        key.movingAverageSupplier));
     }
 
     private static final Cache<CacheKey, AccelerationDeceleration> CACHE = Caffeine.newBuilder().weakValues().build();

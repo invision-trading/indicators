@@ -35,7 +35,8 @@ public class StandardError extends Indicator<Num> {
      * @param unbiased  <code>true</code> to use <code>n - 1</code> (unbiased) for the divisor in the
      *                  standard error calculation, <code>false</code> to use <code>n</code> (biased)
      */
-    public static StandardError standardError(final Indicator<Num> indicator, final int length, final boolean unbiased) {
+    public static StandardError standardError(final Indicator<Num> indicator, final int length,
+            final boolean unbiased) {
         return CACHE.get(new CacheKey(indicator, length, unbiased),
                 key -> new StandardError(key.indicator, key.length, key.unbiased));
     }

@@ -25,7 +25,8 @@ public class LocalDrawdownDifference extends AbstractDrawupDrawdown {
      * @param length    the number of values to look back at
      */
     public static LocalDrawdownDifference localDrawdownDifference(final Indicator<Num> indicator, final int length) {
-        return CACHE.get(new CacheKey(indicator, length), key -> new LocalDrawdownDifference(key.indicator, key.length));
+        return CACHE.get(new CacheKey(indicator, length),
+                key -> new LocalDrawdownDifference(key.indicator, key.length));
     }
 
     private static final Cache<CacheKey, LocalDrawdownDifference> CACHE = Caffeine.newBuilder().weakValues().build();

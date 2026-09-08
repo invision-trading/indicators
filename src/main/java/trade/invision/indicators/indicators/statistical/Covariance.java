@@ -24,7 +24,8 @@ public class Covariance extends Indicator<Num> {
     /**
      * @see #covariance(Indicator, Indicator, int, boolean)
      */
-    public static Covariance covar(final Indicator<Num> first, final Indicator<Num> second, final int length, final boolean unbiased) {
+    public static Covariance covar(final Indicator<Num> first, final Indicator<Num> second, final int length,
+            final boolean unbiased) {
         return covariance(first, second, length, unbiased);
     }
 
@@ -37,7 +38,8 @@ public class Covariance extends Indicator<Num> {
      * @param unbiased <code>true</code> to use <code>n - 1</code> (unbiased) for the divisor in the covariance
      *                 calculation, <code>false</code> to use <code>n</code> (biased)
      */
-    public static Covariance covariance(final Indicator<Num> first, final Indicator<Num> second, final int length, final boolean unbiased) {
+    public static Covariance covariance(final Indicator<Num> first, final Indicator<Num> second, final int length,
+            final boolean unbiased) {
         return CACHE.get(new CacheKey(first, second, length, unbiased),
                 key -> new Covariance(key.first, key.second, key.length, key.unbiased));
     }
@@ -60,7 +62,8 @@ public class Covariance extends Indicator<Num> {
     private final SimpleMovingAverage sma1;
     private final SimpleMovingAverage sma2;
 
-    protected Covariance(final Indicator<Num> first, final Indicator<Num> second, final int length, final boolean unbiased) {
+    protected Covariance(final Indicator<Num> first, final Indicator<Num> second, final int length,
+            final boolean unbiased) {
         super(first.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero");
         this.first = first.caching();

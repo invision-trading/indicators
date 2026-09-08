@@ -35,8 +35,10 @@ public class LeastSquaresMovingAverage extends Indicator<Num> {
      * @param indicator the {@link Indicator}
      * @param length    the number of values to look back at
      */
-    public static LeastSquaresMovingAverage leastSquaresMovingAverage(final Indicator<Num> indicator, final int length) {
-        return CACHE.get(new CacheKey(indicator, length), key -> new LeastSquaresMovingAverage(key.indicator, key.length));
+    public static LeastSquaresMovingAverage leastSquaresMovingAverage(final Indicator<Num> indicator,
+            final int length) {
+        return CACHE.get(new CacheKey(indicator, length),
+                key -> new LeastSquaresMovingAverage(key.indicator, key.length));
     }
 
     private static final Cache<CacheKey, LeastSquaresMovingAverage> CACHE = Caffeine.newBuilder().weakValues().build();

@@ -14,8 +14,8 @@ import static com.google.common.base.Preconditions.checkArgument;
  * {@link MovingAverageDistanceDifference} is a {@link Num} {@link Indicator} to provide the Moving Average Distance
  * Difference (MADD) over a <code>length</code> of values.
  *
- * @see <a
- * href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/distance-from-moving-average">StockCharts</a>
+ * @see 
+ * <a href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/distance-from-moving-average">StockCharts</a>
  */
 @NullMarked
 public class MovingAverageDistanceDifference extends Indicator<Num> {
@@ -35,8 +35,8 @@ public class MovingAverageDistanceDifference extends Indicator<Num> {
      * @param length                the number of values to look back at
      * @param movingAverageSupplier the {@link MovingAverageSupplier}
      */
-    public static MovingAverageDistanceDifference movingAverageDistanceDifference(final Indicator<Num> indicator, final int length,
-            final MovingAverageSupplier movingAverageSupplier) {
+    public static MovingAverageDistanceDifference movingAverageDistanceDifference(final Indicator<Num> indicator,
+            final int length, final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(indicator, length, movingAverageSupplier),
                 key -> new MovingAverageDistanceDifference(key.indicator, key.length, key.movingAverageSupplier));
     }

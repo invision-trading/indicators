@@ -25,7 +25,8 @@ public final class NumTernaryOperations {
      *
      * @see TernaryOperation
      */
-    public static Indicator<Num> clamp(final Indicator<Num> num, final Indicator<Num> minimum, final Indicator<Num> maximum) {
+    public static Indicator<Num> clamp(final Indicator<Num> num, final Indicator<Num> minimum,
+            final Indicator<Num> maximum) {
         return ternaryOperation(Num::clamp, num, minimum, maximum);
     }
 
@@ -41,7 +42,8 @@ public final class NumTernaryOperations {
      *
      * @see TernaryOperation
      */
-    public static Indicator<Boolean> isBetween(final Indicator<Num> num, final Indicator<Num> minimum, final Indicator<Num> maximum) {
+    public static Indicator<Boolean> isBetween(final Indicator<Num> num, final Indicator<Num> minimum,
+            final Indicator<Num> maximum) {
         return ternaryOperation((i, min, max) -> i.isGreaterThanOrEqual(min, num.getSeries().getEpsilon()) &&
                 i.isLessThanOrEqual(max, num.getSeries().getEpsilon()), num, minimum, maximum);
     }

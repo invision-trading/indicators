@@ -23,7 +23,8 @@ public class CorrelationCoefficient extends Indicator<Num> {
     /**
      * @see #correlationCoefficient(Indicator, Indicator, int, boolean)
      */
-    public static CorrelationCoefficient cc(final Indicator<Num> first, final Indicator<Num> second, final int length, final boolean unbiased) {
+    public static CorrelationCoefficient cc(final Indicator<Num> first, final Indicator<Num> second, final int length,
+            final boolean unbiased) {
         return correlationCoefficient(first, second, length, unbiased);
     }
 
@@ -57,7 +58,8 @@ public class CorrelationCoefficient extends Indicator<Num> {
     private final Variance variance2;
     private final Covariance covariance;
 
-    protected CorrelationCoefficient(final Indicator<Num> first, final Indicator<Num> second, final int length, final boolean unbiased) {
+    protected CorrelationCoefficient(final Indicator<Num> first, final Indicator<Num> second, final int length,
+            final boolean unbiased) {
         super(first.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero");
         variance1 = variance(first, length, unbiased);

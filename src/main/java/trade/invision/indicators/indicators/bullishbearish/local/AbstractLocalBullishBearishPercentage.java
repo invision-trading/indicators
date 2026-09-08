@@ -29,7 +29,8 @@ abstract class AbstractLocalBullishBearishPercentage extends Indicator<Num> {
      * @param length    the number of values to look back at
      * @param bullish   <code>true</code> for {@link Bar#isBullish()}, <code>false</code> for {@link Bar#isBearish()}
      */
-    protected AbstractLocalBullishBearishPercentage(final BarSeries barSeries, final int length, final boolean bullish) {
+    protected AbstractLocalBullishBearishPercentage(final BarSeries barSeries, final int length,
+            final boolean bullish) {
         super(barSeries, 0);
         checkArgument(length > 0, "`length` must be greater than zero");
         this.barSeries = barSeries;

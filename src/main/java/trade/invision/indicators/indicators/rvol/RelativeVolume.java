@@ -18,8 +18,8 @@ import static trade.invision.indicators.indicators.bar.Volume.volume;
  * {@link RelativeVolume} is a {@link Num} {@link Indicator} to provide the Relative Volume (RVOL) over a
  * <code>length</code> of {@link Bar}s.
  *
- * @see <a
- * href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/relative-volume-rvol">StockCharts</a>
+ * @see 
+ * <a href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/relative-volume-rvol">StockCharts</a>
  */
 @NullMarked
 public class RelativeVolume extends Indicator<Num> {
@@ -27,7 +27,8 @@ public class RelativeVolume extends Indicator<Num> {
     /**
      * @see #relativeVolume(BarSeries, int, MovingAverageSupplier)
      */
-    public static RelativeVolume rvol(final BarSeries barSeries, final int length, final MovingAverageSupplier movingAverageSupplier) {
+    public static RelativeVolume rvol(final BarSeries barSeries, final int length,
+            final MovingAverageSupplier movingAverageSupplier) {
         return relativeVolume(barSeries, length, movingAverageSupplier);
     }
 
@@ -57,7 +58,8 @@ public class RelativeVolume extends Indicator<Num> {
     private final Volume volume;
     private final Indicator<Num> averageVolume;
 
-    protected RelativeVolume(final BarSeries barSeries, final int length, final MovingAverageSupplier movingAverageSupplier) {
+    protected RelativeVolume(final BarSeries barSeries, final int length,
+            final MovingAverageSupplier movingAverageSupplier) {
         super(barSeries, length - 1);
         checkArgument(length > 0, "`length` must be greater than zero");
         volume = volume(barSeries);

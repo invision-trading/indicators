@@ -30,14 +30,16 @@ public class DoubleExponentialMovingAverage extends Indicator<Num> {
      * Calls {@link #doubleExponentialMovingAverage(Indicator, int, Num)} with <code>smoothing</code> set to
      * <code>2</code>.
      */
-    public static DoubleExponentialMovingAverage doubleExponentialMovingAverage(final Indicator<Num> indicator, final int length) {
+    public static DoubleExponentialMovingAverage doubleExponentialMovingAverage(final Indicator<Num> indicator,
+            final int length) {
         return doubleExponentialMovingAverage(indicator, length, indicator.getSeries().getNumFactory().two());
     }
 
     /**
      * @see #doubleExponentialMovingAverage(Indicator, int, Num)
      */
-    public static DoubleExponentialMovingAverage dema(final Indicator<Num> indicator, final int length, final Num smoothing) {
+    public static DoubleExponentialMovingAverage dema(final Indicator<Num> indicator, final int length,
+            final Num smoothing) {
         return doubleExponentialMovingAverage(indicator, length, smoothing);
     }
 
@@ -48,8 +50,8 @@ public class DoubleExponentialMovingAverage extends Indicator<Num> {
      * @param length    the number of values to look back at
      * @param smoothing the smoothing factor (typically 2)
      */
-    public static DoubleExponentialMovingAverage doubleExponentialMovingAverage(final Indicator<Num> indicator, final int length,
-            final Num smoothing) {
+    public static DoubleExponentialMovingAverage doubleExponentialMovingAverage(final Indicator<Num> indicator,
+            final int length, final Num smoothing) {
         return CACHE.get(new CacheKey(indicator, length, smoothing),
                 key -> new DoubleExponentialMovingAverage(key.indicator, key.length, key.smoothing));
     }

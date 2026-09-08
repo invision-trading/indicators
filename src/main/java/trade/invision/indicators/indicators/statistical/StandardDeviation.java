@@ -34,7 +34,8 @@ public class StandardDeviation extends Indicator<Num> {
      * @param unbiased  <code>true</code> to use <code>n - 1</code> (unbiased) for the divisor in the standard
      *                  deviation calculation, <code>false</code> to use <code>n</code> (biased)
      */
-    public static StandardDeviation standardDeviation(final Indicator<Num> indicator, final int length, final boolean unbiased) {
+    public static StandardDeviation standardDeviation(final Indicator<Num> indicator, final int length,
+            final boolean unbiased) {
         return CACHE.get(new CacheKey(indicator, length, unbiased),
                 key -> new StandardDeviation(key.indicator, key.length, key.unbiased));
     }

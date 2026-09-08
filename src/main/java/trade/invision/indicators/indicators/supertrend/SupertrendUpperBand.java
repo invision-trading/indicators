@@ -35,8 +35,8 @@ public class SupertrendUpperBand extends RecursiveIndicator<Num> {
      * @param multiplier            the multiplier (typically 3)
      * @param movingAverageSupplier the {@link MovingAverageSupplier}
      */
-    public static SupertrendUpperBand supertrendUpperBand(final BarSeries barSeries, final int length, final Num multiplier,
-            final MovingAverageSupplier movingAverageSupplier) {
+    public static SupertrendUpperBand supertrendUpperBand(final BarSeries barSeries, final int length,
+            final Num multiplier, final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(barSeries, length, multiplier, movingAverageSupplier),
                 key -> new SupertrendUpperBand(key.barSeries, key.length, key.multiplier, key.movingAverageSupplier));
     }

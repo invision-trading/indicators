@@ -59,8 +59,8 @@ public class WithDateTimeField extends Indicator<Instant> {
     private final ChronoField field;
     private final ZoneId zoneId;
 
-    protected WithDateTimeField(final Indicator<Instant> base, final Indicator<Instant> reference, final ChronoField field,
-            final ZoneId zoneId) {
+    protected WithDateTimeField(final Indicator<Instant> base, final Indicator<Instant> reference,
+            final ChronoField field, final ZoneId zoneId) {
         super(base.getSeries(), 0);
         this.base = base;
         this.reference = reference;

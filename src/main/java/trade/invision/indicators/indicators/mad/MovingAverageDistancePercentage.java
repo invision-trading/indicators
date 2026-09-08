@@ -15,8 +15,8 @@ import static com.google.common.base.Preconditions.checkArgument;
  * Percentage (MADP) over a <code>length</code> of values. The percentage is represented as a fractional. For example, a
  * provided value of <code>0.15</code> would represent <code>15%</code>.
  *
- * @see <a
- * href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/distance-from-moving-average">StockCharts</a>
+ * @see 
+ * <a href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/distance-from-moving-average">StockCharts</a>
  */
 @NullMarked
 public class MovingAverageDistancePercentage extends Indicator<Num> {
@@ -36,8 +36,8 @@ public class MovingAverageDistancePercentage extends Indicator<Num> {
      * @param length                the number of values to look back at
      * @param movingAverageSupplier the {@link MovingAverageSupplier}
      */
-    public static MovingAverageDistancePercentage movingAverageDistancePercentage(final Indicator<Num> indicator, final int length,
-            final MovingAverageSupplier movingAverageSupplier) {
+    public static MovingAverageDistancePercentage movingAverageDistancePercentage(final Indicator<Num> indicator,
+            final int length, final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(indicator, length, movingAverageSupplier),
                 key -> new MovingAverageDistancePercentage(key.indicator, key.length, key.movingAverageSupplier));
     }

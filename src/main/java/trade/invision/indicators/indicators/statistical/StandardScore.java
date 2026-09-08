@@ -36,7 +36,8 @@ public class StandardScore extends Indicator<Num> {
      * @param unbiased  <code>true</code> to use <code>n - 1</code> (unbiased) for the divisor in the
      *                  standard score calculation, <code>false</code> to use <code>n</code> (biased)
      */
-    public static StandardScore standardScore(final Indicator<Num> indicator, final int length, final boolean unbiased) {
+    public static StandardScore standardScore(final Indicator<Num> indicator, final int length,
+            final boolean unbiased) {
         return CACHE.get(new CacheKey(indicator, length, unbiased),
                 key -> new StandardScore(key.indicator, key.length, key.unbiased));
     }

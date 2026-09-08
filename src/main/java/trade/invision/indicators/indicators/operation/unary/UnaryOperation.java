@@ -22,7 +22,8 @@ public class UnaryOperation<I, R> extends Indicator<R> {
      * @param operator the {@link Function}
      * @param operand  the {@link Indicator} operand
      */
-    public static <I, R> UnaryOperation<I, R> unaryOperation(final Function<I, R> operator, final Indicator<I> operand) {
+    public static <I, R> UnaryOperation<I, R> unaryOperation(final Function<I, R> operator,
+            final Indicator<I> operand) {
         return new UnaryOperation<>(operator, operand);
     }
 

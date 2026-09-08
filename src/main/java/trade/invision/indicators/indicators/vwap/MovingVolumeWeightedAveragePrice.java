@@ -37,8 +37,8 @@ public class MovingVolumeWeightedAveragePrice extends Indicator<Num> {
      * @param length                the number of values to look back at
      * @param movingAverageSupplier the {@link MovingAverageSupplier}
      */
-    public static MovingVolumeWeightedAveragePrice movingVolumeWeightedAveragePrice(final BarSeries barSeries, final int length,
-            final MovingAverageSupplier movingAverageSupplier) {
+    public static MovingVolumeWeightedAveragePrice movingVolumeWeightedAveragePrice(final BarSeries barSeries,
+            final int length, final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(barSeries, length, movingAverageSupplier),
                 key -> new MovingVolumeWeightedAveragePrice(key.barSeries, key.length, key.movingAverageSupplier));
     }

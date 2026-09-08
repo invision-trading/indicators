@@ -30,7 +30,8 @@ public class DurationBetween extends Indicator<Num> {
      */
     public static DurationBetween durationBetween(final Indicator<Instant> first, final Indicator<Instant> second,
             final ChronoUnit unit) {
-        return CACHE.get(new CacheKey(first, second, unit), key -> new DurationBetween(key.first, key.second, key.unit));
+        return CACHE.get(new CacheKey(first, second, unit),
+                key -> new DurationBetween(key.first, key.second, key.unit));
     }
 
     private static final Cache<CacheKey, DurationBetween> CACHE = Caffeine.newBuilder().weakValues().build();

@@ -57,7 +57,8 @@ public class CommodityChannelIndex extends Indicator<Num> {
     private final MeanDeviation meanDeviation;
     private final Num fifteenThousands;
 
-    protected CommodityChannelIndex(final Indicator<Num> indicator, final int length, final MovingAverageSupplier movingAverageSupplier) {
+    protected CommodityChannelIndex(final Indicator<Num> indicator, final int length,
+            final MovingAverageSupplier movingAverageSupplier) {
         super(indicator.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero");
         this.indicator = indicator;

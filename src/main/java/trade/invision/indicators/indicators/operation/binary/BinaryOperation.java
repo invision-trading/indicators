@@ -35,7 +35,8 @@ public class BinaryOperation<A, B, R> extends Indicator<R> {
     private final Indicator<A> firstOperand;
     private final Indicator<B> secondOperand;
 
-    protected BinaryOperation(final BiFunction<A, B, R> operator, final Indicator<A> firstOperand, final Indicator<B> secondOperand) {
+    protected BinaryOperation(final BiFunction<A, B, R> operator, final Indicator<A> firstOperand,
+            final Indicator<B> secondOperand) {
         super(firstOperand.getSeries(),
                 max(firstOperand.getMinimumStableIndex(), secondOperand.getMinimumStableIndex()));
         this.operator = operator;

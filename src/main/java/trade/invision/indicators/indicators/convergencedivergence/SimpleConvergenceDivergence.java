@@ -37,10 +37,12 @@ public class SimpleConvergenceDivergence extends Indicator<Boolean> {
      *                            a provided value of <code>0.15</code> would represent <code>15%</code>. Must be
      *                            between zero and one.
      */
-    public static SimpleConvergenceDivergence simpleConvergenceDivergence(final Indicator<Num> first, final Indicator<Num> second,
-            final ConvergenceDivergenceType type, final int length, final Num percentageThreshold) {
+    public static SimpleConvergenceDivergence simpleConvergenceDivergence(final Indicator<Num> first,
+            final Indicator<Num> second, final ConvergenceDivergenceType type, final int length,
+            final Num percentageThreshold) {
         return CACHE.get(new CacheKey(first, second, type, length, percentageThreshold),
-                key -> new SimpleConvergenceDivergence(key.first, key.second, key.type, key.length, key.percentageThreshold));
+                key -> new SimpleConvergenceDivergence(key.first, key.second, key.type, key.length,
+                        key.percentageThreshold));
     }
 
     private static final Cache<CacheKey, SimpleConvergenceDivergence> CACHE =
@@ -60,8 +62,8 @@ public class SimpleConvergenceDivergence extends Indicator<Boolean> {
     private final Indicator<Num> riseFallSecond;
     private final Num percentageThreshold;
 
-    protected SimpleConvergenceDivergence(final Indicator<Num> first, final Indicator<Num> second, final ConvergenceDivergenceType type,
-            final int length, final Num percentageThreshold) {
+    protected SimpleConvergenceDivergence(final Indicator<Num> first, final Indicator<Num> second,
+            final ConvergenceDivergenceType type, final int length, final Num percentageThreshold) {
         super(first.getSeries(), length - 1);
         checkArgument(length > 0, "`length` must be greater than zero");
         checkArgument(percentageThreshold.isGreaterThan(numOfZero()) && percentageThreshold.isLessThan(numOfOne()),

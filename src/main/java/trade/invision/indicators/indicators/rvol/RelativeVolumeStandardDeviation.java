@@ -20,8 +20,8 @@ import static trade.invision.indicators.indicators.statistical.StandardDeviation
  * {@link RelativeVolumeStandardDeviation} is a {@link Num} {@link Indicator} to provide the Relative Volume Standard
  * Deviation (RVOLStdDev) over a <code>length</code> of {@link Bar}s.
  *
- * @see <a
- * href="https://toslc.thinkorswim.com/center/reference/Tech-Indicators/studies-library/R-S/RelativeVolumeStDev">thinkorswim</a>
+ * @see 
+ * <a href="https://toslc.thinkorswim.com/center/reference/Tech-Indicators/studies-library/R-S/RelativeVolumeStDev">thinkorswim</a>
  */
 @NullMarked
 public class RelativeVolumeStandardDeviation extends Indicator<Num> {
@@ -46,7 +46,8 @@ public class RelativeVolumeStandardDeviation extends Indicator<Num> {
     public static RelativeVolumeStandardDeviation relativeVolume(final BarSeries barSeries, final int length,
             final MovingAverageSupplier movingAverageSupplier, final boolean unbiased) {
         return CACHE.get(new CacheKey(barSeries, length, movingAverageSupplier, unbiased),
-                key -> new RelativeVolumeStandardDeviation(key.barSeries, key.length, key.movingAverageSupplier, key.unbiased));
+                key -> new RelativeVolumeStandardDeviation(key.barSeries, key.length, key.movingAverageSupplier,
+                        key.unbiased));
     }
 
     private static final Cache<CacheKey, RelativeVolumeStandardDeviation> CACHE =

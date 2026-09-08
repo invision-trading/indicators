@@ -35,8 +35,10 @@ public class TruncateTo extends Indicator<Instant> {
      * @param unit      the {@link ChronoUnit}
      * @param zoneId    the {@link ZoneId} to perform the operation in
      */
-    public static TruncateTo truncateTo(final Indicator<Instant> indicator, final ChronoUnit unit, final ZoneId zoneId) {
-        return CACHE.get(new CacheKey(indicator, unit, zoneId), key -> new TruncateTo(key.indicator, key.unit, key.zoneId));
+    public static TruncateTo truncateTo(final Indicator<Instant> indicator, final ChronoUnit unit,
+            final ZoneId zoneId) {
+        return CACHE.get(new CacheKey(indicator, unit, zoneId),
+                key -> new TruncateTo(key.indicator, key.unit, key.zoneId));
     }
 
     private static final Cache<CacheKey, TruncateTo> CACHE = Caffeine.newBuilder().weakValues().build();

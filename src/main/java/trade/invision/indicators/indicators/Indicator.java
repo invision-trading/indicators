@@ -6,8 +6,6 @@ import lombok.Getter;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import trade.invision.indicators.series.Series;
-import trade.invision.num.Num;
-import trade.invision.num.NumFactory;
 
 /**
  * {@link Indicator} is an abstract class for performing calculations on a {@link Series} or another {@link Indicator},

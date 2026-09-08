@@ -16,8 +16,8 @@ import static java.lang.Math.rint;
  * {@link KaufmansAdaptiveMovingAverage} is a {@link Num} {@link Indicator} to provide a Kaufman's Adaptive Moving
  * Average (KAMA) over a <code>efficiencyRatioLength</code> of values.
  *
- * @see <a
- * href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/kaufmans-adaptive-moving-average-kama">StockCharts</a>
+ * @see 
+ * <a href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/kaufmans-adaptive-moving-average-kama">StockCharts</a>
  */
 @NullMarked
 public class KaufmansAdaptiveMovingAverage extends RecursiveIndicator<Num> {
@@ -59,7 +59,8 @@ public class KaufmansAdaptiveMovingAverage extends RecursiveIndicator<Num> {
     public static KaufmansAdaptiveMovingAverage kaufmansAdaptiveMovingAverage(final Indicator<Num> indicator,
             final int efficiencyRatioLength, final int fastLength, final int slowLength) {
         return CACHE.get(new CacheKey(indicator, efficiencyRatioLength, fastLength, slowLength),
-                key -> new KaufmansAdaptiveMovingAverage(key.indicator, key.efficiencyRatioLength, key.fastLength, key.slowLength));
+                key -> new KaufmansAdaptiveMovingAverage(key.indicator, key.efficiencyRatioLength, key.fastLength,
+                        key.slowLength));
     }
 
     private static final Cache<CacheKey, KaufmansAdaptiveMovingAverage> CACHE =

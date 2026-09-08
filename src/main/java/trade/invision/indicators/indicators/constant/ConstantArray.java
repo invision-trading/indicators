@@ -14,7 +14,8 @@ import java.util.Collection;
 public class ConstantArray<T> extends CachelessIndicator<T> {
 
     /**
-     * Calls {@link #constantArray(Series, Collection, boolean)} with {@link Series#getListView()} on <code>series</code>.
+     * Calls {@link #constantArray(Series, Collection, boolean)} with {@link Series#getListView()} on
+     * <code>series</code>.
      */
     public static <T> ConstantArray<T> constantArray(final Series<T> series, final boolean loop) {
         return constantArray(series, series.getListView(), loop);
@@ -25,7 +26,8 @@ public class ConstantArray<T> extends CachelessIndicator<T> {
      * <code>constantArray</code>.
      */
     @SuppressWarnings("unchecked")
-    public static <T> ConstantArray<T> constantArray(final Series<?> series, final Collection<T> constantArray, final boolean loop) {
+    public static <T> ConstantArray<T> constantArray(final Series<?> series, final Collection<T> constantArray,
+            final boolean loop) {
         return constantArray(series, (T[]) constantArray.toArray(), loop);
     }
 
@@ -33,7 +35,8 @@ public class ConstantArray<T> extends CachelessIndicator<T> {
      * Calls {@link #constantArray(Series, Object[], boolean)} with varargs <code>constantArray</code>.
      */
     @SafeVarargs
-    public static <T> ConstantArray<T> constantArray(final Series<?> series, final boolean loop, final T... constantArray) {
+    public static <T> ConstantArray<T> constantArray(final Series<?> series, final boolean loop,
+            final T... constantArray) {
         return new ConstantArray<>(series, constantArray, loop);
     }
 
@@ -46,7 +49,8 @@ public class ConstantArray<T> extends CachelessIndicator<T> {
      *                      is reached, otherwise the last value of <code>constantArray</code> will be used when the end
      *                      is reached
      */
-    public static <T> ConstantArray<T> constantArray(final Series<?> series, final T[] constantArray, final boolean loop) {
+    public static <T> ConstantArray<T> constantArray(final Series<?> series, final T[] constantArray,
+            final boolean loop) {
         return new ConstantArray<>(series, constantArray, loop);
     }
 

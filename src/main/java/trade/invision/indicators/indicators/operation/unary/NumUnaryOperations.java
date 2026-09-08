@@ -859,7 +859,8 @@ public final class NumUnaryOperations {
      *
      * @see UnaryOperation
      */
-    public static Indicator<Num> precision(final Indicator<Num> operand, final int significantFigures, final RoundingMode roundingMode) {
+    public static Indicator<Num> precision(final Indicator<Num> operand, final int significantFigures,
+            final RoundingMode roundingMode) {
         return unaryOperation(o -> o.precision(significantFigures, roundingMode), operand);
     }
 

@@ -39,8 +39,8 @@ public class StochasticRelativeStrengthIndex extends Indicator<Num> {
      * @param length                the number of values to look back at
      * @param movingAverageSupplier the {@link MovingAverageSupplier}
      */
-    public static StochasticRelativeStrengthIndex stochasticRelativeStrengthIndex(final Indicator<Num> indicator, final int length,
-            final MovingAverageSupplier movingAverageSupplier) {
+    public static StochasticRelativeStrengthIndex stochasticRelativeStrengthIndex(final Indicator<Num> indicator,
+            final int length, final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(indicator, length, movingAverageSupplier),
                 key -> new StochasticRelativeStrengthIndex(key.indicator, key.length, key.movingAverageSupplier));
     }

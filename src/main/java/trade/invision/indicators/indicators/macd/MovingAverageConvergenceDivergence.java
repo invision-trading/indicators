@@ -23,8 +23,8 @@ public class MovingAverageConvergenceDivergence extends Indicator<Num> {
     /**
      * @see #movingAverageConvergenceDivergence(Indicator, int, int, MovingAverageSupplier)
      */
-    public static MovingAverageConvergenceDivergence macd(final Indicator<Num> indicator, final int shortLength, final int longLength,
-            final MovingAverageSupplier movingAverageSupplier) {
+    public static MovingAverageConvergenceDivergence macd(final Indicator<Num> indicator, final int shortLength,
+            final int longLength, final MovingAverageSupplier movingAverageSupplier) {
         return movingAverageConvergenceDivergence(indicator, shortLength, longLength, movingAverageSupplier);
     }
 
@@ -57,8 +57,8 @@ public class MovingAverageConvergenceDivergence extends Indicator<Num> {
     private final Indicator<Num> shortMa;
     private final Indicator<Num> longMa;
 
-    protected MovingAverageConvergenceDivergence(final Indicator<Num> indicator, final int shortLength, final int longLength,
-            final MovingAverageSupplier movingAverageSupplier) {
+    protected MovingAverageConvergenceDivergence(final Indicator<Num> indicator, final int shortLength,
+            final int longLength, final MovingAverageSupplier movingAverageSupplier) {
         super(indicator.getSeries(), max(shortLength, longLength));
         checkArgument(shortLength > 0, "`shortLength` must be greater than zero");
         checkArgument(longLength > 0, "`longLength` must be greater than zero");

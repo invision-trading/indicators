@@ -27,7 +27,8 @@ abstract class AbstractLocalRisingFallingPercentage extends Indicator<Num> {
      * @param length    the number of values to look back at
      * @param rising    <code>true</code> for rising, <code>false</code> for falling
      */
-    protected AbstractLocalRisingFallingPercentage(final Indicator<Num> indicator, final int length, final boolean rising) {
+    protected AbstractLocalRisingFallingPercentage(final Indicator<Num> indicator, final int length,
+            final boolean rising) {
         super(indicator.getSeries(), 1);
         checkArgument(length > 0, "`length` must be greater than zero");
         this.indicator = indicator.caching();

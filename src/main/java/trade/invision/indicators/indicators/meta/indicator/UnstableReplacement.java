@@ -20,7 +20,8 @@ public class UnstableReplacement<T> extends Replacement<T> {
      * @param unstable    the unstable {@link Indicator}
      * @param replacement the replacement {@link Indicator}
      */
-    public static <T> UnstableReplacement<T> unstableReplacement(final Indicator<T> unstable, final Indicator<T> replacement) {
+    public static <T> UnstableReplacement<T> unstableReplacement(final Indicator<T> unstable,
+            final Indicator<T> replacement) {
         return new UnstableReplacement<>(unstable, replacement);
     }
 

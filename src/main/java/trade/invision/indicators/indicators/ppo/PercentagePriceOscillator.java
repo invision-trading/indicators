@@ -40,7 +40,8 @@ public class PercentagePriceOscillator extends Indicator<Num> {
     public static PercentagePriceOscillator percentagePriceOscillator(final Indicator<Num> indicator,
             final int shortLength, final int longLength, final MovingAverageSupplier movingAverageSupplier) {
         return CACHE.get(new CacheKey(indicator, shortLength, longLength, movingAverageSupplier),
-                key -> new PercentagePriceOscillator(key.indicator, key.shortLength, key.longLength, key.movingAverageSupplier));
+                key -> new PercentagePriceOscillator(key.indicator, key.shortLength, key.longLength,
+                        key.movingAverageSupplier));
     }
 
     private static final Cache<CacheKey, PercentagePriceOscillator> CACHE = Caffeine.newBuilder().weakValues().build();

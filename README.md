@@ -77,11 +77,7 @@ here's a simple example:
   ```java
   import trade.invision.indicators.series.bar.Bar;
   import trade.invision.indicators.series.bar.BarSeries;
-  
-  import java.io.IOException;
-  import java.io.UncheckedIOException;
-  import java.net.URI;
-  
+
   import static java.lang.Long.parseLong;
   import static java.time.Instant.ofEpochMilli;
   import static java.time.temporal.ChronoUnit.DAYS;
@@ -100,25 +96,42 @@ here's a simple example:
 
 ```java
 final var barSeries = new BarSeries(20); // Store a maximum of 20 bars in memory
-// Get AAPL 1D bar data from 2025-01-01 to 2025-02-01
-try (final var inputStream = URI.create("https://pastebin.com/raw/dnLSgw44").toURL().openStream()) {
-    for (final var barDataLine : new String(inputStream.readAllBytes()).split("\n")) {
-        final var barDataCsv = barDataLine.trim().split(",");
-        final var start = ofEpochMilli(parseLong(barDataCsv[5]));
-        final var end = start.plus(1, DAYS);
-        final var numFactory = barSeries.getNumFactory();
-        final var open = numFactory.of(barDataCsv[1]);
-        final var high = numFactory.of(barDataCsv[3]);
-        final var low = numFactory.of(barDataCsv[4]);
-        final var close = numFactory.of(barDataCsv[2]);
-        final var volume = numFactory.of(barDataCsv[0]);
-        final var tradeCount = numFactory.of(barDataCsv[6]);
-        final var bar = new Bar(start, end, open, high, low, close, volume, tradeCount);
-        barSeries.add(bar);
-        System.out.println("Added bar: " + bar);
-    }
-} catch (final IOException ioException) {
-    throw new UncheckedIOException(ioException);
+// AAPL 1D bar data from 2025-01-01 to 2025-02-01
+for (final var barDataLine : """
+        55090731,248.93,243.85,249.1,241.8201,1735794000000,685447
+        40244114,243.36,243.36,244.18,241.89,1735880400000,493786
+        45045571,244.31,245,247.33,243.2,1736139600000,493920
+        40855960,242.98,242.21,245.55,241.35,1736226000000,462887
+        37613940,241.92,242.7,243.7123,240.05,1736312400000,406915
+        61705156,240.01,236.85,240.16,233,1736485200000,685975
+        49630725,233.53,234.4,234.67,229.72,1736744400000,561231
+        39433494,234.75,233.28,236.12,232.472,1736830800000,436332
+        39822169,234.635,237.87,238.96,234.43,1736917200000,418803
+        71752652,237.35,228.26,238.01,228.03,1737003600000,786111
+        67849101,232.115,229.98,232.29,228.48,1737090000000,579300
+        98070429,224,222.64,224.42,219.38,1737435600000,1220197
+        64126500,219.79,223.83,224.12,219.79,1737522000000,683037
+        60234760,224.74,223.66,227.03,222.3,1737608400000,619806
+        54697907,224.78,222.78,225.63,221.41,1737694800000,579473
+        94863418,224.02,229.86,232.15,223.98,1737954000000,1008209
+        75682044,230.85,238.26,240.19,230.81,1738040400000,788816
+        45475767,234.12,239.36,239.855,234.01,1738126800000,515212
+        55658279,238.665,237.59,240.79,237.21,1738213200000,636380
+        101071628,247.19,236,247.19,233.44,1738299600000,936709
+        """.split("\n")) {
+    final var barDataCsv = barDataLine.trim().split(",");
+    final var start = ofEpochMilli(parseLong(barDataCsv[5]));
+    final var end = start.plus(1, DAYS);
+    final var numFactory = barSeries.getNumFactory();
+    final var open = numFactory.of(barDataCsv[1]);
+    final var high = numFactory.of(barDataCsv[3]);
+    final var low = numFactory.of(barDataCsv[4]);
+    final var close = numFactory.of(barDataCsv[2]);
+    final var volume = numFactory.of(barDataCsv[0]);
+    final var tradeCount = numFactory.of(barDataCsv[6]);
+    final var bar = new Bar(start, end, open, high, low, close, volume, tradeCount);
+    barSeries.add(bar);
+    System.out.println("Added bar: " + bar);
 }
 
 // Calculate the Simple Moving Average (SMA) using the bar average price

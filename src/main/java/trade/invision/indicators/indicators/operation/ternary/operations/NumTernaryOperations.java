@@ -15,16 +15,14 @@ import static trade.invision.indicators.indicators.operation.ternary.TernaryOper
 public final class NumTernaryOperations {
 
     /**
-     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#clamp(Num, Num)} ternary operation on the
-     * given operands.
+     * Creates a {@link Num} {@link Indicator} that invokes the {@link Num#clamp(Num, Num)} {@link TernaryOperation} on
+     * the given operands.
      *
      * @param num     the operand
      * @param minimum the minimum operand
      * @param maximum the maximum operand
      *
      * @return the {@link Num} {@link Indicator}
-     *
-     * @see TernaryOperation
      */
     public static Indicator<Num> clamp(final Indicator<Num> num, final Indicator<Num> minimum,
             final Indicator<Num> maximum) {
@@ -32,16 +30,14 @@ public final class NumTernaryOperations {
     }
 
     /**
-     * Creates a {@link Boolean} {@link Indicator} that performs a ternary comparison to check if <code>num</code> is
-     * inclusively-exclusively between the <code>minimum</code> and <code>maximum</code> inputs.
+     * Creates a {@link Boolean} {@link Indicator} that performs a {@link TernaryOperation} to check if <code>num</code>
+     * is inclusively-exclusively between the <code>minimum</code> and <code>maximum</code> inputs.
      *
      * @param num     the input
      * @param minimum the minimum input (inclusive)
      * @param maximum the maximum input (exclusive)
      *
      * @return the {@link Boolean} {@link Indicator}
-     *
-     * @see TernaryOperation
      */
     public static Indicator<Boolean> isBetween(final Indicator<Num> num, final Indicator<Num> minimum,
             final Indicator<Num> maximum) {
@@ -50,16 +46,14 @@ public final class NumTernaryOperations {
     }
 
     /**
-     * Creates a {@link Boolean} {@link Indicator} that performs a ternary comparison to check if <code>num</code> is
-     * inclusively between the <code>minimum</code> and <code>maximum</code> inputs.
+     * Creates a {@link Boolean} {@link Indicator} that performs a {@link TernaryOperation} to check if <code>num</code>
+     * is inclusively between the <code>minimum</code> and <code>maximum</code> inputs.
      *
      * @param num     the input
      * @param minimum the minimum input (inclusive)
      * @param maximum the maximum input (inclusive)
      *
      * @return the {@link Boolean} {@link Indicator}
-     *
-     * @see TernaryOperation
      */
     public static Indicator<Boolean> isBetweenInclusive(final Indicator<Num> num, final Indicator<Num> minimum,
             final Indicator<Num> maximum) {
@@ -68,16 +62,14 @@ public final class NumTernaryOperations {
     }
 
     /**
-     * Creates a {@link Boolean} {@link Indicator} that performs a ternary comparison to check if <code>num</code> is
-     * exclusively between the <code>minimum</code> and <code>maximum</code> inputs.
+     * Creates a {@link Boolean} {@link Indicator} that performs a {@link TernaryOperation} to check if <code>num</code>
+     * is exclusively between the <code>minimum</code> and <code>maximum</code> inputs.
      *
      * @param num     the input
      * @param minimum the minimum input (exclusive)
      * @param maximum the maximum input (exclusive)
      *
      * @return the {@link Boolean} {@link Indicator}
-     *
-     * @see TernaryOperation
      */
     public static Indicator<Boolean> isBetweenExclusive(final Indicator<Num> num, final Indicator<Num> minimum,
             final Indicator<Num> maximum) {
@@ -85,16 +77,14 @@ public final class NumTernaryOperations {
     }
 
     /**
-     * Creates a {@link Num} {@link Indicator} that performs an <code>if-else</code> ternary operation on the given
-     * operands.
+     * Creates a {@link Num} {@link Indicator} that performs an <code>if-else</code> {@link TernaryOperation} on the
+     * given operands.
      *
      * @param conditional    the conditional
      * @param trueCondition  the true condition
      * @param falseCondition the false condition
      *
      * @return the {@link Num} {@link Indicator}
-     *
-     * @see TernaryOperation
      */
     public static Indicator<Num> ifElse(final Indicator<Boolean> conditional,
             final Indicator<Num> trueCondition, final Indicator<Num> falseCondition) {

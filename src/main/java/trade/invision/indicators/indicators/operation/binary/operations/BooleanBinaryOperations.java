@@ -14,15 +14,13 @@ import static trade.invision.indicators.indicators.operation.binary.BinaryOperat
 public final class BooleanBinaryOperations {
 
     /**
-     * Creates a {@link Boolean} {@link Indicator} that invokes the logical <i>AND</i> binary operation on the given
-     * operands.
+     * Creates a {@link Boolean} {@link Indicator} that invokes the logical <i>AND</i> {@link BinaryOperation} on the
+     * given operands.
      *
      * @param left  the left operand
      * @param right the right operand
      *
      * @return the {@link Boolean} {@link Indicator}
-     *
-     * @see BinaryOperation
      */
     @SuppressWarnings("ShortCircuitBoolean")
     public static Indicator<Boolean> and(final Indicator<Boolean> left, final Indicator<Boolean> right) {
@@ -30,15 +28,13 @@ public final class BooleanBinaryOperations {
     }
 
     /**
-     * Creates a {@link Boolean} {@link Indicator} that invokes the logical <i>OR</i> binary operation on the given
-     * operands.
+     * Creates a {@link Boolean} {@link Indicator} that invokes the logical <i>OR</i> {@link BinaryOperation} on the
+     * given operands.
      *
      * @param left  the left operand
      * @param right the right operand
      *
      * @return the {@link Boolean} {@link Indicator}
-     *
-     * @see BinaryOperation
      */
     @SuppressWarnings("ShortCircuitBoolean")
     public static Indicator<Boolean> or(final Indicator<Boolean> left, final Indicator<Boolean> right) {
@@ -46,30 +42,26 @@ public final class BooleanBinaryOperations {
     }
 
     /**
-     * Creates a {@link Boolean} {@link Indicator} that invokes the logical <i>XOR</i> (exclusive OR) binary operation
-     * on the given operands.
+     * Creates a {@link Boolean} {@link Indicator} that invokes the logical <i>XOR</i> (exclusive OR)
+     * {@link BinaryOperation} on the given operands.
      *
      * @param left  the left operand
      * @param right the right operand
      *
      * @return the {@link Boolean} {@link Indicator}
-     *
-     * @see BinaryOperation
      */
     public static Indicator<Boolean> xor(final Indicator<Boolean> left, final Indicator<Boolean> right) {
         return binaryOperation((l, r) -> l ^ r, left, right);
     }
 
     /**
-     * Creates a {@link Boolean} {@link Indicator} that performs a boolean equality binary comparison using the given
-     * inputs.
+     * Creates a {@link Boolean} {@link Indicator} that performs a boolean equality {@link BinaryOperation} using the
+     * given inputs.
      *
      * @param left  the left operand
      * @param right the right operand
      *
      * @return the {@link Boolean} {@link Indicator}
-     *
-     * @see BinaryOperation
      */
     public static Indicator<Boolean> isEqual(final Indicator<Boolean> left, final Indicator<Boolean> right) {
         return binaryOperation(Boolean::equals, left, right);

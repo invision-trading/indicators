@@ -14,14 +14,12 @@ import static trade.invision.indicators.indicators.operation.unary.UnaryOperatio
 public final class BooleanUnaryOperations {
 
     /**
-     * Creates a {@link Boolean} {@link Indicator} that invokes the logical <i>NOT</i> (inverse) unary operation on the
-     * given <code>operand</code>.
+     * Creates a {@link Boolean} {@link Indicator} that invokes the logical <i>NOT</i> (inverse) {@link UnaryOperation}
+     * on the given <code>operand</code>.
      *
      * @param operand the operand
      *
      * @return the {@link Boolean} {@link Indicator}
-     *
-     * @see UnaryOperation
      */
     public static Indicator<Boolean> not(final Indicator<Boolean> operand) {
         return unaryOperation(o -> !o, operand);

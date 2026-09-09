@@ -28,29 +28,25 @@ public final class InstantUnaryOperations {
     }
 
     /**
-     * Creates an {@link Instant} {@link Indicator} that performs a unary operation to zero-out the time part
+     * Creates an {@link Instant} {@link Indicator} that performs a {@link UnaryOperation} to zero-out the time part
      * ({@link LocalTime#MIN}) on the given <code>operand</code>.
      *
      * @param operand the operand
      * @param zoneId  the {@link ZoneId} to perform the operation in
      *
      * @return the {@link Instant} {@link Indicator}
-     *
-     * @see UnaryOperation
      */
     public static Indicator<Instant> zeroTime(final Indicator<Instant> operand, final ZoneId zoneId) {
         return unaryOperation(o -> o.atZone(zoneId).with(LocalTime.MIN).toInstant(), operand);
     }
 
     /**
-     * Creates an {@link Instant} {@link Indicator} that performs a unary operation to set the date part to
+     * Creates an {@link Instant} {@link Indicator} that performs a {@link UnaryOperation} to set the date part to
      * {@link LocalDate#EPOCH} on the given <code>operand</code>.
      *
      * @param operand the operand
      *
      * @return the {@link Instant} {@link Indicator}
-     *
-     * @see UnaryOperation
      */
     public static Indicator<Instant> epochDate(final Indicator<Instant> operand) {
         return unaryOperation(o -> o.atZone(UTC).with(LocalDate.EPOCH).toInstant(), operand);

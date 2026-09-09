@@ -5,7 +5,7 @@ import com.google.errorprone.annotations.ImmutableTypeParameter;
 import lombok.Getter;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
-import trade.invision.num.DecimalNum;
+import trade.invision.num.DoubleNum;
 import trade.invision.num.Num;
 import trade.invision.num.NumFactory;
 
@@ -17,7 +17,6 @@ import static com.google.common.base.Preconditions.checkArgument;
 import static java.lang.Math.max;
 import static java.lang.String.format;
 import static java.util.Collections.unmodifiableList;
-import static trade.invision.num.DecimalNum.decimalNum64Factory;
 
 /**
  * {@link Series} is a class that provides a simple interface for storing and retrieving values from a series. Values
@@ -94,15 +93,14 @@ public class Series<@ImmutableTypeParameter T extends @Nullable Object> {
      *
      * @param initialValues the initial {@link Collection} of values, or <code>null</code> for no initial values
      * @param maximumLength the {@link #getMaximumLength()}
-     * @param numFactory    the {@link #getNumFactory()}, or <code>null</code> for
-     *                      {@link DecimalNum#decimalNum64Factory()}
+     * @param numFactory    the {@link #getNumFactory()}, or <code>null</code> for {@link DoubleNum#FACTORY}
      * @param epsilon       the {@link #getEpsilon()}
      */
     public Series(final @Nullable Collection<T> initialValues, final int maximumLength,
             final @Nullable NumFactory numFactory, final @Nullable Num epsilon) {
         checkArgument(maximumLength > 0, "`maximumLength` must be greater than zero");
         this.maximumLength = maximumLength;
-        this.numFactory = numFactory != null ? numFactory : decimalNum64Factory();
+        this.numFactory = numFactory != null ? numFactory : DoubleNum.FACTORY;
         this.epsilon = epsilon;
         // `ArrayList` has the fastest sequential access time
         values = initialValues != null ? new ArrayList<>(initialValues) : new ArrayList<>(0);

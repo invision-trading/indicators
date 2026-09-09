@@ -75,88 +75,88 @@ here's a simple example:
   <summary>Imports</summary>
 
   ```java
-  import trade.invision.indicators.indicators.Indicator;
-  import trade.invision.indicators.indicators.barprice.Hlc3;
-  import trade.invision.indicators.indicators.barprice.Ohlc4;
-  import trade.invision.indicators.indicators.bullishbearish.global.GlobalBullishPercentage;
-  import trade.invision.indicators.indicators.crossed.Crossed;
-  import trade.invision.indicators.indicators.ma.sma.SimpleMovingAverage;
-  import trade.invision.indicators.indicators.statistical.StandardDeviation;
   import trade.invision.indicators.series.bar.Bar;
   import trade.invision.indicators.series.bar.BarSeries;
-  import trade.invision.num.Num;
   
-  import java.io.InputStream;
+  import java.io.IOException;
+  import java.io.UncheckedIOException;
   import java.net.URI;
-  import java.time.Instant;
   
   import static java.lang.Long.parseLong;
   import static java.time.Instant.ofEpochMilli;
   import static java.time.temporal.ChronoUnit.DAYS;
   import static trade.invision.indicators.indicators.bar.Close.close;
-  import static trade.invision.indicators.indicators.barprice.Hlc3.typicalPrice;
+  import static trade.invision.indicators.indicators.barprice.Hlc3.hlc3;
   import static trade.invision.indicators.indicators.barprice.Ohlc4.ohlc4;
   import static trade.invision.indicators.indicators.bullishbearish.global.GlobalBullishPercentage.globalBullishPercentage;
-  import static trade.invision.indicators.indicators.crossed.Crossed.crossed;
-  import static trade.invision.indicators.indicators.ma.MovingAverageSupplier.wwmaSupplier;
-  import static trade.invision.indicators.indicators.ma.sma.SimpleMovingAverage.simpleMovingAverage;
-  import static trade.invision.indicators.indicators.rsi.RelativeStrengthIndex.rsi;
-  import static trade.invision.indicators.indicators.statistical.StandardDeviation.stddev;
+  import static trade.invision.indicators.indicators.crossed.CrossedDown.crossedDown;
+  import static trade.invision.indicators.indicators.crossed.CrossedUp.crossedUp;
+  import static trade.invision.indicators.indicators.movingaverage.MovingAverageSupplier.wellesWilder;
+  import static trade.invision.indicators.indicators.movingaverage.simple.SimpleMovingAverage.simpleMovingAverage;
+  import static trade.invision.indicators.indicators.relativestrengthindex.RelativeStrengthIndex.relativeStrengthIndex;
+  import static trade.invision.indicators.indicators.statistical.StandardDeviation.standardDeviation;
   ```
 </details>
 
 ```java
-final BarSeries barSeries = new BarSeries(20); // Store a maximum of 20 bars in memory
-// Get AAPL 1D bar data from 2025-01-01 to 2025-02-01.
-try (final InputStream inputStream = URI.create("https://pastebin.com/raw/dnLSgw44").toURL().openStream()) {
-    for (String barDataLine : new String(inputStream.readAllBytes()).split("\n")) {
-        final String[] barDataCsv = barDataLine.trim().split(",");
-        final Instant start = ofEpochMilli(parseLong(barDataCsv[5]));
-        final Instant end = start.plus(1, DAYS);
-        final Num open = barSeries.numOf(barDataCsv[1]);
-        final Num high = barSeries.numOf(barDataCsv[3]);
-        final Num low = barSeries.numOf(barDataCsv[4]);
-        final Num close = barSeries.numOf(barDataCsv[2]);
-        final Num volume = barSeries.numOf(barDataCsv[0]);
-        final Num tradeCount = barSeries.numOf(barDataCsv[6]);
-        final Bar bar = new Bar(start, end, open, high, low, close, volume, tradeCount);
+final var barSeries = new BarSeries(20); // Store a maximum of 20 bars in memory
+// Get AAPL 1D bar data from 2025-01-01 to 2025-02-01
+try (final var inputStream = URI.create("https://pastebin.com/raw/dnLSgw44").toURL().openStream()) {
+    for (final var barDataLine : new String(inputStream.readAllBytes()).split("\n")) {
+        final var barDataCsv = barDataLine.trim().split(",");
+        final var start = ofEpochMilli(parseLong(barDataCsv[5]));
+        final var end = start.plus(1, DAYS);
+        final var numFactory = barSeries.getNumFactory();
+        final var open = numFactory.of(barDataCsv[1]);
+        final var high = numFactory.of(barDataCsv[3]);
+        final var low = numFactory.of(barDataCsv[4]);
+        final var close = numFactory.of(barDataCsv[2]);
+        final var volume = numFactory.of(barDataCsv[0]);
+        final var tradeCount = numFactory.of(barDataCsv[6]);
+        final var bar = new Bar(start, end, open, high, low, close, volume, tradeCount);
         barSeries.add(bar);
-        System.out.println("Added: " + bar);
+        System.out.println("Added bar: " + bar);
     }
+} catch (final IOException ioException) {
+    throw new UncheckedIOException(ioException);
 }
 
-// Calculate the Simple Moving Average (SMA) using the bar average price.
-final Ohlc4 averagePrice = ohlc4(barSeries);
-final SimpleMovingAverage sma = simpleMovingAverage(averagePrice, 20);
-for (long index = barSeries.getStartIndex(); index <= barSeries.getEndIndex(); index++) {
-    System.out.printf("OHLC4 20 SMA at %d: %s\n", index, sma.getValue(index));
+// Calculate the Simple Moving Average (SMA) using the bar average price
+final var simpleMovingAverage12 = simpleMovingAverage(ohlc4(barSeries), 12);
+for (var index = barSeries.getStartIndex(); index <= barSeries.getEndIndex(); index++) {
+    System.out.printf("OHLC4 12 SMA at %d: %s\n", index, simpleMovingAverage12.getValue(index));
 }
 
-// Calculate the Standard Deviation (stddev) using the bar typical price.
-final Hlc3 typicalPrice = typicalPrice(barSeries);
-final StandardDeviation stddev = stddev(typicalPrice, 5, false);
-for (long index = barSeries.getStartIndex(); index <= barSeries.getEndIndex(); index++) {
-    System.out.printf("HLC3 5 STDDEV at %d: %s\n", index, stddev.getValue(index));
+// Calculate the Standard Deviation (stddev) using the bar typical price
+final var standardDeviation5 = standardDeviation(hlc3(barSeries), 5, false);
+for (var index = barSeries.getStartIndex(); index <= barSeries.getEndIndex(); index++) {
+    System.out.printf("HLC3 5 STDDEV at %d: %s\n", index, standardDeviation5.getValue(index));
 }
 
-// Calculate the Relative Strength Index (RSI) using the bar close price and Welles Wilder Moving Average (WWMA).
-final Indicator<Num> close = close(barSeries);
-final Indicator<Num> rsi = rsi(close, 10, wwmaSupplier());
-for (long index = barSeries.getStartIndex(); index <= barSeries.getEndIndex(); index++) {
-    System.out.printf("C 10 RSI at %d: %s\n", index, rsi.getValue(index));
+// Calculate the Relative Strength Index (RSI) using the bar close price and Welles Wilder Moving Average (WWMA)
+final var close = close(barSeries);
+final var relativeStrengthIndex10 = relativeStrengthIndex(close, 10, wellesWilder());
+for (var index = barSeries.getStartIndex(); index <= barSeries.getEndIndex(); index++) {
+    System.out.printf("C 10 RSI at %d: %s\n", index, relativeStrengthIndex10.getValue(index));
 }
 
-// Calculate the percentage of bullish bars.
-final GlobalBullishPercentage globalBullishPercentage = globalBullishPercentage(barSeries);
-for (long index = barSeries.getStartIndex(); index <= barSeries.getEndIndex(); index++) {
-    System.out.printf("Bullish %% at %d: %s%%\n", index,
+// Calculate the percentage of bullish bars
+final var globalBullishPercentage = globalBullishPercentage(barSeries);
+for (var index = barSeries.getStartIndex(); index <= barSeries.getEndIndex(); index++) {
+    System.out.printf("Bullish percentage at %d: %s%%\n", index,
             globalBullishPercentage.getValue(index).multiply(100).round());
 }
 
-// Calculate SMA crossovers with bar close price.
-final Crossed crossed = crossed(sma, close);
-for (long index = barSeries.getStartIndex(); index <= barSeries.getEndIndex(); index++) {
-    System.out.printf("OHLC4 20 SMA crossed C at %d: %s\n", index, crossed.getValue(index));
+// Calculate SMA positive crossovers with bar close price
+final var crossedUp = crossedUp(simpleMovingAverage12, close);
+for (var index = barSeries.getStartIndex(); index <= barSeries.getEndIndex(); index++) {
+    System.out.printf("OHLC4 12 SMA crossed up C at %d: %s\n", index, crossedUp.getValue(index));
+}
+
+// Calculate SMA negative crossovers with bar close price
+final var crossedDown = crossedDown(simpleMovingAverage12, close);
+for (var index = barSeries.getStartIndex(); index <= barSeries.getEndIndex(); index++) {
+    System.out.printf("OHLC4 12 SMA crossed down C at %d: %s\n", index, crossedDown.getValue(index));
 }
 ```
 

@@ -43,13 +43,6 @@ public final class InstantUnaryOperations {
     }
 
     /**
-     * @see #epochDate(Indicator)
-     */
-    public static Indicator<Instant> zeroDate(final Indicator<Instant> operand) {
-        return epochDate(operand);
-    }
-
-    /**
      * Creates an {@link Instant} {@link Indicator} that performs a unary operation to set the date part to
      * {@link LocalDate#EPOCH} on the given <code>operand</code>.
      *

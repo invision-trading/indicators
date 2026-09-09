@@ -16,7 +16,7 @@ plugins {
 }
 
 group = "trade.invision"
-version = "1.2.0"
+version = "2.0.0"
 
 java {
     sourceCompatibility = VERSION_25

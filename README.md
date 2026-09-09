@@ -1,7 +1,7 @@
 # Indicators
 
-[![Maven Central](https://img.shields.io/badge/Maven_Central-1.2.0-blue?logo=apachemaven)](https://central.sonatype.com/artifact/trade.invision/indicators)
-[![Javadoc](https://img.shields.io/badge/javadoc-1.2.0-brightgreen)](https://javadoc.io/doc/trade.invision/indicators)
+[![Maven Central](https://img.shields.io/badge/Maven_Central-2.0.0-blue?logo=apachemaven)](https://central.sonatype.com/artifact/trade.invision/indicators)
+[![Javadoc](https://img.shields.io/badge/javadoc-2.0.0-brightgreen)](https://javadoc.io/doc/trade.invision/indicators)
 [![Codecov](https://codecov.io/gh/invision-trading/indicators/graph/badge.svg?token=16FOJ9QJPR)](https://codecov.io/gh/invision-trading/indicators)
 [![Java Version](https://img.shields.io/badge/Java_Version-25-orange?logo=java)](https://openjdk.org/projects/jdk/25)
 [![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/invision-trading/indicators/blob/main/LICENSE.txt)
@@ -14,13 +14,13 @@ time series data, such as [OHLC bars](https://www.investopedia.com/terms/c/candl
 For `build.gradle.kts`:
 
 ```kotlin
-implementation("trade.invision", "indicators", "1.2.0")
+implementation("trade.invision", "indicators", "2.0.0")
 ```
 
 For `build.gradle`:
 
 ```groovy
-implementation group: 'trade.invision', name: 'indicators', version: '1.2.0'
+implementation group: 'trade.invision', name: 'indicators', version: '2.0.0'
 ```
 
 For `pom.xml`:
@@ -29,7 +29,7 @@ For `pom.xml`:
 <dependency>
     <groupId>trade.invision</groupId>
     <artifactId>indicators</artifactId>
-    <version>1.2.0</version>
+    <version>2.0.0</version>
 </dependency>
 ```
 

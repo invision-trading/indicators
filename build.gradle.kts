@@ -7,12 +7,12 @@ import org.jreleaser.model.Active.NEVER
 
 plugins {
     `java-library`
-    id("io.freefair.lombok") version "9.5.0"
-    id("net.ltgt.errorprone") version "5.1.1"
+    id("io.freefair.lombok") version "9.8.3"
+    id("net.ltgt.errorprone") version "5.2.0"
     jacoco
-    id("io.github.ben-manes.versions") version "0.61.0"
+    id("io.github.ben-manes.versions") version "0.67.0"
     `maven-publish`
-    id("org.jreleaser") version "1.26.0"
+    id("org.jreleaser") version "1.27.0"
 }
 
 group = "trade.invision"
@@ -29,18 +29,18 @@ repositories {
     mavenCentral()
 }
 
-val guavaVersion = "33.7.1-jre"
+val guavaVersion = "33.8.0-jre"
 val numVersion = "3.1.0"
 
 dependencies {
     implementation("org.jspecify:jspecify:1.0.1")
     implementation("com.google.guava:guava:$guavaVersion")
-    implementation("com.github.ben-manes.caffeine:caffeine:3.2.4")
+    implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
     api("trade.invision:num:$numVersion")
 
-    errorprone("com.google.errorprone:error_prone_core:2.50.0")
-    errorprone("com.uber.nullaway:nullaway:0.14.1")
-    errorprone("net.jacobpeterson:final-coat:1.2.3")
+    errorprone("com.google.errorprone:error_prone_core:2.54.0")
+    errorprone("com.uber.nullaway:nullaway:0.14.4")
+    errorprone("net.jacobpeterson:final-coat:1.3.1")
 
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
@@ -149,7 +149,7 @@ jreleaser {
                 create("sonatype") {
                     active = ALWAYS
                     url = "https://central.sonatype.com/api/v1/publisher"
-                    stagingRepository(jreleaserMavenRepositoryDirectory.get())
+                    stagingRepositories.add(jreleaserMavenRepositoryDirectory.map { it.asFile.path })
                     skipPublicationCheck = true
                 }
             }
@@ -162,6 +162,4 @@ jreleaser {
     }
 }
 
-tasks.jreleaserFullRelease.configure {
-    mustRunAfter(tasks.build)
-}
+tasks.jreleaserFullRelease.configure { dependsOn(tasks.build, tasks.publish) }

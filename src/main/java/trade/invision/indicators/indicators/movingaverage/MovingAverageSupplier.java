@@ -1,7 +1,6 @@
 package trade.invision.indicators.indicators.movingaverage;
 
 import com.google.errorprone.annotations.Immutable;
-import lombok.Builder;
 import lombok.Value;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
@@ -40,7 +39,7 @@ import static trade.invision.indicators.indicators.movingaverage.weighted.Weight
 /**
  * {@link MovingAverageSupplier} supplies a moving average {@link Indicator} configured with the given options.
  */
-@Value @Builder(toBuilder = true)
+@Value @lombok.Builder(toBuilder = true)
 @Immutable
 @NullMarked
 public class MovingAverageSupplier {

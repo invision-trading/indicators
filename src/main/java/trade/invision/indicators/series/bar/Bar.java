@@ -1,7 +1,6 @@
 package trade.invision.indicators.series.bar;
 
 import com.google.errorprone.annotations.Immutable;
-import lombok.Builder;
 import lombok.Value;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
@@ -20,7 +19,7 @@ import static trade.invision.num.DoubleNum.doubleNum;
  *
  * @see <a href="https://www.investopedia.com/terms/c/candlestick.asp">Investopedia</a>
  */
-@Value @Builder(toBuilder = true)
+@Value @lombok.Builder(toBuilder = true)
 @Immutable
 @NullMarked
 public class Bar {

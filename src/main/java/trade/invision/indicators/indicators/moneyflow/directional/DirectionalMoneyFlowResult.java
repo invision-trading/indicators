@@ -1,7 +1,6 @@
 package trade.invision.indicators.indicators.moneyflow.directional;
 
 import com.google.errorprone.annotations.Immutable;
-import lombok.Builder;
 import lombok.Value;
 import org.jspecify.annotations.NullMarked;
 import trade.invision.num.Num;
@@ -9,7 +8,7 @@ import trade.invision.num.Num;
 /**
  * {@link DirectionalMoneyFlowResult} contains the results for {@link DirectionalMoneyFlow}.
  */
-@Value @Builder(toBuilder = true)
+@Value @lombok.Builder(toBuilder = true)
 @Immutable
 @NullMarked
 public class DirectionalMoneyFlowResult {

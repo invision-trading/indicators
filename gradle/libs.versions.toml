@@ -1,0 +1,17 @@
+[plugins]
+errorProne = "net.ltgt.errorprone:5.2.0"
+jreleaser = "org.jreleaser:1.27.0"
+lombok = "io.freefair.lombok:9.8.3"
+versionCatalogUpdate = "nl.littlerobots.version-catalog-update:1.1.2"
+
+[libraries]
+caffeine = "com.github.ben-manes.caffeine:caffeine:3.3.1"
+errorProne = "com.google.errorprone:error_prone_core:2.54.0"
+finalCoat = "net.jacobpeterson:final-coat:1.3.1"
+guava = "com.google.guava:guava:33.8.0-jre"
+jspecify = "org.jspecify:jspecify:1.0.1"
+junit-bom = "org.junit:junit-bom:6.1.3"
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform = { module = "org.junit.platform:junit-platform-launcher" }
+nullaway = "com.uber.nullaway:nullaway:0.14.4"
+num = "trade.invision:num:3.1.0"

@@ -21,9 +21,8 @@ public abstract class CachelessIndicator<@ImmutableTypeParameter T> extends Indi
         super(series, minimumStableIndex);
     }
 
-    @SuppressWarnings({"unchecked", "TypeParameterUnusedInFormals"})
     @Override
-    public <C extends Indicator<T>> C caching() {
-        return (C) this;
+    public Indicator<T> caching() {
+        return this;
     }
 }

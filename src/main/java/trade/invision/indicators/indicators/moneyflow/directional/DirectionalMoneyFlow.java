@@ -60,7 +60,7 @@ public class DirectionalMoneyFlow extends Indicator<DirectionalMoneyFlowResult> 
 
     protected DirectionalMoneyFlow(final BarSeries barSeries) {
         super(barSeries, 1);
-        hlc3 = hlc3(barSeries).caching();
+        hlc3 = (Hlc3) hlc3(barSeries).caching();
         volume = volume(barSeries);
     }
 

@@ -166,12 +166,11 @@ public class Series<@ImmutableTypeParameter T extends @Nullable Object> {
      * @throws IndexOutOfBoundsException thrown if the index is outside the range of this {@link Series}
      */
     public T get(final long index) {
-        try {
-            return values.get((int) max(index - startIndex, 0));
-        } catch (final IndexOutOfBoundsException indexOutOfBoundsException) {
+        if (isEmpty() || index > endIndex) {
             throw new IndexOutOfBoundsException(format("length=%d, startIndex=%d, endIndex=%d, index=%d",
                     getLength(), startIndex, endIndex, index));
         }
+        return values.get((int) (max(index, startIndex) - startIndex));
     }
 
     /**

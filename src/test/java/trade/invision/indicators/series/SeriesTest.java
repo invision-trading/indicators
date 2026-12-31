@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class SeriesTest {
 
     @Test
-    public void emptySeriesHasNoReadableIndex() {
+    public void getEmptySeriesHasNoReadableIndex() {
         final var series = new Series<String>(2);
         assertThrows(IndexOutOfBoundsException.class, series::getFirst);
         assertThrows(IndexOutOfBoundsException.class, series::getLast);
@@ -20,10 +20,9 @@ public final class SeriesTest {
     }
 
     @Test
-    public void evictedIndicesClampToTheFirstRetainedValue() {
+    public void getEvictedIndicesClampToTheFirstRetainedValue() {
         final var series = new Series<>(List.of("a", "b"), 2);
         series.add("c");
-
         assertEquals(1, series.getStartIndex());
         assertEquals("b", series.get(0));
         assertEquals("b", series.get(Long.MIN_VALUE));
@@ -32,19 +31,17 @@ public final class SeriesTest {
     }
 
     @Test
-    public void futureIndicesCannotWrapIntoTheRetainedWindow() {
+    public void getFutureIndicesCannotWrapIntoTheRetainedWindow() {
         final var series = new Series<>(List.of("a", "b"), 2);
         series.add("c");
-
         assertThrows(IndexOutOfBoundsException.class, () -> series.get(3));
         assertThrows(IndexOutOfBoundsException.class, () -> series.get((1L << 32) + 1));
     }
 
     @Test
-    public void replacingTheLastValueKeepsTheWindowInPlace() {
+    public void getReplacingTheLastValueKeepsTheWindowInPlace() {
         final var series = new Series<>(List.of("a", "b"), 2);
         series.replaceLast("c");
-
         assertEquals(List.of("a", "c"), series.getListView());
         assertEquals(0, series.getStartIndex());
         assertEquals(1, series.getEndIndex());

@@ -9,12 +9,12 @@ import org.jreleaser.model.Active.NEVER
 
 plugins {
     `java-library`
-    jacoco
-    `maven-publish`
-    alias(libs.plugins.versionCatalogUpdate)
     alias(libs.plugins.lombok)
     alias(libs.plugins.errorProne)
+    jacoco
+    `maven-publish`
     alias(libs.plugins.jreleaser)
+    alias(libs.plugins.versionCatalogUpdate)
 }
 
 group = "trade.invision"
@@ -36,11 +36,9 @@ dependencies {
     implementation(libs.guava)
     implementation(libs.caffeine)
     api(libs.num)
-
     errorprone(libs.errorProne)
     errorprone(libs.nullaway)
     errorprone(libs.finalCoat)
-
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
     testRuntimeOnly(libs.junit.platform)
@@ -52,7 +50,6 @@ tasks.withType(JavaCompile::class).configureEach {
         allSuggestionsAsWarnings = true
         disableWarningsInGeneratedCode = true
         excludedPaths = ".*/build/.*"
-
         disable("MissingSummary")
         disable("NullableOptional")
         check("Varifier", WARN)
@@ -65,12 +62,10 @@ tasks.withType(JavaCompile::class).configureEach {
         check("FieldMissingNullable", WARN)
         check("ParameterMissingNullable", WARN)
         check("ReturnMissingNullable", WARN)
-
         check("NullAway", WARN)
         option("NullAway:OnlyNullMarked", true)
         option("NullAway:JSpecifyMode", true)
         check("RequireExplicitNullMarking", WARN)
-
         check("FinalCoat", WARN)
     }
 }
